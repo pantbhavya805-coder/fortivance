@@ -66,7 +66,12 @@
         </div>
 
         <div class="graph-layout">
-            <div id="cy-container"></div>
+            <div class="graph-viewport-col">
+                <div id="cy-container"></div>
+                <div class="graph-help-text" id="graph-help-text">
+                    Groups stand for several systems or services. Click a group to list them, or a vendor to focus on it.
+                </div>
+            </div>
             <aside class="card" id="impact-panel">
                 <div class="card-title"><span>Impact Assessment</span></div>
                 <div id="impact-content">
@@ -82,6 +87,9 @@
     <script src="/js/ai-loader.js"></script>
     <script>
         let cy = null;
+        let isLargeRegister = false;
+        let largeCounts = null;
+        let graphReqId = 0;
         let pickerDebounceTimer = null;
         let pickerReqId = 0;
         let pickerItems = [];
@@ -131,6 +139,10 @@
                 input.value = v.name;
                 closePicker();
                 clearBtn.style.display = 'inline-block';
+                impactServicesNarrowing = null;
+                impactAppsNarrowing = null;
+                clearGraphNodeHighlight();
+                lastScrolledHeadingId = null;
                 loadGraph(v.id);
             }
 
@@ -139,7 +151,31 @@
                 input.value = '';
                 closePicker();
                 clearBtn.style.display = 'none';
-                loadGraph(null);
+                const reqId = ++graphReqId;
+                impactReportVendorId = null;
+                impactServicesNarrowing = null;
+                impactAppsNarrowing = null;
+                clearGraphNodeHighlight();
+                lastScrolledHeadingId = null;
+
+                const impactPanelContent = document.getElementById('impact-content');
+                if (impactPanelContent) {
+                    impactPanelContent.innerHTML = `
+                        <p style="color: var(--text-secondary); font-size: 0.875rem;">
+                            Select a vendor from the dropdown above to simulate an operational incident and trace systemic exposure across banking services.
+                        </p>
+                    `;
+                }
+
+                if (isLargeRegister) {
+                    if (cy) {
+                        cy.destroy();
+                        cy = null;
+                    }
+                    showLargeRegisterStartMessage();
+                } else {
+                    loadGraph(null);
+                }
             }
 
             async function fetchPickerVendors(query) {
@@ -267,76 +303,616 @@
             });
         });
 
-        async function loadGraph(vendorId) {
-            try {
-                let url = '/api/dependencies/graph';
-                if (vendorId) {
-                    url += `?incidentVendorId=${vendorId}`;
-                }
-                const data = await api.get(url);
-                renderCytoscape(data);
+        function showLargeRegisterStartMessage() {
+            const cyContainer = document.getElementById('cy-container');
+            if (!cyContainer) return;
+            const c = largeCounts || {};
+            const vCount = (c.vendors != null ? c.vendors : 0).toLocaleString('en-IN');
+            const aCount = (c.applications != null ? c.applications : 0).toLocaleString('en-IN');
+            const sCount = (c.services != null ? c.services : 0).toLocaleString('en-IN');
+            const msg = `This register has ${vCount} vendors, ${aCount} systems and ${sCount} services, too many to draw at once. Pick a vendor above to see what depends on it.`;
 
-                if (vendorId) {
-                    loadImpactReport(vendorId);
+            cyContainer.innerHTML = '';
+            const msgEl = document.createElement('div');
+            msgEl.className = 'graph-placeholder-message';
+            msgEl.textContent = msg;
+            cyContainer.appendChild(msgEl);
+        }
+
+        async function loadGraph(vendorId) {
+            const reqId = ++graphReqId;
+
+            if (vendorId) {
+                // Start impact report immediately without waiting for graph!
+                loadImpactReport(vendorId);
+
+                if (isLargeRegister) {
+                    try {
+                        const focusData = await api.get(`/api/dependencies/focus/${vendorId}`);
+                        if (reqId !== graphReqId || selectedVendorId !== vendorId) return;
+                        renderFocusGraph(focusData);
+                    } catch (err) {
+                        if (reqId !== graphReqId || selectedVendorId !== vendorId) return;
+                        console.error("Failed to load focus graph", err);
+                        const cyContainer = document.getElementById('cy-container');
+                        if (cyContainer) {
+                            cyContainer.innerHTML = '<div class="graph-placeholder-message" style="color: var(--status-red);">Failed to load focus graph.</div>';
+                        }
+                    }
                 } else {
-                    document.getElementById('impact-content').innerHTML = `
-                        <p style="color: var(--text-secondary); font-size: 0.875rem;">
-                            Select a vendor from the dropdown above to simulate an operational incident and trace systemic exposure across banking services.
-                        </p>
-                    `;
+                    try {
+                        const data = await api.get(`/api/dependencies/graph?incidentVendorId=${vendorId}`);
+                        if (reqId !== graphReqId || selectedVendorId !== vendorId) return;
+
+                        // Task 4 early pick fix: if response has tooLarge: true, switch to large register and fetch focus graph
+                        if (data && data.tooLarge) {
+                            isLargeRegister = true;
+                            largeCounts = data.counts || {};
+                            const focusData = await api.get(`/api/dependencies/focus/${vendorId}`);
+                            if (reqId !== graphReqId || selectedVendorId !== vendorId) return;
+                            renderFocusGraph(focusData);
+                        } else {
+                            renderCytoscape(data);
+                        }
+                    } catch (err) {
+                        if (reqId !== graphReqId || selectedVendorId !== vendorId) return;
+                        console.error("Failed to load graph", err);
+                    }
                 }
-            } catch (err) {
-                console.error("Failed to load graph", err);
+            } else {
+                try {
+                    const data = await api.get('/api/dependencies/graph');
+                    if (reqId !== graphReqId || selectedVendorId !== null) return;
+
+                    if (data && data.tooLarge) {
+                        isLargeRegister = true;
+                        largeCounts = data.counts || {};
+                        if (cy) {
+                            cy.destroy();
+                            cy = null;
+                        }
+                        showLargeRegisterStartMessage();
+                    } else {
+                        isLargeRegister = false;
+                        renderCytoscape(data);
+                    }
+
+                    const impactPanelContent = document.getElementById('impact-content');
+                    if (impactPanelContent) {
+                        impactPanelContent.innerHTML = `
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">
+                                Select a vendor from the dropdown above to simulate an operational incident and trace systemic exposure across banking services.
+                            </p>
+                        `;
+                    }
+                } catch (err) {
+                    if (reqId !== graphReqId) return;
+                    console.error("Failed to load dependency graph", err);
+                }
             }
         }
 
-        async function loadImpactReport(vendorId) {
-            try {
-                const rep = await api.get(`/api/impact/vendors/${vendorId}`);
-                const panel = document.getElementById('impact-content');
+        let impactReportVendorId = null;
+        let impactServicesFilter = 'ALL';
+        let impactServicesPage = 0;
+        let impactServicesReqId = 0;
 
-                const servicesHtml = rep.services.map(s => {
-                    const impact = escapeHtml(s.impactLevel);
-                    return `
-                        <div style="margin-bottom: 0.5rem; padding: 0.5rem; background: ${impact === 'DISRUPTED' ? '#fee2e2' : '#fef3c7'}; border-radius: 4px;">
-                            <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.8125rem;">
-                                <span>${escapeHtml(s.name)}</span>
-                                <span class="badge ${impact === 'DISRUPTED' ? 'badge-disrupted' : 'badge-degraded'}">${impact}</span>
-                            </div>
-                            <div style="font-size: 0.75rem; color: #475569; margin-top: 0.25rem;">
-                                Tolerance: ${escapeHtml(s.impactToleranceHours || 'N/A')}h | Via: ${escapeHtml((s.viaApplications || []).join(', '))}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+        let impactAppsFilter = 'ALL';
+        let impactAppsPage = 0;
+        let impactAppsReqId = 0;
+        let impactAppsLoaded = false;
+
+        let impactServicesNarrowing = null;
+        let impactAppsNarrowing = null;
+        let selectedGraphNodeId = null;
+
+        function highlightGraphNode(nodeId) {
+            if (!cy) return;
+            cy.nodes().removeClass('selected-highlight');
+            selectedGraphNodeId = nodeId;
+            if (nodeId) {
+                const n = cy.getElementById(nodeId);
+                if (n && n.length > 0) {
+                    n.addClass('selected-highlight');
+                }
+            }
+        }
+
+        function clearGraphNodeHighlight() {
+            selectedGraphNodeId = null;
+            if (cy) {
+                cy.nodes().removeClass('selected-highlight');
+            }
+        }
+
+        let lastScrolledHeadingId = null;
+
+        function scrollImpactPanelTo(headerEl) {
+            if (!headerEl) return;
+            const headingId = headerEl.id || headerEl;
+
+            const panel = document.getElementById('impact-panel');
+            if (!panel) return;
+
+            if (window.innerWidth <= 768) {
+                lastScrolledHeadingId = headingId;
+                headerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                // Measure on screen: offsetTop is relative to the nearest positioned ancestor, not the panel.
+                const topPos = panel.scrollTop + headerEl.getBoundingClientRect().top
+                        - panel.getBoundingClientRect().top - panel.clientTop;
+                if (Math.abs(panel.scrollTop - topPos) <= 5) {
+                    lastScrolledHeadingId = headingId;
+                    return;
+                }
+
+                lastScrolledHeadingId = headingId;
+                panel.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+            }
+        }
+
+        function applyServicesNarrowing(narrowing) {
+            impactServicesNarrowing = narrowing;
+            impactServicesFilter = 'ALL';
+            impactServicesPage = 0;
+
+            const bar = document.getElementById('graph-services-narrowing');
+            const textEl = document.getElementById('graph-services-narrowing-text');
+            if (bar && textEl) {
+                textEl.textContent = narrowing.tagText || '';
+                bar.style.display = 'block';
+            }
+
+            const svcChips = document.getElementById('graph-services-filter-chips');
+            if (svcChips) {
+                svcChips.querySelectorAll('.filter-chip').forEach(c => {
+                    c.classList.toggle('active', c.getAttribute('data-filter') === 'ALL');
+                });
+            }
+
+            if (selectedVendorId) {
+                loadGraphServicesPage(selectedVendorId);
+            }
+
+            const header = document.getElementById('graph-services-header');
+            scrollImpactPanelTo(header);
+        }
+
+        function clearServicesNarrowing() {
+            impactServicesNarrowing = null;
+            const bar = document.getElementById('graph-services-narrowing');
+            if (bar) bar.style.display = 'none';
+            clearGraphNodeHighlight();
+        }
+
+        function applyAppsNarrowing(narrowing) {
+            impactAppsNarrowing = narrowing;
+            impactAppsFilter = 'ALL';
+            impactAppsPage = 0;
+
+            const sysHead = document.getElementById('graph-systems-collapse-head');
+            const sysBody = document.getElementById('graph-systems-body');
+            const sysArrow = document.getElementById('graph-systems-arrow');
+            if (sysBody && sysBody.style.display === 'none') {
+                sysBody.style.display = 'block';
+                if (sysHead) sysHead.classList.add('open');
+                if (sysArrow) sysArrow.innerHTML = '&#9662;';
+            }
+
+            const panel = document.getElementById('impact-panel');
+            if (sysBody && panel && window.innerWidth > 768) {
+                sysBody.style.minHeight = Math.max(350, panel.clientHeight - 60) + 'px';
+            }
+
+            const bar = document.getElementById('graph-systems-narrowing');
+            const textEl = document.getElementById('graph-systems-narrowing-text');
+            if (bar && textEl) {
+                textEl.textContent = narrowing.tagText || '';
+                bar.style.display = 'block';
+            }
+
+            const sysChips = document.getElementById('graph-systems-filter-chips');
+            if (sysChips) {
+                sysChips.querySelectorAll('.filter-chip').forEach(c => {
+                    c.classList.toggle('active', c.getAttribute('data-filter') === 'ALL');
+                });
+            }
+
+            if (selectedVendorId) {
+                loadGraphSystemsPage(selectedVendorId);
+            }
+
+            scrollImpactPanelTo(sysHead);
+        }
+
+        function clearAppsNarrowing() {
+            impactAppsNarrowing = null;
+            const bar = document.getElementById('graph-systems-narrowing');
+            if (bar) bar.style.display = 'none';
+            clearGraphNodeHighlight();
+        }
+
+        async function loadImpactReport(vendorId) {
+            impactReportVendorId = vendorId;
+            impactServicesFilter = 'ALL';
+            impactServicesPage = 0;
+            impactServicesNarrowing = null;
+            impactAppsFilter = 'ALL';
+            impactAppsPage = 0;
+            impactAppsLoaded = false;
+            impactAppsNarrowing = null;
+            clearGraphNodeHighlight();
+            lastScrolledHeadingId = null;
+
+            const panel = document.getElementById('impact-content');
+            panel.innerHTML = '<div style="padding: 1rem; color: var(--text-secondary); text-align: center;">Loading impact assessment...</div>';
+
+            try {
+                const rep = await api.get(`/api/impact/vendors/${vendorId}/summary`);
+                if (impactReportVendorId !== vendorId) return;
+
+                const summary = rep.summary || {};
+                const origin = rep.origin || {};
+                const chain = rep.vendorChain || (rep.origin ? [rep.origin] : []);
+                const totalAffectedVendors = chain.length;
+                const originId = rep.origin ? rep.origin.id : null;
+                const otherVendors = chain.filter(v => v.depth > 0 || (originId != null && v.id !== originId));
+
+                let vendorChainLinesHtml = '';
+                if (otherVendors.length > 0) {
+                    const displayVendors = otherVendors.slice(0, 5);
+                    const lines = displayVendors.map(v => {
+                        const fpTag = v.fourthParty ? ' [4th Party]' : '';
+                        return `<div style="font-size: 0.75rem; color: #475569; margin-top: 0.2rem; word-break: break-word;">${escapeHtml(v.path)}${fpTag}</div>`;
+                    });
+                    if (otherVendors.length > 5) {
+                        const moreCount = otherVendors.length - 5;
+                        lines.push(`<div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; font-style: italic;">and ${moreCount} more</div>`);
+                    }
+                    vendorChainLinesHtml = `<div style="margin-top: 0.25rem;">${lines.join('')}</div>`;
+                }
 
                 panel.innerHTML = `
-                    <div style="margin-bottom: 1rem;">
-                        <span class="badge ${rep.summary.disruptedServices > 0 ? 'badge-critical' : 'badge-amber'}">
-                            ${escapeHtml(rep.summary.disruptedServices)} Disrupted / ${escapeHtml(rep.summary.services)} Exposed
+                    <div style="margin-bottom: 0.75rem;">
+                        <span class="badge ${summary.disruptedServices > 0 ? 'badge-critical' : 'badge-amber'}">
+                            ${escapeHtml(summary.disruptedServices)} Disrupted / ${escapeHtml(summary.services)} Exposed
                         </span>
                     </div>
-                    <div style="font-size: 0.8125rem; margin-bottom: 1rem;">
-                        <div><strong>Critical Services:</strong> ${escapeHtml(rep.summary.criticalServices)}</div>
-                        <div><strong>Tightest Tolerance:</strong> ${escapeHtml(rep.summary.tightestImpactToleranceHours != null ? rep.summary.tightestImpactToleranceHours + 'h' : 'N/A')}</div>
-                        <div><strong>Single Points of Failure:</strong> ${escapeHtml(rep.summary.singlePointsOfFailure)}</div>
+                    <div style="font-size: 0.8125rem; margin-bottom: 1rem; line-height: 1.6;">
+                        <div><strong>Critical Services:</strong> ${escapeHtml(summary.criticalServices)}</div>
+                        <div><strong>Tightest Tolerance:</strong> ${escapeHtml(summary.tightestImpactToleranceHours != null ? summary.tightestImpactToleranceHours + 'h' : 'N/A')}</div>
+                        <div><strong>Single Points of Failure:</strong> ${escapeHtml(summary.singlePointsOfFailure)}</div>
+                        <div><strong>Affected vendors:</strong> ${escapeHtml(totalAffectedVendors)}</div>
+                        ${vendorChainLinesHtml}
                     </div>
-                    <div class="card-title" style="font-size: 0.875rem; margin-top: 1rem;"><span>Exposed Business Services</span></div>
-                    ${servicesHtml || '<p style="font-size: 0.8125rem; color: #64748b;">No direct service impact.</p>'}
+
+                    <!-- Exposed Business Services -->
+                    <div class="card-title" id="graph-services-header" style="font-size: 0.875rem; margin-top: 1rem; margin-bottom: 0.5rem;">
+                        <span>Exposed Business Services</span>
+                    </div>
+                    <div class="narrowing-bar" id="graph-services-narrowing" style="display: none;">
+                        <span class="narrowing-badge">
+                            Showing: <span id="graph-services-narrowing-text"></span>
+                            <button type="button" class="narrowing-clear" id="graph-services-narrowing-clear" title="Clear narrowing and show all">Show all</button>
+                        </span>
+                    </div>
+                    <div class="filter-chips" id="graph-services-filter-chips">
+                        <button type="button" class="filter-chip active" data-filter="ALL">All (${escapeHtml(summary.services)})</button>
+                        <button type="button" class="filter-chip" data-filter="DISRUPTED">Disrupted (${escapeHtml(summary.disruptedServices)})</button>
+                        <button type="button" class="filter-chip" data-filter="CRITICAL">Critical (${escapeHtml(summary.criticalServices)})</button>
+                        <button type="button" class="filter-chip" data-filter="CUSTOMER_FACING">Customer-facing (${escapeHtml(summary.customerFacingServices)})</button>
+                    </div>
+                    <div id="graph-services-cards">
+                        <div style="padding: 0.5rem; text-align: center; color: var(--text-secondary); font-size: 0.8125rem;">Loading services...</div>
+                    </div>
+                    <div class="card-paging" id="graph-services-paging">
+                        <span class="card-paging-info" id="graph-services-paging-info">0-0 of 0</span>
+                        <div class="card-paging-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" id="graph-services-btn-prev" disabled>Previous</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="graph-services-btn-next" disabled>Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible Affected Systems -->
+                    <div class="card-title collapsible-header" id="graph-systems-collapse-head" style="font-size: 0.875rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">
+                        <span>Affected Systems (${escapeHtml(summary.applications)})</span>
+                        <span class="collapsible-arrow" id="graph-systems-arrow">&#9656;</span>
+                    </div>
+                    <div id="graph-systems-body" style="display: none;">
+                        <div class="narrowing-bar" id="graph-systems-narrowing" style="display: none;">
+                            <span class="narrowing-badge">
+                                Showing: <span id="graph-systems-narrowing-text"></span>
+                                <button type="button" class="narrowing-clear" id="graph-systems-narrowing-clear" title="Clear narrowing and show all">Show all</button>
+                            </span>
+                        </div>
+                        <div class="filter-chips" id="graph-systems-filter-chips">
+                            <button type="button" class="filter-chip active" data-filter="ALL">All (${escapeHtml(summary.applications)})</button>
+                            <button type="button" class="filter-chip" data-filter="CRITICAL">Critical</button>
+                            <button type="button" class="filter-chip" data-filter="SINGLE_POINT">Single point of failure (${escapeHtml(summary.singlePointsOfFailure)})</button>
+                        </div>
+                        <div id="graph-systems-cards">
+                            <div style="padding: 0.5rem; text-align: center; color: var(--text-secondary); font-size: 0.8125rem;">Loading systems...</div>
+                        </div>
+                        <div class="card-paging" id="graph-systems-paging">
+                            <span class="card-paging-info" id="graph-systems-paging-info">0-0 of 0</span>
+                            <div class="card-paging-actions">
+                                <button type="button" class="btn btn-secondary btn-sm" id="graph-systems-btn-prev" disabled>Previous</button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="graph-systems-btn-next" disabled>Next</button>
+                            </div>
+                        </div>
+                    </div>
                 `;
+
+                // Bind services filter chips
+                const svcChips = document.getElementById('graph-services-filter-chips');
+                if (svcChips) {
+                    svcChips.querySelectorAll('.filter-chip').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            svcChips.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                            btn.classList.add('active');
+                            impactServicesFilter = btn.getAttribute('data-filter') || 'ALL';
+                            impactServicesPage = 0;
+                            clearServicesNarrowing();
+                            loadGraphServicesPage(vendorId);
+                        });
+                    });
+                }
+
+                // Bind services narrowing clear
+                const svcClear = document.getElementById('graph-services-narrowing-clear');
+                if (svcClear) {
+                    svcClear.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        clearServicesNarrowing();
+                        impactServicesFilter = 'ALL';
+                        if (svcChips) {
+                            svcChips.querySelectorAll('.filter-chip').forEach(c => {
+                                c.classList.toggle('active', c.getAttribute('data-filter') === 'ALL');
+                            });
+                        }
+                        impactServicesPage = 0;
+                        loadGraphServicesPage(vendorId);
+                    });
+                }
+
+                // Bind services prev/next
+                const svcPrev = document.getElementById('graph-services-btn-prev');
+                const svcNext = document.getElementById('graph-services-btn-next');
+                if (svcPrev) {
+                    svcPrev.addEventListener('click', () => {
+                        if (impactServicesPage > 0) {
+                            impactServicesPage--;
+                            loadGraphServicesPage(vendorId);
+                        }
+                    });
+                }
+                if (svcNext) {
+                    svcNext.addEventListener('click', () => {
+                        impactServicesPage++;
+                        loadGraphServicesPage(vendorId);
+                    });
+                }
+
+                // Bind systems collapsible header
+                const sysHead = document.getElementById('graph-systems-collapse-head');
+                const sysBody = document.getElementById('graph-systems-body');
+                const sysArrow = document.getElementById('graph-systems-arrow');
+                if (sysHead && sysBody) {
+                    sysHead.addEventListener('click', () => {
+                        const isOpen = sysBody.style.display !== 'none';
+                        if (isOpen) {
+                            sysBody.style.display = 'none';
+                            sysHead.classList.remove('open');
+                            if (sysArrow) sysArrow.innerHTML = '&#9656;';
+                            sysBody.style.minHeight = '';
+                            lastScrolledHeadingId = null;
+                        } else {
+                            sysBody.style.display = 'block';
+                            sysHead.classList.add('open');
+                            if (sysArrow) sysArrow.innerHTML = '&#9662;';
+                            const panel = document.getElementById('impact-panel');
+                            if (panel && window.innerWidth > 768) {
+                                sysBody.style.minHeight = Math.max(350, panel.clientHeight - 60) + 'px';
+                            }
+                            if (!impactAppsLoaded) {
+                                loadGraphSystemsPage(vendorId);
+                            }
+                        }
+                    });
+                }
+
+                // Bind systems filter chips
+                const sysChips = document.getElementById('graph-systems-filter-chips');
+                if (sysChips) {
+                    sysChips.querySelectorAll('.filter-chip').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            sysChips.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                            btn.classList.add('active');
+                            impactAppsFilter = btn.getAttribute('data-filter') || 'ALL';
+                            impactAppsPage = 0;
+                            clearAppsNarrowing();
+                            loadGraphSystemsPage(vendorId);
+                        });
+                    });
+                }
+
+                // Bind systems narrowing clear
+                const sysClear = document.getElementById('graph-systems-narrowing-clear');
+                if (sysClear) {
+                    sysClear.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        clearAppsNarrowing();
+                        impactAppsFilter = 'ALL';
+                        if (sysChips) {
+                            sysChips.querySelectorAll('.filter-chip').forEach(c => {
+                                c.classList.toggle('active', c.getAttribute('data-filter') === 'ALL');
+                            });
+                        }
+                        impactAppsPage = 0;
+                        loadGraphSystemsPage(vendorId);
+                    });
+                }
+
+                // Bind systems prev/next
+                const sysPrev = document.getElementById('graph-systems-btn-prev');
+                const sysNext = document.getElementById('graph-systems-btn-next');
+                if (sysPrev) {
+                    sysPrev.addEventListener('click', () => {
+                        if (impactAppsPage > 0) {
+                            impactAppsPage--;
+                            loadGraphSystemsPage(vendorId);
+                        }
+                    });
+                }
+                if (sysNext) {
+                    sysNext.addEventListener('click', () => {
+                        impactAppsPage++;
+                        loadGraphSystemsPage(vendorId);
+                    });
+                }
+
+                // Load first page of services
+                await loadGraphServicesPage(vendorId);
+
             } catch (err) {
+                if (impactReportVendorId !== vendorId) return;
                 console.error("Failed to load impact report", err);
+                panel.innerHTML = '<p style="color: var(--status-red); font-size: 0.8125rem;">Failed to load impact assessment.</p>';
+            }
+        }
+
+        async function loadGraphServicesPage(vendorId) {
+            const reqId = ++impactServicesReqId;
+            const container = document.getElementById('graph-services-cards');
+            const info = document.getElementById('graph-services-paging-info');
+            const btnPrev = document.getElementById('graph-services-btn-prev');
+            const btnNext = document.getElementById('graph-services-btn-next');
+            if (!container) return;
+
+            container.innerHTML = '<div style="padding: 0.5rem; text-align: center; color: var(--text-secondary); font-size: 0.8125rem;">Loading services...</div>';
+
+            try {
+                let url = `/api/impact/vendors/${vendorId}/services?filter=${encodeURIComponent(impactServicesFilter)}&page=${impactServicesPage}&size=6`;
+                if (impactServicesNarrowing) {
+                    if (impactServicesNarrowing.criticality) url += `&criticality=${encodeURIComponent(impactServicesNarrowing.criticality)}`;
+                    if (impactServicesNarrowing.impactLevel) url += `&impactLevel=${encodeURIComponent(impactServicesNarrowing.impactLevel)}`;
+                    if (impactServicesNarrowing.code) url += `&code=${encodeURIComponent(impactServicesNarrowing.code)}`;
+                }
+                const data = await api.get(url);
+                if (reqId !== impactServicesReqId || impactReportVendorId !== vendorId) return;
+
+                const items = data.items || [];
+                const total = data.total != null ? data.total : items.length;
+                const page = data.page != null ? data.page : impactServicesPage;
+                const totalPages = data.totalPages != null ? data.totalPages : Math.ceil(total / 6) || 1;
+
+                if (items.length === 0) {
+                    container.innerHTML = '<p style="font-size: 0.8125rem; color: #64748b; padding: 0.5rem 0;">No services match this filter.</p>';
+                } else {
+                    container.innerHTML = items.map(s => {
+                        const impact = escapeHtml(s.impactLevel);
+                        return `
+                            <div style="margin-bottom: 0.5rem; padding: 0.5rem; background: ${impact === 'DISRUPTED' ? '#fee2e2' : '#fef3c7'}; border-radius: 4px;">
+                                <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.8125rem;">
+                                    <span>${escapeHtml(s.name)}</span>
+                                    <span class="badge ${impact === 'DISRUPTED' ? 'badge-disrupted' : 'badge-degraded'}">${impact}</span>
+                                </div>
+                                <div style="font-size: 0.75rem; color: #475569; margin-top: 0.25rem;">
+                                    Tolerance: ${escapeHtml(s.impactToleranceHours != null ? s.impactToleranceHours + 'h' : 'N/A')} | Via: ${escapeHtml((s.viaApplications || []).join(', '))}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const from = total === 0 ? 0 : page * 6 + 1;
+                const to = Math.min((page + 1) * 6, total);
+                if (info) info.textContent = `${from.toLocaleString('en-IN')}-${to.toLocaleString('en-IN')} of ${total.toLocaleString('en-IN')}`;
+                if (btnPrev) btnPrev.disabled = page <= 0;
+                if (btnNext) btnNext.disabled = to >= total || page >= totalPages - 1;
+
+            } catch (err) {
+                if (reqId !== impactServicesReqId) return;
+                console.error("Failed to load impact services page", err);
+                container.innerHTML = '<p style="font-size: 0.8125rem; color: var(--status-red);">Failed to load services.</p>';
+            }
+        }
+
+        async function loadGraphSystemsPage(vendorId) {
+            const reqId = ++impactAppsReqId;
+            impactAppsLoaded = true;
+            const container = document.getElementById('graph-systems-cards');
+            const info = document.getElementById('graph-systems-paging-info');
+            const btnPrev = document.getElementById('graph-systems-btn-prev');
+            const btnNext = document.getElementById('graph-systems-btn-next');
+            if (!container) return;
+
+            container.innerHTML = '<div style="padding: 0.5rem; text-align: center; color: var(--text-secondary); font-size: 0.8125rem;">Loading systems...</div>';
+
+            try {
+                let url = `/api/impact/vendors/${vendorId}/applications?filter=${encodeURIComponent(impactAppsFilter)}&page=${impactAppsPage}&size=6`;
+                if (impactAppsNarrowing) {
+                    if (impactAppsNarrowing.criticality) url += `&criticality=${encodeURIComponent(impactAppsNarrowing.criticality)}`;
+                    if (impactAppsNarrowing.code) url += `&code=${encodeURIComponent(impactAppsNarrowing.code)}`;
+                }
+                const data = await api.get(url);
+                if (reqId !== impactAppsReqId || impactReportVendorId !== vendorId) return;
+
+                const items = data.items || [];
+                const total = data.total != null ? data.total : items.length;
+                const page = data.page != null ? data.page : impactAppsPage;
+                const totalPages = data.totalPages != null ? data.totalPages : Math.ceil(total / 6) || 1;
+
+                if (items.length === 0) {
+                    container.innerHTML = '<p style="font-size: 0.8125rem; color: #64748b; padding: 0.5rem 0;">No systems match this filter.</p>';
+                } else {
+                    container.innerHTML = items.map(a => {
+                        const crit = escapeHtml(a.criticality);
+                        const critClass = crit === 'CRITICAL' ? 'badge-critical' :
+                                          crit === 'HIGH' ? 'badge-high' :
+                                          crit === 'MEDIUM' ? 'badge-medium' : 'badge-low';
+                        return `
+                            <div style="margin-bottom: 0.5rem; padding: 0.5rem; background: ${a.singlePointOfFailure ? '#fee2e2' : '#f8fafc'}; border: 1px solid var(--border-color); border-radius: 4px;">
+                                <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.8125rem;">
+                                    <span>${escapeHtml(a.name)} <small style="color: #64748b; font-weight: normal;">(${escapeHtml(a.code)})</small></span>
+                                    <span style="display: flex; gap: 0.25rem; align-items: center;">
+                                        <span class="badge ${critClass}">${crit}</span>
+                                        ${a.singlePointOfFailure ? '<span class="badge badge-critical">Single point of failure</span>' : ''}
+                                    </span>
+                                </div>
+                                <div style="font-size: 0.75rem; color: #475569; margin-top: 0.25rem;">
+                                    RTO: ${escapeHtml(a.rtoHours != null ? a.rtoHours + 'h' : 'N/A')} | Via: ${escapeHtml(a.viaVendorName || 'Vendor')} (${escapeHtml(a.dependencyType || '-')})
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const from = total === 0 ? 0 : page * 6 + 1;
+                const to = Math.min((page + 1) * 6, total);
+                if (info) info.textContent = `${from.toLocaleString('en-IN')}-${to.toLocaleString('en-IN')} of ${total.toLocaleString('en-IN')}`;
+                if (btnPrev) btnPrev.disabled = page <= 0;
+                if (btnNext) btnNext.disabled = to >= total || page >= totalPages - 1;
+
+            } catch (err) {
+                if (reqId !== impactAppsReqId) return;
+                console.error("Failed to load impact applications page", err);
+                container.innerHTML = '<p style="font-size: 0.8125rem; color: var(--status-red);">Failed to load systems.</p>';
             }
         }
 
         function renderCytoscape(graphData) {
+            const cyContainer = document.getElementById('cy-container');
+            if (!cyContainer) return;
+            cyContainer.innerHTML = '';
+
             // Calculate column-based positions for clean left-to-right presentation
             // Column 0: SERVICE, Column 1: APPLICATION, Column 2: VENDOR, Column 3: FOURTH_PARTY
             const counts = { SERVICE: 0, APPLICATION: 0, VENDOR: 0, FOURTH_PARTY: 0 };
             const colX = { SERVICE: 80, APPLICATION: 380, VENDOR: 680, FOURTH_PARTY: 980 };
 
             const elements = [
-                ...graphData.nodes.map(n => {
+                ...(graphData.nodes || []).map(n => {
                     const type = n.data.type || 'VENDOR';
                     const idx = counts[type] || 0;
                     counts[type] = idx + 1;
@@ -348,7 +924,7 @@
                         }
                     };
                 }),
-                ...graphData.edges
+                ...(graphData.edges || [])
             ];
 
             if (cy) {
@@ -356,7 +932,7 @@
             }
 
             cy = cytoscape({
-                container: document.getElementById('cy-container'),
+                container: cyContainer,
                 elements: elements,
                 style: [
                     {
@@ -405,6 +981,15 @@
                         }
                     },
                     {
+                        selector: 'node.selected-highlight',
+                        style: {
+                            'border-color': '#0d9488',
+                            'border-width': 4,
+                            'border-style': 'solid',
+                            'z-index': 30
+                        }
+                    },
+                    {
                         selector: 'edge',
                         style: {
                             'width': 2,
@@ -429,6 +1014,383 @@
                     name: 'preset',
                     padding: 30
                 }
+            });
+
+            cy.on('tap', 'node', (evt) => {
+                const d = evt.target.data();
+                if (!d) return;
+                const id = d.id || '';
+                const type = d.type;
+
+                if ((type === 'VENDOR' || type === 'FOURTH_PARTY' || id.startsWith('v')) && !d.focus) {
+                    const vId = d.vendorId || (id.startsWith('v') ? parseInt(id.substring(1), 10) : null);
+                    if (vId && vId !== selectedVendorId) {
+                        clearGraphNodeHighlight();
+                        const input = document.getElementById('vendor-picker-input');
+                        const clearBtn = document.getElementById('vendor-picker-clear');
+                        if (input) input.value = d.label || '';
+                        selectedVendorId = vId;
+                        if (clearBtn) clearBtn.style.display = 'inline-block';
+                        loadGraph(vId);
+                    }
+                    return;
+                }
+
+                if (type === 'GROUP' && (d.groupOf === 'SERVICE' || id.startsWith('sg-'))) {
+                    highlightGraphNode(id);
+                    const imp = (d.impactLevel || '').toLowerCase();
+                    const crit = (d.criticality || '').toLowerCase();
+                    const count = d.count != null ? d.count : '';
+                    const tagText = `${imp} ${crit} services (${count})`.trim();
+                    applyServicesNarrowing({ impactLevel: d.impactLevel, criticality: d.criticality, count: d.count, tagText: tagText });
+                    return;
+                }
+
+                if (type === 'GROUP' && (d.groupOf === 'APPLICATION' || id.startsWith('ag-'))) {
+                    highlightGraphNode(id);
+                    const crit = (d.criticality || '').toLowerCase();
+                    const count = d.count != null ? d.count : '';
+                    const tagText = `${crit} systems (${count})`.trim();
+                    applyAppsNarrowing({ criticality: d.criticality, count: d.count, tagText: tagText });
+                    return;
+                }
+
+                if (type === 'SERVICE') {
+                    const code = d.code;
+                    if (code) {
+                        highlightGraphNode(id);
+                        applyServicesNarrowing({ code: code, tagText: code });
+                    }
+                    return;
+                }
+
+                if (type === 'APPLICATION') {
+                    const code = d.code;
+                    if (code) {
+                        highlightGraphNode(id);
+                        applyAppsNarrowing({ code: code, tagText: code });
+                    }
+                    return;
+                }
+            });
+
+            cy.on('mouseover', 'node', (evt) => {
+                const d = evt.target.data();
+                if (!d) return;
+                const id = d.id || '';
+                const type = d.type;
+                if ((type === 'VENDOR' || type === 'FOURTH_PARTY' || id.startsWith('v')) && d.vendorId !== selectedVendorId) {
+                    cyContainer.style.cursor = 'pointer';
+                } else if (type === 'SERVICE' || type === 'APPLICATION' || type === 'GROUP') {
+                    cyContainer.style.cursor = 'pointer';
+                }
+            });
+
+            cy.on('mouseout', 'node', () => {
+                cyContainer.style.cursor = 'default';
+            });
+
+            cy.fit(null, 40);
+        }
+
+        function getNodeColumn(n) {
+            const d = n.data || {};
+            const type = d.type;
+            const groupOf = d.groupOf;
+            const id = d.id || '';
+
+            // Col 0: services and service groups
+            if (type === 'SERVICE' || (type === 'GROUP' && (groupOf === 'SERVICE' || id.startsWith('sg-')))) {
+                return 0;
+            }
+            // Col 1: systems and system groups
+            if (type === 'APPLICATION' || (type === 'GROUP' && (groupOf === 'APPLICATION' || id.startsWith('ag-')))) {
+                return 1;
+            }
+            // Col 3: the focus vendor
+            if (d.focus) {
+                return 3;
+            }
+            // Col 2: vendors relying on it (affected vendors that are not focus, and vg-*)
+            if (id.startsWith('vg-') || (d.affected && !d.focus && (type === 'VENDOR' || type === 'FOURTH_PARTY'))) {
+                return 2;
+            }
+            // Col 4: vendors it relies on (affected: false, and dg)
+            if (id === 'dg' || (!d.affected && (type === 'VENDOR' || type === 'FOURTH_PARTY'))) {
+                return 4;
+            }
+
+            if (type === 'VENDOR' || type === 'FOURTH_PARTY') {
+                return d.affected ? 2 : 4;
+            }
+            return 2;
+        }
+
+        function renderFocusGraph(focusData) {
+            const cyContainer = document.getElementById('cy-container');
+            if (!cyContainer) return;
+            cyContainer.innerHTML = '';
+
+            const colX = [100, 370, 640, 910, 1180];
+            const cols = [[], [], [], [], []];
+
+            (focusData.nodes || []).forEach(n => {
+                const colIdx = getNodeColumn(n);
+                cols[colIdx].push(n);
+            });
+
+            const maxNodes = Math.max(1, ...cols.map(c => c.length));
+            const stepY = maxNodes > 12 ? Math.max(60, Math.floor(750 / maxNodes)) : 80;
+            const totalSpan = (maxNodes - 1) * stepY;
+
+            const elements = [];
+
+            for (let colIdx = 0; colIdx < 5; colIdx++) {
+                const colNodes = cols[colIdx];
+                const colSpan = (colNodes.length - 1) * stepY;
+                const startY = 80 + (totalSpan - colSpan) / 2;
+
+                colNodes.forEach((n, idx) => {
+                    elements.push({
+                        data: n.data,
+                        position: {
+                            x: colX[colIdx],
+                            y: startY + idx * stepY
+                        }
+                    });
+                });
+            }
+
+            (focusData.edges || []).forEach(e => {
+                elements.push(e);
+            });
+
+            if (cy) {
+                cy.destroy();
+            }
+
+            cy = cytoscape({
+                container: cyContainer,
+                elements: elements,
+                style: [
+                    {
+                        selector: 'node',
+                        style: {
+                            'label': 'data(label)',
+                            'font-size': '11px',
+                            'font-family': 'sans-serif',
+                            'font-weight': 600,
+                            'text-valign': 'center',
+                            'text-halign': 'center',
+                            'text-wrap': 'wrap',
+                            'text-max-width': '125px',
+                            'color': '#ffffff',
+                            'background-color': '#1e3a5f',
+                            'border-width': 2,
+                            'border-color': '#0f2744',
+                            'width': '135px',
+                            'height': '46px',
+                            'shape': 'round-rectangle'
+                        }
+                    },
+                    {
+                        selector: 'node[type = "SERVICE"]',
+                        style: { 'background-color': '#0f2744', 'border-color': '#0a1b2f' }
+                    },
+                    {
+                        selector: 'node[type = "APPLICATION"]',
+                        style: { 'background-color': '#0d9488', 'border-color': '#0f766e' }
+                    },
+                    {
+                        selector: 'node[type = "VENDOR"]',
+                        style: { 'background-color': '#2563eb', 'border-color': '#1d4ed8' }
+                    },
+                    {
+                        selector: 'node[type = "FOURTH_PARTY"]',
+                        style: { 'background-color': '#7c3aed', 'border-color': '#6d28d9' }
+                    },
+                    {
+                        selector: 'node[tier = "CRITICAL"]',
+                        style: { 'background-color': '#dc2626', 'border-color': '#991b1b', 'color': '#ffffff' }
+                    },
+                    {
+                        selector: 'node[tier = "HIGH"]',
+                        style: { 'background-color': '#d97706', 'border-color': '#92400e', 'color': '#ffffff' }
+                    },
+                    {
+                        selector: 'node[tier = "MEDIUM"]',
+                        style: { 'background-color': '#ca8a04', 'border-color': '#854d0e', 'color': '#ffffff' }
+                    },
+                    {
+                        selector: 'node[tier = "LOW"]',
+                        style: { 'background-color': '#16a34a', 'border-color': '#15803d', 'color': '#ffffff' }
+                    },
+                    {
+                        selector: 'node[type = "GROUP"]',
+                        style: {
+                            'shape': 'round-rectangle',
+                            'width': '175px',
+                            'height': '56px',
+                            'border-style': 'dashed',
+                            'border-width': 2,
+                            'text-wrap': 'wrap',
+                            'text-max-width': '155px',
+                            'font-size': '10.5px'
+                        }
+                    },
+                    {
+                        selector: 'node[?focus]',
+                        style: {
+                            'width': '165px',
+                            'height': '55px',
+                            'border-width': 4,
+                            'border-color': '#0f2744',
+                            'font-size': '11.5px',
+                            'font-weight': 700,
+                            'z-index': 20
+                        }
+                    },
+                    {
+                        selector: 'node[!affected], node[affected = false]',
+                        style: {
+                            'background-color': '#94a3b8',
+                            'border-color': '#64748b',
+                            'color': '#ffffff'
+                        }
+                    },
+                    {
+                        selector: 'node.selected-highlight',
+                        style: {
+                            'border-color': '#0d9488',
+                            'border-width': 4,
+                            'border-style': 'solid',
+                            'z-index': 30
+                        }
+                    },
+                    {
+                        selector: 'edge',
+                        style: {
+                            'width': 2,
+                            'line-color': '#cbd5e1',
+                            'target-arrow-color': '#94a3b8',
+                            'target-arrow-shape': 'triangle',
+                            'curve-style': 'bezier',
+                            'arrow-scale': 0.8
+                        }
+                    },
+                    {
+                        selector: 'edge[?affected]',
+                        style: {
+                            'width': 3,
+                            'line-color': '#dc2626',
+                            'target-arrow-color': '#dc2626',
+                            'z-index': 10
+                        }
+                    },
+                    {
+                        selector: 'edge[count > 1]',
+                        style: {
+                            'label': 'data(count)',
+                            'font-size': '10px',
+                            'font-weight': 700,
+                            'color': '#334155',
+                            'text-background-color': '#ffffff',
+                            'text-background-opacity': 0.9,
+                            'text-background-padding': '3px',
+                            'text-background-shape': 'roundrectangle',
+                            'text-rotation': 'autorotate'
+                        }
+                    }
+                ],
+                layout: {
+                    name: 'preset',
+                    padding: 40
+                }
+            });
+
+            cy.on('tap', 'node', (evt) => {
+                const d = evt.target.data();
+                if (!d) return;
+                const id = d.id || '';
+                const type = d.type;
+
+                // vg-* / dg: no action
+                if (id.startsWith('vg-') || id === 'dg') {
+                    return;
+                }
+
+                // Vendor node other than the focus vendor: refocus on it
+                if ((type === 'VENDOR' || type === 'FOURTH_PARTY' || d.vendorId) && !d.focus) {
+                    clearGraphNodeHighlight();
+                    const vId = d.vendorId || (id.startsWith('v') ? parseInt(id.substring(1), 10) : null);
+                    if (vId) {
+                        const input = document.getElementById('vendor-picker-input');
+                        const clearBtn = document.getElementById('vendor-picker-clear');
+                        if (input) input.value = d.label || '';
+                        selectedVendorId = vId;
+                        if (clearBtn) clearBtn.style.display = 'inline-block';
+                        loadGraph(vId);
+                    }
+                    return;
+                }
+
+                // Service group: narrowing { impactLevel, criticality }
+                if (type === 'GROUP' && (d.groupOf === 'SERVICE' || id.startsWith('sg-'))) {
+                    highlightGraphNode(id);
+                    const imp = (d.impactLevel || '').toLowerCase();
+                    const crit = (d.criticality || '').toLowerCase();
+                    const count = d.count != null ? d.count : '';
+                    const tagText = `${imp} ${crit} services (${count})`.trim();
+                    applyServicesNarrowing({ impactLevel: d.impactLevel, criticality: d.criticality, count: d.count, tagText: tagText });
+                    return;
+                }
+
+                // System group: narrowing { criticality }
+                if (type === 'GROUP' && (d.groupOf === 'APPLICATION' || id.startsWith('ag-'))) {
+                    highlightGraphNode(id);
+                    const crit = (d.criticality || '').toLowerCase();
+                    const count = d.count != null ? d.count : '';
+                    const tagText = `${crit} systems (${count})`.trim();
+                    applyAppsNarrowing({ criticality: d.criticality, count: d.count, tagText: tagText });
+                    return;
+                }
+
+                // Single service node: narrowing { code }
+                if (type === 'SERVICE') {
+                    const code = d.code;
+                    if (code) {
+                        highlightGraphNode(id);
+                        applyServicesNarrowing({ code: code, tagText: code });
+                    }
+                    return;
+                }
+
+                // Single application node: narrowing { code }
+                if (type === 'APPLICATION') {
+                    const code = d.code;
+                    if (code) {
+                        highlightGraphNode(id);
+                        applyAppsNarrowing({ code: code, tagText: code });
+                    }
+                    return;
+                }
+            });
+
+            cy.on('mouseover', 'node', (evt) => {
+                const d = evt.target.data();
+                if (!d) return;
+                const id = d.id || '';
+                const type = d.type;
+                if ((d.vendorId && !d.focus) ||
+                    (type === 'GROUP' && (d.groupOf === 'APPLICATION' || d.groupOf === 'SERVICE' || id.startsWith('ag-') || id.startsWith('sg-'))) ||
+                    (type === 'SERVICE' && d.code) ||
+                    (type === 'APPLICATION' && d.code)) {
+                    cyContainer.style.cursor = 'pointer';
+                }
+            });
+
+            cy.on('mouseout', 'node', () => {
+                cyContainer.style.cursor = 'default';
             });
 
             cy.fit(null, 40);

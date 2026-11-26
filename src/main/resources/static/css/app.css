@@ -463,9 +463,41 @@ table.data-table tr:hover td {
 /* Graph container */
 #cy-container {
     width: 100%;
-    height: 600px;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 400px;
     background: #ffffff;
     border: 1px solid var(--border-color);
+    border-radius: 6px;
+    position: relative;
+}
+
+.graph-viewport-col {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+}
+
+.graph-help-text {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    flex-shrink: 0;
+}
+
+.graph-placeholder-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    background: #ffffff;
     border-radius: 6px;
 }
 
@@ -473,6 +505,55 @@ table.data-table tr:hover td {
     display: grid;
     grid-template-columns: 1fr 340px;
     gap: 1.5rem;
+    height: calc(100vh - 160px);
+    min-height: 520px;
+}
+
+#impact-panel {
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+@media (min-width: 769px) {
+    #graph-systems-body {
+        min-height: calc(100vh - 240px);
+    }
+}
+
+/* Narrowing bar component */
+.narrowing-bar {
+    margin-bottom: 0.5rem;
+}
+
+.narrowing-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    background-color: var(--teal-light);
+    color: var(--teal-dark);
+    border: 1px solid #99f6e4;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.narrowing-clear {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 0.25rem;
+    color: var(--teal-dark);
+    text-decoration: underline;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.narrowing-clear:hover {
+    color: var(--navy);
 }
 
 /* Auth / Login Page */
@@ -841,6 +922,85 @@ table.data-table tr:hover td {
     flex-shrink: 0;
 }
 
+/* Filter Chips Component (Impact panel & Incident services) */
+.filter-chips {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.filter-chip {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: inherit;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: #f8fafc;
+    color: var(--text-secondary);
+    cursor: pointer;
+    line-height: 1.25;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.filter-chip:hover:not(.active) {
+    background: #f1f5f9;
+    color: var(--text-primary);
+    border-color: var(--border-dark);
+}
+
+.filter-chip.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Card Paging Component */
+.card-paging {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.card-paging-info {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.card-paging-actions {
+    display: flex;
+    gap: 0.35rem;
+}
+
+/* Collapsible Header Component */
+.collapsible-header {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.collapsible-header:hover {
+    color: var(--teal);
+}
+
+.collapsible-arrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    transition: transform 0.2s ease;
+}
+
+.collapsible-header.open .collapsible-arrow {
+    transform: rotate(90deg);
+}
+
 /* Responsive / Mobile Styles (max-width: 768px) */
 @media (max-width: 768px) {
     html, body {
@@ -969,16 +1129,25 @@ table.data-table tr:hover td {
     /* Graph page: graph and Impact Assessment panel stack vertically, each full width */
     .graph-layout {
         grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
         gap: 1rem;
+    }
+
+    .graph-viewport-col {
+        height: auto;
     }
 
     #cy-container {
         width: 100%;
         height: 420px;
+        flex: none;
     }
 
     #impact-panel {
         width: 100%;
+        height: auto;
+        overflow-y: visible;
     }
 
     /* Graph header row and vendor picker */

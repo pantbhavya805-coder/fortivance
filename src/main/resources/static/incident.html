@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="/css/ai-loader.css">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
+
 <body>
     <header class="header-nav">
         <div class="brand-section">
@@ -31,14 +33,16 @@
 
     <main class="main-container">
         <!-- Security Flags Red Banner -->
-        <div id="flags-banner" style="display: none; background: #fee2e2; border: 1px solid #ef4444; border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; color: #991b1b;">
+        <div id="flags-banner"
+            style="display: none; background: #fee2e2; border: 1px solid #ef4444; border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; color: #991b1b;">
             <div style="font-weight: 700; margin-bottom: 0.35rem;">Security Flags Detected:</div>
             <ul id="flags-list" style="margin-left: 1.25rem; margin-bottom: 0;"></ul>
         </div>
 
         <!-- Breadcrumb & Header -->
         <div style="margin-bottom: 1rem;">
-            <a href="/incidents.html" style="font-size: 0.8125rem; color: var(--teal); text-decoration: none;">&larr; Back to Incident Triage</a>
+            <a href="/incidents.html" style="font-size: 0.8125rem; color: var(--teal); text-decoration: none;">&larr;
+                Back to Incident Triage</a>
         </div>
 
         <div class="page-header" style="align-items: flex-start;">
@@ -84,7 +88,8 @@
                         <span>AI Extraction Summary</span>
                         <span class="badge badge-ai" id="extraction-badge">AI-generated &bull; needs review</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.8125rem; margin-bottom: 0.75rem;">
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.8125rem; margin-bottom: 0.75rem;">
                         <div><strong>Incident Type:</strong> <span id="ext-type">-</span></div>
                         <div><strong>Confidence:</strong> <span id="ext-conf">-</span></div>
                         <div><strong>Detected At:</strong> <span id="ext-detected">-</span></div>
@@ -94,7 +99,8 @@
                     </div>
                     <div>
                         <strong style="font-size: 0.8125rem;">Extracted Incident Summary:</strong>
-                        <p id="ext-summary" style="margin-top: 0.25rem; font-size: 0.875rem; color: var(--text-primary); background: #f8fafc; padding: 0.75rem; border-radius: 4px; border: 1px solid var(--border-color);">
+                        <p id="ext-summary"
+                            style="margin-top: 0.25rem; font-size: 0.875rem; color: var(--text-primary); background: #f8fafc; padding: 0.75rem; border-radius: 4px; border: 1px solid var(--border-color);">
                             -
                         </p>
                     </div>
@@ -117,6 +123,19 @@
                         <span>Systemic Service Exposure</span>
                         <span id="services-badge" class="badge">--</span>
                     </div>
+
+                    <!-- Filter chips -->
+                    <div class="filter-chips" id="incident-services-filter-chips">
+                        <button type="button" class="filter-chip active" data-filter="ALL"
+                            id="inc-chip-all">All</button>
+                        <button type="button" class="filter-chip" data-filter="DISRUPTED"
+                            id="inc-chip-disrupted">Disrupted</button>
+                        <button type="button" class="filter-chip" data-filter="CRITICAL"
+                            id="inc-chip-critical">Critical</button>
+                        <button type="button" class="filter-chip" data-filter="CUSTOMER_FACING"
+                            id="inc-chip-customer">Customer-facing</button>
+                    </div>
+
                     <div class="table-responsive">
                         <table class="data-table">
                             <thead>
@@ -128,9 +147,22 @@
                                 </tr>
                             </thead>
                             <tbody id="services-tbody">
-                                <tr><td colspan="4" style="text-align: center;">Computing impact...</td></tr>
+                                <tr>
+                                    <td colspan="4" style="text-align: center;">Computing impact...</td>
+                                </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Paging controls -->
+                    <div class="card-paging" id="incident-services-paging">
+                        <span class="card-paging-info" id="incident-services-paging-info">0-0 of 0</span>
+                        <div class="card-paging-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" id="incident-services-btn-prev"
+                                disabled>Previous</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="incident-services-btn-next"
+                                disabled>Next</button>
+                        </div>
                     </div>
                 </div>
 
@@ -143,39 +175,52 @@
                             <span id="plan-status-badge" class="badge" style="display: none;"></span>
                         </div>
                     </div>
-                    
+
                     <!-- Response Plan Withheld Banner -->
-                    <div id="plan-withheld-box" style="display: none; padding: 1rem; background: #fee2e2; border: 1px solid #ef4444; border-radius: 4px; margin-bottom: 1rem;">
-                        <p style="color: #991b1b; font-weight: 600; margin-bottom: 0.75rem;">Response plan withheld: verify the sender first</p>
-                        <button id="verify-draft-btn" class="btn btn-primary" style="font-size: 0.8125rem;">Sender verified, draft plan</button>
+                    <div id="plan-withheld-box"
+                        style="display: none; padding: 1rem; background: #fee2e2; border: 1px solid #ef4444; border-radius: 4px; margin-bottom: 1rem;">
+                        <p style="color: #991b1b; font-weight: 600; margin-bottom: 0.75rem;">Response plan withheld:
+                            verify the sender first</p>
+                        <button id="verify-draft-btn" class="btn btn-primary" style="font-size: 0.8125rem;">Sender
+                            verified, draft plan</button>
                     </div>
 
                     <div id="plan-container" style="font-size: 0.875rem;">
                         <p id="plan-situation" style="margin-bottom: 0.75rem; font-weight: 500;"></p>
-                        
+
                         <div style="margin-bottom: 0.75rem;">
-                            <strong style="color: var(--navy); font-size: 0.8125rem; text-transform: uppercase;">Immediate Actions Required:</strong>
+                            <strong
+                                style="color: var(--navy); font-size: 0.8125rem; text-transform: uppercase;">Immediate
+                                Actions Required:</strong>
                             <ul id="plan-immediate-actions" style="margin-left: 1.25rem; margin-top: 0.25rem;"></ul>
                         </div>
 
                         <div style="margin-bottom: 0.75rem;">
-                            <strong style="color: var(--navy); font-size: 0.8125rem; text-transform: uppercase;">Analyst Decision Points:</strong>
+                            <strong style="color: var(--navy); font-size: 0.8125rem; text-transform: uppercase;">Analyst
+                                Decision Points:</strong>
                             <ul id="plan-decisions" style="margin-left: 1.25rem; margin-top: 0.25rem;"></ul>
                         </div>
 
                         <div style="margin-bottom: 0.75rem;">
-                            <strong style="color: var(--navy); font-size: 0.8125rem; text-transform: uppercase;">Questions For Vendor:</strong>
+                            <strong
+                                style="color: var(--navy); font-size: 0.8125rem; text-transform: uppercase;">Questions
+                                For Vendor:</strong>
                             <ul id="plan-questions" style="margin-left: 1.25rem; margin-top: 0.25rem;"></ul>
                         </div>
 
                         <div style="margin-bottom: 1rem;">
-                            <strong style="color: var(--navy); font-size: 0.8125rem; text-transform: uppercase;">Customer Communication:</strong>
-                            <p id="plan-comm" style="background: #f1f5f9; padding: 0.5rem; border-radius: 4px; margin-top: 0.25rem;"></p>
+                            <strong
+                                style="color: var(--navy); font-size: 0.8125rem; text-transform: uppercase;">Customer
+                                Communication:</strong>
+                            <p id="plan-comm"
+                                style="background: #f1f5f9; padding: 0.5rem; border-radius: 4px; margin-top: 0.25rem;">
+                            </p>
                         </div>
                     </div>
 
                     <!-- Plan Review & Decision Section -->
-                    <div id="plan-decision-section" style="display: none; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                    <div id="plan-decision-section"
+                        style="display: none; padding-top: 1rem; border-top: 1px solid var(--border-color);">
                         <!-- Approver-Only Actions (ROLE_APPROVER and PENDING) -->
                         <div id="approver-actions" style="display: none; gap: 0.75rem; align-items: center;">
                             <button id="approve-btn" class="btn btn-success">Approve Response Plan</button>
@@ -193,15 +238,21 @@
                 <div class="card" id="escalation-card" style="display: none;">
                     <div class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
                         <span>Escalation Note</span>
-                        <span class="badge badge-ai" id="escalation-ai-badge" style="display: none;">AI-GENERATED &bull; NEEDS REVIEW</span>
+                        <span class="badge badge-ai" id="escalation-ai-badge" style="display: none;">AI-GENERATED &bull;
+                            NEEDS REVIEW</span>
                     </div>
                     <div id="escalation-empty" style="font-size: 0.875rem;">
-                        <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">Draft a short note for senior management based on the approved plan.</p>
-                        <button id="escalation-draft-btn" class="btn btn-primary" style="font-size: 0.8125rem;">Draft escalation note</button>
+                        <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">Draft a short note for senior
+                            management based on the approved plan.</p>
+                        <button id="escalation-draft-btn" class="btn btn-primary" style="font-size: 0.8125rem;">Draft
+                            escalation note</button>
                     </div>
                     <div id="escalation-body" style="display: none; font-size: 0.875rem;">
-                        <div style="margin-bottom: 0.5rem;"><strong>Subject:</strong> <span id="esc-subject"></span></div>
-                        <p id="esc-summary" style="background: #f8fafc; padding: 0.75rem; border-radius: 4px; border: 1px solid var(--border-color); margin-bottom: 0.75rem;"></p>
+                        <div style="margin-bottom: 0.5rem;"><strong>Subject:</strong> <span id="esc-subject"></span>
+                        </div>
+                        <p id="esc-summary"
+                            style="background: #f8fafc; padding: 0.75rem; border-radius: 4px; border: 1px solid var(--border-color); margin-bottom: 0.75rem;">
+                        </p>
                         <div style="margin-bottom: 0.75rem;">
                             <strong>Services at risk:</strong>
                             <ul id="esc-services" style="margin-left: 1.25rem; margin-top: 0.25rem;"></ul>
@@ -210,11 +261,15 @@
                             <strong>Decisions needed:</strong>
                             <ul id="esc-decisions" style="margin-left: 1.25rem; margin-top: 0.25rem;"></ul>
                         </div>
-                        <div style="margin-bottom: 0.75rem;"><strong>Next update by:</strong> <span id="esc-next"></span></div>
-                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Analyst decision required. Fortivance does not determine reportability.</p>
+                        <div style="margin-bottom: 0.75rem;"><strong>Next update by:</strong> <span
+                                id="esc-next"></span></div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Analyst
+                            decision required. Fortivance does not determine reportability.</p>
                         <div style="display: flex; gap: 0.75rem; align-items: center;">
-                            <button id="escalation-copy-btn" class="btn btn-primary" style="font-size: 0.8125rem;">Copy</button>
-                            <span id="escalation-copy-status" style="font-size: 0.75rem; color: var(--text-secondary);"></span>
+                            <button id="escalation-copy-btn" class="btn btn-primary"
+                                style="font-size: 0.8125rem;">Copy</button>
+                            <span id="escalation-copy-status"
+                                style="font-size: 0.75rem; color: var(--text-secondary);"></span>
                         </div>
                     </div>
                 </div>
@@ -235,11 +290,117 @@
     <script>
         let deadlineTimestamp = null;
         let clockInterval = null;
+        let incidentServices = [];
+        let incidentServicesFilter = 'ALL';
+        let incidentServicesPage = 0;
+        const INCIDENT_SERVICES_PAGE_SIZE = 6;
+
+        function sortServicesByUrgency(list) {
+            return list.slice().sort((a, b) => {
+                const aDisrupted = a.impactLevel === 'DISRUPTED' ? 0 : 1;
+                const bDisrupted = b.impactLevel === 'DISRUPTED' ? 0 : 1;
+                if (aDisrupted !== bDisrupted) return aDisrupted - bDisrupted;
+
+                const aTol = a.impactToleranceHours != null ? a.impactToleranceHours : Infinity;
+                const bTol = b.impactToleranceHours != null ? b.impactToleranceHours : Infinity;
+                if (aTol !== bTol) return aTol - bTol;
+
+                const aCode = a.code || '';
+                const bCode = b.code || '';
+                return aCode.localeCompare(bCode);
+            });
+        }
+
+        function getFilteredIncidentServices() {
+            let filtered = incidentServices;
+            if (incidentServicesFilter === 'DISRUPTED') {
+                filtered = incidentServices.filter(s => s.impactLevel === 'DISRUPTED');
+            } else if (incidentServicesFilter === 'CRITICAL') {
+                filtered = incidentServices.filter(s => s.criticality === 'CRITICAL');
+            } else if (incidentServicesFilter === 'CUSTOMER_FACING') {
+                filtered = incidentServices.filter(s => Boolean(s.customerFacing));
+            }
+            return sortServicesByUrgency(filtered);
+        }
+
+        function renderIncidentServicesPage() {
+            const filtered = getFilteredIncidentServices();
+            const total = filtered.length;
+            const totalPages = Math.ceil(total / INCIDENT_SERVICES_PAGE_SIZE) || 1;
+            if (incidentServicesPage >= totalPages) {
+                incidentServicesPage = Math.max(0, totalPages - 1);
+            }
+
+            const start = incidentServicesPage * INCIDENT_SERVICES_PAGE_SIZE;
+            const end = Math.min(start + INCIDENT_SERVICES_PAGE_SIZE, total);
+            const pageItems = filtered.slice(start, end);
+
+            const tbody = document.getElementById('services-tbody');
+            if (!tbody) return;
+
+            if (pageItems.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-secondary); padding: 1.5rem;">No services match this filter</td></tr>';
+            } else {
+                tbody.innerHTML = pageItems.map(s => {
+                    const impact = escapeHtml(s.impactLevel);
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(s.name)}</strong><br><small style="color: #64748b;">${escapeHtml(s.code)}</small></td>
+                            <td><span class="badge ${impact === 'DISRUPTED' ? 'badge-disrupted' : 'badge-degraded'}">${impact}</span></td>
+                            <td>${escapeHtml(s.impactToleranceHours != null ? s.impactToleranceHours + 'h' : 'N/A')}</td>
+                            <td><small>${escapeHtml((s.viaApplications || []).join(', '))}</small></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            const from = total === 0 ? 0 : start + 1;
+            const to = end;
+            const pagingInfo = document.getElementById('incident-services-paging-info');
+            const btnPrev = document.getElementById('incident-services-btn-prev');
+            const btnNext = document.getElementById('incident-services-btn-next');
+
+            if (pagingInfo) pagingInfo.textContent = `${from.toLocaleString('en-IN')}-${to.toLocaleString('en-IN')} of ${total.toLocaleString('en-IN')}`;
+            if (btnPrev) btnPrev.disabled = incidentServicesPage <= 0;
+            if (btnNext) btnNext.disabled = to >= total || incidentServicesPage >= totalPages - 1;
+        }
 
         document.addEventListener('DOMContentLoaded', async () => {
             const user = await api.initNav('incidents');
             const params = new URLSearchParams(window.location.search);
             const incId = params.get('id') || '1';
+
+            // Bind incident services filter chips
+            const incChips = document.getElementById('incident-services-filter-chips');
+            if (incChips) {
+                incChips.querySelectorAll('.filter-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        incChips.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                        btn.classList.add('active');
+                        incidentServicesFilter = btn.getAttribute('data-filter') || 'ALL';
+                        incidentServicesPage = 0;
+                        renderIncidentServicesPage();
+                    });
+                });
+            }
+
+            // Bind incident services paging buttons
+            const incPrev = document.getElementById('incident-services-btn-prev');
+            const incNext = document.getElementById('incident-services-btn-next');
+            if (incPrev) {
+                incPrev.addEventListener('click', () => {
+                    if (incidentServicesPage > 0) {
+                        incidentServicesPage--;
+                        renderIncidentServicesPage();
+                    }
+                });
+            }
+            if (incNext) {
+                incNext.addEventListener('click', () => {
+                    incidentServicesPage++;
+                    renderIncidentServicesPage();
+                });
+            }
 
             try {
                 const inc = await api.get(`/api/incidents/${incId}`);
@@ -279,7 +440,7 @@
             const sevBadge = document.getElementById('inc-sev-badge');
             sevBadge.textContent = inc.severityReported;
             sevBadge.className = 'badge ' + (inc.severityReported === 'CRITICAL' ? 'badge-critical' :
-                                            inc.severityReported === 'HIGH' ? 'badge-high' : 'badge-medium');
+                inc.severityReported === 'HIGH' ? 'badge-high' : 'badge-medium');
 
             document.getElementById('inc-status-badge').textContent = inc.status;
 
@@ -315,20 +476,40 @@
 
             // Right Column: Affected Services
             if (inc.impact && inc.impact.services) {
-                document.getElementById('services-badge').textContent = `${inc.impact.summary.disruptedServices} Disrupted / ${inc.impact.summary.services} Exposed`;
-                document.getElementById('services-badge').className = 'badge ' + (inc.impact.summary.disruptedServices > 0 ? 'badge-critical' : 'badge-amber');
+                incidentServices = inc.impact.services;
+                incidentServicesPage = 0;
+                incidentServicesFilter = 'ALL';
 
-                document.getElementById('services-tbody').innerHTML = inc.impact.services.map(s => {
-                    const impact = escapeHtml(s.impactLevel);
-                    return `
-                        <tr>
-                            <td><strong>${escapeHtml(s.name)}</strong><br><small style="color: #64748b;">${escapeHtml(s.code)}</small></td>
-                            <td><span class="badge ${impact === 'DISRUPTED' ? 'badge-disrupted' : 'badge-degraded'}">${impact}</span></td>
-                            <td>${escapeHtml(s.impactToleranceHours)}h</td>
-                            <td><small>${escapeHtml((s.viaApplications || []).join(', '))}</small></td>
-                        </tr>
-                    `;
-                }).join('');
+                const sSummary = inc.impact.summary || {};
+                const totalCount = sSummary.services != null ? sSummary.services : incidentServices.length;
+                const disruptedCount = sSummary.disruptedServices != null ? sSummary.disruptedServices : incidentServices.filter(s => s.impactLevel === 'DISRUPTED').length;
+                const criticalCount = sSummary.criticalServices != null ? sSummary.criticalServices : incidentServices.filter(s => s.criticality === 'CRITICAL').length;
+                const customerFacingCount = sSummary.customerFacingServices != null ? sSummary.customerFacingServices : incidentServices.filter(s => s.customerFacing).length;
+
+                const sBadge = document.getElementById('services-badge');
+                if (sBadge) {
+                    sBadge.textContent = `${disruptedCount} Disrupted / ${totalCount} Exposed`;
+                    sBadge.className = 'badge ' + (disruptedCount > 0 ? 'badge-critical' : 'badge-amber');
+                }
+
+                // Update filter chips counts
+                const chipAll = document.getElementById('inc-chip-all');
+                const chipDisrupted = document.getElementById('inc-chip-disrupted');
+                const chipCritical = document.getElementById('inc-chip-critical');
+                const chipCustomer = document.getElementById('inc-chip-customer');
+                if (chipAll) chipAll.textContent = `All (${totalCount})`;
+                if (chipDisrupted) chipDisrupted.textContent = `Disrupted (${disruptedCount})`;
+                if (chipCritical) chipCritical.textContent = `Critical (${criticalCount})`;
+                if (chipCustomer) chipCustomer.textContent = `Customer-facing (${customerFacingCount})`;
+
+                // Reset active chip
+                const chipsContainer = document.getElementById('incident-services-filter-chips');
+                if (chipsContainer) {
+                    chipsContainer.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                    if (chipAll) chipAll.classList.add('active');
+                }
+
+                renderIncidentServicesPage();
             }
 
             // Right Column: Response Plan
@@ -346,7 +527,7 @@
             if (inc.plan) {
                 const status = inc.plan.reviewStatus || 'PENDING';
                 const badgeClass = status === 'APPROVED' ? 'badge-green' :
-                                   status === 'REJECTED' ? 'badge-grey' : 'badge-amber';
+                    status === 'REJECTED' ? 'badge-grey' : 'badge-amber';
                 planBadge.className = 'badge ' + badgeClass;
                 planBadge.textContent = status;
                 planBadge.style.display = 'inline-block';
@@ -369,7 +550,7 @@
 
                 const c = inc.plan.content || {};
                 document.getElementById('plan-situation').textContent = c.situationSummary || '';
-                
+
                 document.getElementById('plan-immediate-actions').innerHTML = (c.immediateActions || []).map(a => `
                     <li><strong>${escapeHtml(a.title)}</strong> &mdash; <em>${escapeHtml(a.ownerTeam)}</em> (Priority: ${escapeHtml(a.priority)}, Due: ${escapeHtml(a.dueInMinutes)}m)</li>
                 `).join('');
@@ -584,4 +765,5 @@
     </script>
     <script src="/js/glossary.js" data-guide="incidents"></script>
 </body>
+
 </html>
