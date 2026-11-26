@@ -1,0 +1,40 @@
+﻿Clustered register written to C:\Users\hp\Downloads\fortivance\fortivance\bench\data\clustered
+File counts (data rows exclude header; bytes include header):
+vendors_01.csv                1,500 rows    255,367 bytes
+vendors_02.csv                2,000 rows    316,087 bytes
+vendors_03.csv                1,500 rows    236,847 bytes
+systems_01.csv                1,200 rows    263,260 bytes
+services_01.csv                 400 rows     70,916 bytes
+vendor_dependencies.csv       4,468 rows    279,723 bytes
+
+Vendor dependency edges:
+  contract (parent -> subcontractor): 3,500
+  declared shared subcontractor: 690
+  vendor -> bank hosting provider: 278
+System -> vendor links: 3703
+Service -> essential system: 1654
+Service -> supporting system: 868
+
+Reach of all 5,000 vendors (share of the 400 business services they reach):
+median 0.5%, 90th percentile 3.2%, 99th percentile 11.8%, max 90.2%
+vendors reaching no service: 1,589; above 25%: 26; above 50%: 9
+
+Top 15 by services reached (70 critical services):
+vendor                             kind         relying systems services critical
+Trelvuni Zelvani V00004 Pvt Ltd    direct            98     361      361       64
+Quenlivo Talvex V00001 Pvt Ltd     direct            85     341      335       59
+Trelvuni Drovixa V02442 Pvt Ltd    4th party         86     341      335       59
+Quenlivo Talvex V01501 Pvt Ltd     4th party        129     277      259       46
+Kelzuno Myrqen V04694 Pvt Ltd      4th party         46     198      225       38
+Zorvexa Pelnivo V00005 Pvt Ltd     direct            45     198      225       38
+Varnyxo Qirnox V01503 Pvt Ltd      4th party         61     202      218       40
+Varnyxo Drovixa V04561 Pvt Ltd     4th party          8      23      217       41
+Zorvexa Talvex V00002 Pvt Ltd      direct            33     134      213       46
+Quenlivo Talvex V00006 Pvt Ltd     direct             0       4      200       32
+Fynzelo Zelvani V03668 Pvt Ltd     4th party          1      12      169       29
+Nexqora Qirnox V04120 Pvt Ltd      4th party          1      12      169       29
+Quenlivo Talvex V04489 Pvt Ltd     4th party          1      12      169       29
+Quenlivo Talvex V04915 Pvt Ltd     4th party          1      12      169       29
+Varnyxo Myrqen V00008 Pvt Ltd      direct             0      12      169       29
+
+Validation passed.

@@ -1,9 +1,10 @@
 # Loads the synthetic register into the BENCHMARK stack through the real import API, in dependency order.
 # Each file is checked first (apply=false); it is imported only if the check reports no errors.
 # Run only against the fortivance-bench stack, never against your normal local data or the VPS.
-param([string]$Base = "http://localhost:8080", [string]$User = "approver:Fortivance@2026")
+# -DataDir picks the data set: "data" (random wiring, the default) or "data\clustered".
+param([string]$Base = "http://localhost:8080", [string]$User = "approver:Fortivance@2026", [string]$DataDir = "data")
 
-$data = Join-Path $PSScriptRoot "data"
+$data = Join-Path $PSScriptRoot $DataDir
 $steps = @(
     @{ field = "vendors";  file = "vendors_01.csv" },
     @{ field = "vendors";  file = "vendors_02.csv" },

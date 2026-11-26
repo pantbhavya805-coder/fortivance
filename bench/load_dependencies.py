@@ -5,6 +5,8 @@ Benchmark only. Pairs that already exist (every parent -> subcontractor link, cr
 edge) are left as they are. Usage from the repo root (PowerShell):
 
     python bench\\load_dependencies.py | docker exec -i fortivance-bench-mysql sh -c 'mysql -u$MYSQL_USER -p$MYSQL_PASSWORD $MYSQL_DATABASE'
+
+An optional argument names another data folder, for example bench\\data\\clustered.
 """
 import csv
 import sys
@@ -18,7 +20,8 @@ def quote(s):
 
 
 def main():
-    with DATA.open(encoding='utf-8', newline='') as f:
+    data = Path(sys.argv[1]) / 'vendor_dependencies.csv' if len(sys.argv) > 1 else DATA
+    with data.open(encoding='utf-8', newline='') as f:
         pairs = [(r['vendor'], r['depends_on_vendor']) for r in csv.DictReader(f)]
     out = sys.stdout
     out.write('CREATE TEMPORARY TABLE bench_dep (vendor VARCHAR(200) NOT NULL, depends_on VARCHAR(200) NOT NULL);\n')

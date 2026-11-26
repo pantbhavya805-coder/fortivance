@@ -12,10 +12,25 @@ production or your normal local data: the import never deletes, so the records w
 |---|---|
 | `generate_vendor_register.py` | Writes the CSVs to `bench/data/` (ignored by git). Standard library only, seed 42, so the output is the same on every run. |
 | `generation_report.txt` | Output of the generator: row counts, link counts, the 20 hotspot vendors |
+| `generate_clustered_register.py` | Clustered data set for concentration risk (see below); ends with a preview of every vendor's reach |
+| `generation_report_clustered.txt` | Output of the clustered generator, including the top 15 vendors by reach |
 | `check_csv.py` | Independent check of the generated files against the import rules |
 | `docker-compose.bench.yml` | Second stack with its own containers and database; AI key and mail blanked |
 | `import.ps1` | Runs the import check on each file, then imports it, in dependency order |
 | `explain.sql` | `EXPLAIN ANALYZE` of the three queries in `dependency/ImpactService.java` |
+
+## Two data sets
+
+| Data set | Generator | Folder | Use |
+|---|---|---|---|
+| Random wiring | `generate_vendor_register.py` | `bench/data/` | Query timings. Every system has 8-14 vendors picked from the whole register, so hotspots reach up to 99% of services and vendors look alike. |
+| Clustered | `generate_clustered_register.py` | `bench/data/clustered/` | Concentration risk. Same totals, wired like a bank: business areas with their own systems and vendors, a shared platform layer, five hosting providers, and hidden fourth parties (an SMS aggregator, a payment gateway, ...) that many vendors rely on. The median vendor reaches 0.5% of services and 26 vendors reach more than 25%. Report: `generation_report_clustered.txt`. |
+
+To use the clustered set, follow the steps below with `generate_clustered_register.py`,
+`check_csv.py bench\data\clustered`, `import.ps1 -DataDir data\clustered` and
+`load_dependencies.py bench\data\clustered`. Start from an empty benchmark database
+(`docker compose -p fortivance-bench down -v`, then step 2): the import never deletes, so loading both sets into one
+database would give 10,000 vendors.
 
 ## Run it (PowerShell, from the repo root)
 
