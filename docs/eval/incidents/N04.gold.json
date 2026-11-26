@@ -1,0 +1,26 @@
+{
+  "id": "N04",
+  "file": "N04.txt",
+  "writer": "Claude",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "NimbusCloud Infra Pvt Ltd",
+    "affected_vendor": "NimbusCloud Infra Pvt Ltd",
+    "sender_email": "status-notify@nimbuscloud.example",
+    "reference_no": "NC-STAT-2026-0918A",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": "2026-09-18T13:42+05:30",
+    "detected_at": "2026-09-18T14:02+05:30",
+    "notified_at": "2026-09-18T16:25+05:30",
+    "resolved_at": "2026-09-18T16:05+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Notice time is the email Date header (16:25), not the 16:20 status post. Resolved 16:05 is when instances ran normally. No severity stated."
+}

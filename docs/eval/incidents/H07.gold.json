@@ -1,0 +1,28 @@
+{
+  "id": "H07",
+  "file": "H07.txt",
+  "writer": "Claude",
+  "category": "HARD",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "SwiftRemit Gateway Pvt Ltd",
+    "affected_vendor": "SwiftRemit Gateway Pvt Ltd",
+    "sender_email": "client.notices@swiftremit.example",
+    "reference_no": "SRG-NOT-2026-0144",
+    "incident_type": "OTHER",
+    "incident_type_also_accepted": [
+      "DEGRADATION"
+    ],
+    "severity": null,
+    "incident_started_at": "2026-10-16T10:20+05:30",
+    "detected_at": null,
+    "notified_at": "2026-10-16T13:10+05:30",
+    "resolved_at": "2026-10-16T11:05+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Vague \"service irregularity\"; messages delayed, so DEGRADATION also accepted. No separate detection time, no severity."
+}

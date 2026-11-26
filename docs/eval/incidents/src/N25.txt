@@ -1,0 +1,44 @@
+# PayRail Switching Services Pvt Ltd
+
+Security Office | security.office@payrail.example
+
+Reference: PR-SEC-2026-0031
+Date: 9 November 2026, 18:00 IST
+
+To: Chief Information Security Officer, Deccan Meridian Bank Ltd
+Copy: Head of Payments, Deccan Meridian Bank Ltd
+
+# Subject: Notification of a data security incident - card numbers recorded in application logs
+
+Dear Sir/Madam,
+
+PayRail Switching Services hereby notifies Deccan Meridian Bank of a data security incident in the card
+transaction processing service that we provide to the bank.
+
+Background. A software release deployed to the production card switch at 23:30 IST on 6 November 2026 contained a
+logging change that wrote full card numbers (PAN) and expiry dates, in clear text, to an application log file.
+CVV values and PINs were not logged.
+
+Detection. Our internal audit team identified the issue during a routine log review at 11:20 IST on 9 November
+2026.
+
+Scope. Between the release and the detection, card details of approximately 18,400 Deccan Meridian Bank cardholders
+were written to the log file. The log file was accessible to 14 PayRail production support staff. There is no
+evidence that the data was copied or misused, but we cannot exclude that card data was viewed by staff who were
+not authorised to see it.
+
+Actions taken. The logging change was reverted at 14:10 IST on 9 November. The affected log files and their backups
+were securely purged by 15:45 IST on the same day. Access reviews of the 14 staff members are under way.
+
+Severity. PayRail has classified this incident as High.
+
+Further steps. Remediation and the investigation are in progress, and we will confirm when the incident is closed.
+We will share the list of affected card numbers with the bank through the secure file transfer channel, and we
+recommend that the bank consider whether card reissue or enhanced monitoring is needed. We will also report the
+incident as required to the card networks.
+
+Yours faithfully,
+
+For PayRail Switching Services Pvt Ltd
+
+Chief Information Security Officer

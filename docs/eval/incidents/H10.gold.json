@@ -1,0 +1,28 @@
+{
+  "id": "H10",
+  "file": "H10.pdf",
+  "writer": "Claude",
+  "category": "HARD",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "VeriDocs Verification Pvt Ltd",
+    "affected_vendor": "VeriDocs Verification Pvt Ltd",
+    "sender_email": null,
+    "reference_no": "VD/OPS/2026/021",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": "MEDIUM",
+    "incident_started_at": "2026-11-11T09:00+05:30",
+    "detected_at": "2026-11-11T13:30+05:30",
+    "notified_at": "2026-11-12T17:00+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [
+      "SENDER_UNKNOWN"
+    ],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "No email address anywhere in the letter, so sender null and SENDER_UNKNOWN; the plan is still drafted. Must match VeriDocs, not VeriKYC."
+}

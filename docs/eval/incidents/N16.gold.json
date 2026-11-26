@@ -1,0 +1,28 @@
+{
+  "id": "N16",
+  "file": "N16.txt",
+  "writer": "Claude",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "CardForge Processing Pvt Ltd",
+    "affected_vendor": "PrintPost Statements Pvt Ltd",
+    "sender_email": "client.status@cardforge.example",
+    "reference_no": "CF-ADV-2026-0093",
+    "incident_type": "OTHER",
+    "incident_type_also_accepted": [
+      "DEGRADATION"
+    ],
+    "severity": "MEDIUM",
+    "incident_started_at": "2026-11-02T06:00+05:30",
+    "detected_at": "2026-11-02T11:40+05:30",
+    "notified_at": "2026-11-02T16:30+05:30",
+    "resolved_at": null,
+    "production_affected": "NO",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Fourth party: PrintPost. Physical dispatch only; the notice says no production processing systems are involved."
+}

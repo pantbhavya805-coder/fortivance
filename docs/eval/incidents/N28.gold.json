@@ -1,0 +1,26 @@
+{
+  "id": "N28",
+  "file": "N28.txt",
+  "writer": "Claude",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "Sentinel Fraud Analytics Pvt Ltd",
+    "affected_vendor": "Sentinel Fraud Analytics Pvt Ltd",
+    "sender_email": "ciso.office@sentinelfa.example",
+    "reference_no": "SFA-SEC-2026-0007",
+    "incident_type": "RANSOMWARE",
+    "incident_type_also_accepted": [],
+    "severity": "MEDIUM",
+    "incident_started_at": "2026-09-14T03:15+05:30",
+    "detected_at": "2026-09-14T03:40+05:30",
+    "notified_at": "2026-09-14T12:30+05:30",
+    "resolved_at": "2026-09-14T11:50+05:30",
+    "production_affected": "NO",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Corporate network only; production NO. Contained 05:10 is not resolution; file services restored 11:50 is."
+}

@@ -1,0 +1,45 @@
+# QuickLend Tech Pvt Ltd
+
+Vendor Risk Office | vendor.risk@quicklend.example
+
+Ref: QL/IN/2026/044
+Date: 22 October 2026, 11:15 IST
+
+To
+The Head of Third Party Risk Management
+Deccan Meridian Bank Ltd
+
+# Subject: Notification of incident - credit bureau data feed unavailable
+
+Dear Sir/Madam,
+
+We write to notify you, as required under our services agreement, of an incident affecting the digital loan
+platform that QuickLend operates for Deccan Meridian Bank.
+
+1. Description. BureauLink Credit Data, the credit bureau data provider that QuickLend uses as a subcontractor for
+credit reports, suffered an outage of its report delivery service. From 18:50 IST on 21 October 2026, credit report
+requests from the QuickLend platform to BureauLink returned errors.
+
+2. Detection. QuickLend detected the problem at 19:25 IST on 21 October 2026, when our monitoring of failed bureau
+calls crossed its alert threshold.
+
+3. Impact. Loan applications on the Deccan Meridian Bank digital personal loan journey that needed a credit report
+could not receive an automated decision. 214 applications were placed in a pending queue. Customers were shown a
+message that their application was under review. The production digital loan platform otherwise remained
+available. No customer data was lost or exposed.
+
+4. Resolution. BureauLink restored its report delivery service at 07:40 IST on 22 October 2026. The pending queue
+was processed by 09:30 IST and all 214 applications have now received decisions.
+
+5. Classification. QuickLend has classified this as a Severity 2 (High) incident.
+
+6. Next steps. We have asked BureauLink for a root cause report and will forward it to you. We are also assessing a
+second bureau connection so that decisions can continue if one bureau is unavailable.
+
+Please write to the Vendor Risk Office at the address above for any further information.
+
+Yours faithfully,
+
+For QuickLend Tech Pvt Ltd
+
+Head - Vendor Risk and Compliance

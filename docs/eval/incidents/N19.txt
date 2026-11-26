@@ -1,0 +1,39 @@
+From: PayRight Security <security@payright.example>
+To: vendor.incidents@deccanmeridianbank.example
+Cc: Relationship Manager - DMB <rm.dmb@payright.example>
+Date: Wed, 07 Oct 2026 13:20:00 +0530
+Subject: Security incident notification - PRW-SEC-2026-0012 - exposed API credential
+
+Dear Deccan Meridian Bank Third Party Risk team,
+
+PayRight Wallet Pvt Ltd is notifying you of a security incident involving a credential for the production wallet
+platform we operate for Deccan Meridian Bank.
+
+Reference: PRW-SEC-2026-0012
+Classification: Unauthorised access risk - exposed credential
+Severity: High
+
+What happened
+On 5 October 2026 at 14:12 IST, a PayRight developer committed a configuration file to a public code repository.
+The file contained an API key with read access to the production wallet API used for Deccan Meridian Bank wallet
+accounts. Our secret-scanning service alerted us to the exposed key on 7 October 2026 at 09:48 IST.
+
+Containment
+- The API key was revoked at 10:05 IST on 7 October 2026 and replaced.
+- The repository was made private at 10:20 IST and the file removed from its history.
+
+Impact assessment
+The key allowed read access to wallet account balances and transaction histories in production. Wallet services
+remained available throughout. We are reviewing API access logs for the period the key was exposed. At this stage
+we cannot rule out that customer wallet data was accessed by an unauthorised party.
+
+Next steps
+- We will complete the access log review and confirm by 9 October 2026 whether the key was used by anyone other
+  than PayRight systems.
+- If customer data was accessed, we will share the list of affected wallet accounts with you.
+
+The investigation is ongoing and we will notify you when it is closed.
+
+Regards,
+Information Security Office
+PayRight Wallet Pvt Ltd

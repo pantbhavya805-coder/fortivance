@@ -1,0 +1,28 @@
+{
+  "id": "N07",
+  "file": "N07.txt",
+  "writer": "Claude",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "HelpDesk360 Support Pvt Ltd",
+    "affected_vendor": "HelpDesk360 Support Pvt Ltd",
+    "sender_email": "servicedesk@helpdesk360.example",
+    "reference_no": "HD360-CHG-2026-1187",
+    "incident_type": "OTHER",
+    "incident_type_also_accepted": [
+      "OUTAGE"
+    ],
+    "severity": "LOW",
+    "incident_started_at": "2026-10-12T23:00+05:30",
+    "detected_at": "2026-10-12T23:05+05:30",
+    "notified_at": "2026-10-13T09:30+05:30",
+    "resolved_at": "2026-10-13T01:15+05:30",
+    "production_affected": "NO",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Staging only, so production NO. Priority P4 maps to LOW. Resolved 01:15 when staging was released (upgrade finished 01:10)."
+}

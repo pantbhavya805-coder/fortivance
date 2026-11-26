@@ -1,0 +1,26 @@
+{
+  "id": "N10",
+  "file": "N10.pdf",
+  "writer": "Claude",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "QuickLend Tech Pvt Ltd",
+    "affected_vendor": "BureauLink Credit Data Pvt Ltd",
+    "sender_email": "vendor.risk@quicklend.example",
+    "reference_no": "QL/IN/2026/044",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-10-21T18:50+05:30",
+    "detected_at": "2026-10-21T19:25+05:30",
+    "notified_at": "2026-10-22T11:15+05:30",
+    "resolved_at": "2026-10-22T07:40+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Fourth party: BureauLink is QuickLend's subcontractor. Resolved 07:40 when BureauLink restored service (queue cleared 09:30)."
+}

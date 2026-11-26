@@ -1,0 +1,29 @@
+{
+  "id": "N22",
+  "file": "N22.txt",
+  "writer": "Claude",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "Kavach SOC Services Pvt Ltd",
+    "affected_vendor": "Kavach SOC Services Pvt Ltd",
+    "sender_email": "client.desk@kavachsoc.example",
+    "reference_no": "KSOC-INC-2026-2231",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [
+      "OTHER",
+      "OUTAGE"
+    ],
+    "severity": "HIGH",
+    "incident_started_at": "2026-10-29T01:10+05:30",
+    "detected_at": "2026-10-29T06:55+05:30",
+    "notified_at": "2026-10-29T10:40+05:30",
+    "resolved_at": "2026-10-29T07:12+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Monitoring gap: the vendor calls it a service degradation; OTHER and OUTAGE (ingestion stopped) also accepted. P2 maps to HIGH."
+}

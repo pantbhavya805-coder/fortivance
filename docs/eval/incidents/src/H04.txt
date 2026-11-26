@@ -1,0 +1,39 @@
+# Orbit Data Centres Pvt Ltd
+
+Customer Operations | customer.ops@orbitdc.example
+
+Our Ref: ODC/INC/2026/117
+Sent: 05/11/2026 10:00 AM IST
+
+To,
+The Manager - Vendor Management,
+Deccan Meridian Bank Ltd
+
+# Sub: Incident report - power interruption in Data Hall 2
+
+Dear Sir/Madam,
+
+We regret to inform you of a power interruption that affected customer racks in Data Hall 2 of our Navi Mumbai
+facility.
+
+On 04/11/2026 at 2:30 PM, one of the two UPS systems serving Data Hall 2 failed during a routine battery test.
+The transfer to the second UPS did not complete for a section of the hall, and racks in rows F to H, including
+the racks of Deccan Meridian Bank, lost power. Our building management system raised an alarm at 2:34 PM.
+
+Power to all affected racks was restored at 4:05 PM on 04/11/2026 after the faulty transfer switch was bypassed.
+Bank systems in the affected racks were unavailable during this time and were restarted by the bank's own teams
+once power returned.
+
+We have classified this as a Severity 1 (Critical) incident. No customer data was affected.
+
+The faulty transfer switch will be replaced on 08/11/2026 under a planned maintenance window. A detailed root
+cause analysis will be shared by 12/11/2026.
+
+We sincerely apologise for the disruption.
+
+Thanking you,
+
+Yours faithfully,
+For Orbit Data Centres Pvt Ltd
+
+Head - Customer Operations

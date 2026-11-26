@@ -1,0 +1,24 @@
+From: SwiftRemit Client Notices <client.notices@swiftremit.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Fri, 16 Oct 2026 13:10:00 +0530
+Subject: Client notice SRG-NOT-2026-0144 - service irregularity, inward remittances
+
+Dear Client,
+
+SwiftRemit Gateway wishes to inform you that we observed a service irregularity affecting a subset of inward
+remittance messages for Deccan Meridian Bank between 10:20 and 11:05 IST on 16 October 2026.
+
+During this period some messages were held in an internal queue before being passed to the bank. All held
+messages were subsequently processed and delivered, with a delay of up to 45 minutes. Normal processing resumed
+at 11:05 IST and has remained stable since.
+
+Our records indicate that 312 messages were affected. A list of message references is available on request.
+No messages were lost and no customer information was affected.
+
+We are reviewing the cause and will share our findings in due course.
+
+Notice reference: SRG-NOT-2026-0144
+
+Kind regards,
+Client Services
+SwiftRemit Gateway Pvt Ltd

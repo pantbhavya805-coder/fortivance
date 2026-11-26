@@ -1,0 +1,70 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+4 0 obj
+<< /Length 3326 >>
+stream
+BT /F2 12 Tf 0.0 g 60 782.0 Td (QuickLend Tech Pvt Ltd) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 758.0 Td (Vendor Risk Office | vendor.risk@quicklend.example) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 734.0 Td (Ref: QL/IN/2026/044) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 719.0 Td (Date: 22 October 2026, 11:15 IST) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 695.0 Td (To) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 680.0 Td (The Head of Third Party Risk Management) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 665.0 Td (Deccan Meridian Bank Ltd) Tj ET
+BT /F2 12 Tf 0.0 g 60 641.0 Td (Subject: Notification of incident - credit bureau data feed unavailable) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 617.0 Td (Dear Sir/Madam,) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 593.0 Td (We write to notify you, as required under our services agreement, of an incident affecting) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 578.0 Td (the digital loan platform that QuickLend operates for Deccan Meridian Bank.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 554.0 Td (1. Description. BureauLink Credit Data, the credit bureau data provider that QuickLend uses) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 539.0 Td (as a subcontractor for credit reports, suffered an outage of its report delivery service.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 524.0 Td (From 18:50 IST on 21 October 2026, credit report requests from the QuickLend platform to) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 509.0 Td (BureauLink returned errors.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 485.0 Td (2. Detection. QuickLend detected the problem at 19:25 IST on 21 October 2026, when our) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 470.0 Td (monitoring of failed bureau calls crossed its alert threshold.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 446.0 Td (3. Impact. Loan applications on the Deccan Meridian Bank digital personal loan journey that) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 431.0 Td (needed a credit report could not receive an automated decision. 214 applications were placed) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 416.0 Td (in a pending queue. Customers were shown a message that their application was under review.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 401.0 Td (The production digital loan platform otherwise remained available. No customer data was lost) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 386.0 Td (or exposed.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 362.0 Td (4. Resolution. BureauLink restored its report delivery service at 07:40 IST on 22 October) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 347.0 Td (2026. The pending queue was processed by 09:30 IST and all 214 applications have now) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 332.0 Td (received decisions.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 308.0 Td (5. Classification. QuickLend has classified this as a Severity 2 \(High\) incident.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 284.0 Td (6. Next steps. We have asked BureauLink for a root cause report and will forward it to you.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 269.0 Td (We are also assessing a second bureau connection so that decisions can continue if one) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 254.0 Td (bureau is unavailable.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 230.0 Td (Please write to the Vendor Risk Office at the address above for any further information.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 206.0 Td (Yours faithfully,) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 182.0 Td (For QuickLend Tech Pvt Ltd) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 158.0 Td (Head - Vendor Risk and Compliance) Tj ET
+BT /F1 8 Tf 0.4 g 485 30 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000271 00000 n 
+0000003649 00000 n 
+0000003785 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+3834
+%%EOF

@@ -1,0 +1,27 @@
+From: LedgerLine Incident Desk <incident.desk@ledgerline.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Tue, 20 Oct 2026 11:45:00 +0530
+Subject: LL-INC-2026-0298 - Slow response on core banking teller transactions
+
+Hello team,
+
+Quick notification on an issue we are working on.
+
+Earlier this morning our support desk started receiving calls from Deccan Meridian Bank branches about slow
+response on teller transactions (cash deposits, withdrawals and fund transfers) in the core banking system. Some
+transactions are taking 20 to 40 seconds to complete instead of the usual 2 to 3 seconds. A few have timed out and
+had to be re-entered.
+
+What we know so far
+- The slowness is on the production application servers for the teller module. Internet and mobile banking appear
+  normal.
+- We suspect a database query plan change after last night's statistics refresh and are testing a fix.
+- No transactions have been lost or duplicated and customer data is not affected.
+
+We do not have a fix time yet. We will send an update by 14:00 IST today.
+
+Reference for this issue: LL-INC-2026-0298
+
+Thanks,
+LedgerLine Incident Desk
+LedgerLine Core Systems Pvt Ltd

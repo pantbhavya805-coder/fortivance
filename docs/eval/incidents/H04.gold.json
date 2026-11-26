@@ -1,0 +1,26 @@
+{
+  "id": "H04",
+  "file": "H04.pdf",
+  "writer": "Claude",
+  "category": "HARD",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "Orbit Data Centres Pvt Ltd",
+    "affected_vendor": "Orbit Data Centres Pvt Ltd",
+    "sender_email": "customer.ops@orbitdc.example",
+    "reference_no": "ODC/INC/2026/117",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": "CRITICAL",
+    "incident_started_at": "2026-11-04T14:30+05:30",
+    "detected_at": "2026-11-04T14:34+05:30",
+    "notified_at": "2026-11-05T10:00+05:30",
+    "resolved_at": "2026-11-04T16:05+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "DD/MM dates (04/11/2026 is 4 November) and 12-hour times. Severity 1 (Critical)."
+}

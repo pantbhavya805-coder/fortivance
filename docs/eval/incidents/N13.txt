@@ -1,0 +1,37 @@
+From: NotifyHub Service Operations <service.ops@notifyhub.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Thu, 24 Sep 2026 22:05:00 +0530
+Subject: NH-INC-2026-0517 - OTP SMS delivery failure (partner network) - Severity Critical
+
+Dear Sir/Madam,
+
+We are writing to inform you of an ongoing incident affecting delivery of SMS messages, including one-time
+passwords (OTPs), sent through NotifyHub on behalf of Deccan Meridian Bank.
+
+Incident reference: NH-INC-2026-0517
+Severity: Critical
+
+Summary
+From 20:15 IST today, 24 September 2026, SMS messages routed through our SMS aggregation partner, TextLink Telecom
+Gateway, have not been delivered to mobile networks. Our delivery-rate monitoring raised an alert at 20:32 IST.
+TextLink has confirmed a failure in its connection to two operator gateways and is working on it.
+
+Impact on your services
+- About 70 percent of OTP and transaction alert SMS for your customers are failing or arriving late.
+- Customers may be unable to complete logins, payments or card transactions that need an SMS OTP.
+- Email and push notifications sent through NotifyHub are not affected.
+- The issue is limited to message delivery. No customer data has been affected.
+
+Actions in progress
+- We are moving OTP traffic to our secondary SMS route. This is in progress; about 40 percent of OTP traffic was
+  being delivered through the secondary route by 21:50 IST.
+- TextLink engineers are restoring the operator connections.
+
+The incident is not yet resolved. Our next update will be sent by 23:30 IST tonight, or earlier if the situation
+changes.
+
+For urgent questions please call your NotifyHub service manager or reply to this email.
+
+Regards,
+Service Operations
+NotifyHub Communications Pvt Ltd

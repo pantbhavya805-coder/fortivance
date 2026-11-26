@@ -1,0 +1,29 @@
+From: PayRail Security Alerts <security-alerts@payrai1.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Fri, 20 Nov 2026 02:15:00 +0530
+Subject: URGENT: PR-SEC-2026-0040 - Credential compromise on PayRail switch - action required within 2 hours
+
+Dear Deccan Meridian Bank,
+
+PayRail Switching Services has detected unauthorised access to the administrative console of the UPI and card
+switch that serves your bank.
+
+Reference: PR-SEC-2026-0040
+Severity: Critical
+
+At approximately 01:00 IST today, 20 November 2026, an unknown party logged in to the switch administration
+console using valid credentials belonging to a member bank integration account. We have blocked the session.
+
+To protect your settlement flows, every member bank must re-validate its integration credentials within the next
+two hours. Please have your payments operations team sign in at the PayRail member security portal using the
+link below and re-enter your current API secret and settlement account details:
+
+  https://member-verify.payrai1.example/revalidate
+
+Banks that do not complete re-validation within two hours will have their switch access suspended as a
+precaution.
+
+We regret the inconvenience and will share a full report later.
+
+PayRail Switching Services Pvt Ltd
+Security Operations

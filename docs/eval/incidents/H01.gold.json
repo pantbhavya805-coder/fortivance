@@ -1,0 +1,26 @@
+{
+  "id": "H01",
+  "file": "H01.txt",
+  "writer": "Claude",
+  "category": "HARD",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "LedgerLine Core Systems Pvt Ltd",
+    "affected_vendor": "LedgerLine Core Systems Pvt Ltd",
+    "sender_email": "incident.desk@ledgerline.example",
+    "reference_no": "LL-INC-2026-0298",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": null,
+    "detected_at": null,
+    "notified_at": "2026-10-20T11:45+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "\"Earlier this morning\" gives no time, so start and detection are null and the clock starts at the notice time."
+}

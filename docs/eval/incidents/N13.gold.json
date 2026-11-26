@@ -1,0 +1,28 @@
+{
+  "id": "N13",
+  "file": "N13.txt",
+  "writer": "Claude",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "NotifyHub Communications Pvt Ltd",
+    "affected_vendor": "TextLink Telecom Gateway Pvt Ltd",
+    "sender_email": "service.ops@notifyhub.example",
+    "reference_no": "NH-INC-2026-0517",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [
+      "DEGRADATION"
+    ],
+    "severity": "CRITICAL",
+    "incident_started_at": "2026-09-24T20:15+05:30",
+    "detected_at": "2026-09-24T20:32+05:30",
+    "notified_at": "2026-09-24T22:05+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Fourth party: TextLink. Ongoing, so resolved null. About 70 percent of SMS failing; DEGRADATION also accepted."
+}

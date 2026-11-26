@@ -1,0 +1,38 @@
+From: LedgerLine Incident Desk <incident.desk@ledgerline.example>
+To: Vendor Incidents, Deccan Meridian Bank <vendor.incidents@deccanmeridianbank.example>
+Date: Tue, 03 Nov 2026 05:10:00 +0530
+Subject: [LL-INC-2026-0311] Resolved: End-of-day batch failure on core banking (DMB production)
+
+Dear Deccan Meridian Bank team,
+
+This is formal notification of an incident affecting the LedgerLine core banking batch platform that we operate
+for Deccan Meridian Bank.
+
+Reference: LL-INC-2026-0311
+Severity: High
+Status: Resolved
+
+What happened
+The end-of-day (EOD) batch for 2 November 2026 started on schedule. At 01:20 IST on 3 November the interest
+accrual step failed because the batch database ran out of temporary tablespace, and the remaining EOD steps
+stopped. Our batch monitoring raised an alert at 01:35 IST and the on-call team began recovery.
+
+Impact
+- EOD processing on the production core banking system was delayed by about three hours.
+- Until the batch completed, branch and digital channels showed the previous day's balances for accounts with
+  overnight interest postings, and the start of day for 3 November was delayed.
+- No transactions were lost and no customer data was affected.
+
+Resolution
+The tablespace was extended, the failed step was restarted from its checkpoint and the batch completed at 04:40
+IST. Start of day for 3 November was opened at 04:55 IST. All reconciliations have matched.
+
+Next steps
+We will share a root cause analysis within five working days, including the capacity alerting changes we are
+making so that tablespace usage is flagged well before it runs out.
+
+Please contact the incident desk at this address with any questions.
+
+Regards,
+Incident Management
+LedgerLine Core Systems Pvt Ltd

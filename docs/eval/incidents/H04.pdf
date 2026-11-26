@@ -1,0 +1,63 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+4 0 obj
+<< /Length 2455 >>
+stream
+BT /F2 12 Tf 0.0 g 60 782.0 Td (Orbit Data Centres Pvt Ltd) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 758.0 Td (Customer Operations | customer.ops@orbitdc.example) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 734.0 Td (Our Ref: ODC/INC/2026/117) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 719.0 Td (Sent: 05/11/2026 10:00 AM IST) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 695.0 Td (To,) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 680.0 Td (The Manager - Vendor Management,) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 665.0 Td (Deccan Meridian Bank Ltd) Tj ET
+BT /F2 12 Tf 0.0 g 60 641.0 Td (Sub: Incident report - power interruption in Data Hall 2) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 617.0 Td (Dear Sir/Madam,) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 593.0 Td (We regret to inform you of a power interruption that affected customer racks in Data Hall 2) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 578.0 Td (of our Navi Mumbai facility.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 554.0 Td (On 04/11/2026 at 2:30 PM, one of the two UPS systems serving Data Hall 2 failed during a) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 539.0 Td (routine battery test. The transfer to the second UPS did not complete for a section of the) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 524.0 Td (hall, and racks in rows F to H, including the racks of Deccan Meridian Bank, lost power. Our) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 509.0 Td (building management system raised an alarm at 2:34 PM.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 485.0 Td (Power to all affected racks was restored at 4:05 PM on 04/11/2026 after the faulty transfer) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 470.0 Td (switch was bypassed. Bank systems in the affected racks were unavailable during this time) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 455.0 Td (and were restarted by the bank's own teams once power returned.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 431.0 Td (We have classified this as a Severity 1 \(Critical\) incident. No customer data was affected.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 407.0 Td (The faulty transfer switch will be replaced on 08/11/2026 under a planned maintenance) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 392.0 Td (window. A detailed root cause analysis will be shared by 12/11/2026.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 368.0 Td (We sincerely apologise for the disruption.) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 344.0 Td (Thanking you,) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 320.0 Td (Yours faithfully,) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 305.0 Td (For Orbit Data Centres Pvt Ltd) Tj ET
+BT /F1 10.5 Tf 0.0 g 60 281.0 Td (Head - Customer Operations) Tj ET
+BT /F1 8 Tf 0.4 g 485 30 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000271 00000 n 
+0000002778 00000 n 
+0000002914 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+2963
+%%EOF

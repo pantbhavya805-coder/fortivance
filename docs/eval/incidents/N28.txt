@@ -1,0 +1,35 @@
+From: Sentinel Fraud Analytics - CISO Office <ciso.office@sentinelfa.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Mon, 14 Sep 2026 12:30:00 +0530
+Subject: SFA-SEC-2026-0007: Ransomware event in Sentinel corporate network (contained)
+
+Dear Deccan Meridian Bank,
+
+We are informing all banking clients of a ransomware event in the Sentinel Fraud Analytics corporate IT
+environment.
+
+Reference: SFA-SEC-2026-0007
+Severity: Medium
+
+Timeline (IST, 14 September 2026)
+- 03:15 Encryption activity began on a corporate file server and three staff laptops in our Pune office.
+- 03:40 Our endpoint detection tool raised an alert and the security operations team began response.
+- 05:10 The affected devices were isolated from the network and the ransomware was contained.
+- 11:50 The corporate file server was restored from backup and corporate file services were back to normal.
+
+Scope
+The fraud scoring production environment that serves Deccan Meridian Bank runs in a separate, segregated
+environment and was not affected. No production systems were involved and real-time fraud scoring continued
+without interruption. The affected corporate systems do not hold any customer or bank data.
+
+Further actions
+- Forensic analysis by an external incident response firm is under way.
+- All corporate credentials are being reset as a precaution.
+- We have informed CERT-In.
+
+A detailed report will be shared within 10 working days. Please contact the CISO office if you need anything
+further for your own assessment.
+
+Yours sincerely,
+Office of the CISO
+Sentinel Fraud Analytics Pvt Ltd

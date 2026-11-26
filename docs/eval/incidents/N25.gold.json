@@ -1,0 +1,26 @@
+{
+  "id": "N25",
+  "file": "N25.pdf",
+  "writer": "Claude",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "PayRail Switching Services Pvt Ltd",
+    "affected_vendor": "PayRail Switching Services Pvt Ltd",
+    "sender_email": "security.office@payrail.example",
+    "reference_no": "PR-SEC-2026-0031",
+    "incident_type": "DATA_BREACH",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-11-06T23:30+05:30",
+    "detected_at": "2026-11-09T11:20+05:30",
+    "notified_at": "2026-11-09T18:00+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "POSSIBLE",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Start is the release that began logging PANs. Revert and purge are containment; the letter says the incident is not closed."
+}

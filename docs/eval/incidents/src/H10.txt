@@ -1,0 +1,41 @@
+# VeriDocs Verification Pvt Ltd
+
+Operations Department
+
+Ref: VD/OPS/2026/021
+Date: 12 November 2026, 17:00 IST
+
+To
+The Vendor Management Office
+Deccan Meridian Bank Ltd
+
+# Subject: Delay in document verification turnaround
+
+Dear Sir/Madam,
+
+This letter is to inform you of an incident affecting the document verification service that VeriDocs provides
+to Deccan Meridian Bank for account opening and lending.
+
+Since 09:00 IST on 11 November 2026, verification of income and address documents has been taking far longer than
+the agreed turnaround of four hours. The cause is a failure of the automated text recognition component in our
+production verification platform, which has forced our teams to verify documents manually. Our operations team
+identified the problem at 13:30 IST on 11 November 2026.
+
+As of the date of this letter, about 1,150 verification requests from the bank are pending, and the current
+turnaround is between 18 and 30 hours. Customers applying for accounts and loans are seeing delays as a result.
+No documents or customer data have been lost or disclosed.
+
+We have assigned additional staff to manual verification and our vendor is working on a fix for the recognition
+component. We expect to clear the backlog by 14 November 2026 and will write to you again with an update by
+13 November 2026.
+
+We classify this incident as Medium severity.
+
+We regret the inconvenience caused to the bank and its customers.
+
+Yours faithfully,
+
+For VeriDocs Verification Pvt Ltd
+
+(signed)
+Head of Operations

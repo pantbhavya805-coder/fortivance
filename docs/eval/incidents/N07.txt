@@ -1,0 +1,36 @@
+From: HelpDesk360 Service Desk <servicedesk@helpdesk360.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Tue, 13 Oct 2026 09:30:00 +0530
+Subject: Customer notification: HD360-CHG-2026-1187 (maintenance overrun - staging)
+
+This is an automated customer notification generated from the HelpDesk360 service management system.
+
+==================================================================
+Ticket:            HD360-CHG-2026-1187
+Type:              Incident (linked to change CHG-44812)
+Customer:          Deccan Meridian Bank Ltd
+Service:           Service desk platform - STAGING environment
+Priority:          P4 - Low
+Status:            Resolved
+Opened:            12-Oct-2026 23:05 IST
+Resolved:          13-Oct-2026 01:15 IST
+Assigned group:    Platform Operations
+==================================================================
+
+Description
+Planned maintenance on the staging environment of the service desk platform (database upgrade, window 22:00 to
+23:00 IST on 12-Oct-2026) did not complete within the approved window. The overrun began at 23:00 IST when the
+upgrade script was still running. The on-call engineer detected the overrun and opened this incident at 23:05 IST.
+
+Impact
+Staging environment unavailable to Deccan Meridian Bank test users until the upgrade completed. No production
+systems were affected. The production service desk used by bank staff was available throughout. No data was
+affected.
+
+Resolution notes
+Upgrade completed at 01:10 IST; staging environment validated and released back to users at 01:15 IST.
+
+Follow-up
+Problem record PRB-2210 raised to review the time estimate for this upgrade before it is applied to production.
+
+-- HelpDesk360 Support Pvt Ltd. Please do not reply to this automated message; contact your service manager.

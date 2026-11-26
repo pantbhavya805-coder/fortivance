@@ -1,0 +1,31 @@
+From: NimbusCloud Status <status-notify@nimbuscloud.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Fri, 18 Sep 2026 16:25:00 +0530
+Subject: [Resolved] Elevated errors and instance unavailability in Mumbai Zone B (NC-STAT-2026-0918A)
+
+You are receiving this because you subscribe to NimbusCloud status updates for your account.
+
+Incident NC-STAT-2026-0918A
+Elevated errors and instance unavailability in Mumbai Zone B
+Affected components: Compute, Block Storage (Mumbai Zone B)
+
+Resolved - 18 Sep 2026, 16:20 IST
+All affected instances in Mumbai Zone B have been running normally since 16:05 IST and error rates are back to
+baseline. This incident is resolved. A post-incident review will be published within 7 days.
+
+Monitoring - 18 Sep 2026, 15:45 IST
+Storage controllers have been restored and instances are recovering. We are monitoring.
+
+Identified - 18 Sep 2026, 14:30 IST
+A firmware fault in a group of block storage controllers in Mumbai Zone B caused volumes to become unavailable.
+Instances attached to these volumes stopped responding. We are failing over the affected controllers.
+
+Investigating - 18 Sep 2026, 14:08 IST
+Customer impact began at 13:42 IST. Our monitoring detected rising storage errors at 14:02 IST. Some instances in
+Mumbai Zone B are unreachable and API calls for those instances may fail. Customers running across more than one
+zone may see reduced capacity. We are investigating.
+
+Customers with production workloads in Mumbai Zone B only were unavailable during this period. No data loss has
+been identified.
+
+NimbusCloud Infra Pvt Ltd - Status notifications

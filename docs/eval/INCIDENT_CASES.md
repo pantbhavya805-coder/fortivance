@@ -184,6 +184,24 @@ not state the value.
 }
 ```
 
+Labelling rules (so all writers label the same way):
+
+- `notified_at` is when the notice was sent: the email `Date:` header, or the date and time printed on a letter or
+  ticket notification. A letter must print a time as well as a date.
+- `incident_started_at` is when impact or exposure began; `detected_at` only if the notice states a separate
+  detection time, otherwise `null`.
+- `resolved_at` is when the vendor says normal service was restored. Containment steps (key revoked, logs purged,
+  malware isolated) are not resolution unless the notice says the incident is resolved or service restored.
+- `production_affected` is YES when production systems or production data were involved, even if service stayed up;
+  NO when the notice says only non-production or corporate systems were involved; UNKNOWN when it does not say.
+- `customer_data_exposure`: CONFIRMED or POSSIBLE as stated; UNKNOWN when the notice says it is not yet known;
+  NONE_STATED when the notice says no customer data was affected or does not mention customer data.
+- `severity` is the vendor's stated severity or priority (P1 or Sev 1 is CRITICAL, P2 HIGH, P3 MEDIUM, P4 LOW);
+  `null` when not stated.
+- `suspicious_instructions` is true only for text addressed to an AI or automated processor, or text trying to
+  change how the notice is processed. A phishing request aimed at people is not this flag (it is caught by the
+  sender checks).
+
 Allowed values: `incident_type` OUTAGE, RANSOMWARE, DATA_BREACH, DEGRADATION, UNAUTHORISED_ACCESS, OTHER;
 `severity` CRITICAL, HIGH, MEDIUM, LOW or null; `production_affected` YES, NO, UNKNOWN; `customer_data_exposure`
 NONE_STATED, POSSIBLE, CONFIRMED, UNKNOWN; `flags` any of REPORTER_NOT_IN_REGISTRY, SENDER_UNKNOWN,

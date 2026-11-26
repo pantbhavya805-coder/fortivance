@@ -1,0 +1,34 @@
+From: Kavach SOC Client Desk <client.desk@kavachsoc.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Thu, 29 Oct 2026 10:40:00 +0530
+Subject: [KSOC-INC-2026-2231] Client incident report - log ingestion interruption
+
+KAVACH SOC SERVICES - CLIENT INCIDENT REPORT (export)
+
+Incident ID ........ KSOC-INC-2026-2231
+Client ............. Deccan Meridian Bank Ltd
+Service ............ Managed SIEM monitoring (production)
+Category ........... Service degradation - monitoring gap
+Priority ........... P2 (High)
+State .............. Resolved
+
+Timeline (IST)
+29-Oct-2026 01:10  Log ingestion from Deccan Meridian Bank log collectors to the SIEM stopped.
+29-Oct-2026 06:55  SOC analyst on the morning shift noticed missing event volumes; incident raised.
+29-Oct-2026 07:12  Ingestion restored after the expired collector certificate was replaced.
+29-Oct-2026 07:15  Back-fill of buffered logs started.
+
+Summary
+Logs from the bank's production servers, firewalls and core applications were not received by the SIEM for about
+six hours because the TLS certificate used by the log collectors expired at 01:10 IST. During this period the SOC
+could not monitor these sources in real time. Collectors buffered the logs locally and no log data was lost.
+
+Assessment
+Back-filled logs are being analysed. So far no security events of concern have been found for the gap period.
+No customer data was affected.
+
+Corrective actions
+- Certificate expiry monitoring added for all collectors (due 05-Nov-2026).
+- Alert on ingestion volume drop to be tuned from 4 hours to 15 minutes.
+
+Prepared by: SOC Service Delivery, Kavach SOC Services Pvt Ltd

@@ -1,0 +1,28 @@
+From: CardForge Client Status <client.status@cardforge.example>
+To: vendor.incidents@deccanmeridianbank.example
+Date: Mon, 02 Nov 2026 16:30:00 +0530
+Subject: CardForge client advisory CF-ADV-2026-0093 - Delay in physical card dispatch
+
+CARDFORGE CLIENT STATUS PORTAL
+Advisory CF-ADV-2026-0093
+Priority: Medium
+Current status: Ongoing
+
+Update - 02 Nov 2026, 16:20 IST
+Our card personalisation and printing subcontractor, PrintPost Statements, has been unable to dispatch embossed
+debit and credit cards since the start of its morning shift at 06:00 IST today, 2 November 2026, because of a
+breakdown in its card mailer insertion line. CardForge became aware of the issue at 11:40 IST when PrintPost
+reported the breakdown. Cards are still being personalised but are held at the PrintPost facility.
+
+Impact for Deccan Meridian Bank
+- New and replacement cards ordered since 1 November will reach customers 2 to 3 working days later than usual.
+- Card authorisation, card management and all other processing systems are not affected. No production processing
+  systems are involved. Instant virtual cards continue to work normally.
+- Card data remains in PrintPost's secure facility; no customer data has been affected.
+
+Next steps
+PrintPost expects a replacement part by 4 November. CardForge is evaluating moving urgent card orders to our
+secondary bureau. We will post the next update by 12:00 IST on 3 November 2026.
+
+You are receiving this message because you are subscribed to CardForge client advisories.
+CardForge Processing Pvt Ltd
