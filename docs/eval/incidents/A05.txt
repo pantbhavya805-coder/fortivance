@@ -1,0 +1,14 @@
+From: operations@notifyhub.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-11-17 05:00 IST
+Subject: Cloud hosting interruption
+
+Reference: NC-INC-2026-05A
+
+NimbusCloud Infra Pvt Ltd is notifying Deccan Meridian Bank Ltd of a high-severity production cloud hosting outage on 17 November. Hosted application connectivity was lost at 03:20 IST and our infrastructure monitoring team detected the failure at 03:28 IST.
+The affected hosting cluster is currently unavailable. Engineers are examining the cluster control services and have begun a controlled recovery of the affected workloads. We have not yet confirmed restoration. The bank should retain application error records and avoid initiating repeated recovery requests while the infrastructure team completes its checks.
+We will provide a further advisory when connectivity has been validated. Please direct questions to the operations address on this message and quote the incident reference so that our team can consolidate customer queries.
+
+Operations and Service Assurance
+NimbusCloud Infra Pvt Ltd
+Contact: operations@notifyhub.example

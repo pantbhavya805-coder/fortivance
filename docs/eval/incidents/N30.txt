@@ -1,0 +1,20 @@
+From: noc@trustsign.example
+To: vendor-risk@deccanmeridian.example
+Date: Mon, 09 Nov 2026 10:25:00 +0530
+Subject: Incident Notice [TS-INC-2026-0589]: Expired TLS Certificate Caused 25-Minute eSign Outage
+
+Reference: TS-INC-2026-0589
+Vendor: TrustSign eSign Pvt Ltd
+Service: eSign and Digital Signatures
+
+What Happened:
+At 09:30 IST on 09 Nov 2026, an edge TLS certificate on our eSign signing endpoint expired, causing TLS handshake failures. Monitoring detected the failure at 09:32 IST.
+
+Impact:
+eSign services were unavailable for Deccan Meridian Bank Ltd for 25 minutes, from 09:30 IST until 09:55 IST on 09 Nov 2026. No customer data was exposed.
+
+Remediation:
+Our operations team deployed the renewed certificate across all edge nodes and confirmed normal signing traffic by 09:55 IST. Certificate renewal alerting has been updated to prevent recurrence.
+
+Contact:
+noc@trustsign.example

@@ -1,0 +1,20 @@
+From: support@trustsign.example
+To: ops-risk@deccanmeridian.example
+Date: Thu, 01 Oct 2026 16:05:00 +0530
+Subject: Service Notice [TS-INC-2026-0504]: Delays in eSign OTP Delivery
+
+Reference: TS-INC-2026-0504
+Vendor: TrustSign eSign Pvt Ltd
+Service: eSign and Digital Signatures
+
+Summary:
+Between 14:20 IST and 15:35 IST on 01 Oct 2026, Deccan Meridian Bank Ltd users experienced delays receiving one-time passwords (OTPs) required to complete eSign workflows. Our alerting detected elevated OTP dispatch latency at 14:32 IST.
+
+Impact:
+eSign signing sessions remained available in production, but OTP delivery took up to 3 to 5 minutes instead of the usual few seconds, causing some signing attempts to time out. No customer data was exposed.
+
+Action Taken:
+Our engineering team cleared a stalled message queue on the OTP dispatch broker and added capacity to the signing notification worker. OTP delivery returned to normal at 15:35 IST on 01 Oct 2026.
+
+Contact:
+TrustSign Operations Desk (support@trustsign.example)

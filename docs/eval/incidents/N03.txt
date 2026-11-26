@@ -1,0 +1,22 @@
+From: noc-alerts@orbitdc.example
+To: vendor-risk@deccanmeridian.example
+Date: Tue, 08 Sep 2026 11:40:00 +0530
+Subject: Incident Notice [ODC-INC-2026-0412]: Fourth-Party Fibre Cut Affecting Colocation Connectivity
+
+Reference Number: ODC-INC-2026-0412
+Reporting Vendor: Orbit Data Centres Pvt Ltd
+Affected Provider: AtlasNet Telecom Pvt Ltd (network link provider)
+Customer Impacted: Deccan Meridian Bank Ltd
+
+What Happened:
+On 08 Sep 2026 at 08:15 IST, our monitoring detected packet loss and link drops across primary metro network links serving our colocation data hall. Our upstream network provider, AtlasNet Telecom Pvt Ltd, confirmed a physical fibre cut along a shared trunk route at 08:32 IST.
+
+Impact:
+Colocation rack connectivity experienced an outage from 08:15 IST until AtlasNet restored traffic over a rerouted path at 10:50 IST on 08 Sep 2026. Production workloads hosted in the affected hall faced intermittent reachability during this window. No customer data exposure occurred or is suspected.
+
+Remediation and Current Status:
+AtlasNet completed physical splice repairs and stabilised optical power levels by 10:50 IST. Orbit Data Centres has verified link redundancy and continues to monitor circuit stability.
+
+Contact:
+Orbit Data Centres Network Operations Centre (NOC)
+Email: noc-alerts@orbitdc.example

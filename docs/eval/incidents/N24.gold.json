@@ -1,0 +1,26 @@
+{
+  "id": "N24",
+  "file": "N24.txt",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "NotifyHub Communications Pvt Ltd",
+    "affected_vendor": "NotifyHub Communications Pvt Ltd",
+    "sender_email": "support@notifyhub.example",
+    "reference_no": "NH-INC-2026-0822",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": "MEDIUM",
+    "incident_started_at": "2026-10-27T17:05+05:30",
+    "detected_at": "2026-10-27T17:18+05:30",
+    "notified_at": "2026-10-27T18:20+05:30",
+    "resolved_at": "2026-10-27T18:05+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Push notification delays reported via ticket by NotifyHub Communications Pvt Ltd. Review 26 Nov 2026: sender is the printed contact address."
+}

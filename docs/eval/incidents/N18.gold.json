@@ -1,0 +1,26 @@
+{
+  "id": "N18",
+  "file": "N18.pdf",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "NimbusCloud Infra Pvt Ltd",
+    "affected_vendor": "SecureVault Datacentres Pvt Ltd",
+    "sender_email": "ops-desk@nimbuscloud.example",
+    "reference_no": "NC-INC-2026-0481",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": "2026-10-15T11:40+05:30",
+    "detected_at": "2026-10-15T11:48+05:30",
+    "notified_at": "2026-10-15T16:20+05:30",
+    "resolved_at": "2026-10-15T13:15+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Fourth-party storage latency at SecureVault Datacentres Pvt Ltd slowing Deccan Meridian Bank internet banking; contact email in body used for sender_email; no stated severity so severity is null."
+}

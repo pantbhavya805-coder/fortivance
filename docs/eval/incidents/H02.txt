@@ -1,0 +1,15 @@
+From: operations@cardforge.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-11-08 05:30 UTC
+Subject: Authorisation processing advisory (UTC)
+
+Reference: CF-INC-2026-02H
+
+All timestamps in this message are UTC.
+On 8 November 2026, production card authorisation processing for Deccan Meridian Bank Ltd began returning intermittent delayed responses at 04:15 UTC. The processing monitor detected the degradation at 04:19 UTC. Incident severity was assessed as MEDIUM.
+The authorisation service remained available throughout the event, although some requests exceeded the normal processing window. Engineers traced the delays to a saturated internal connection pool and redistributed requests to healthy processing instances. Normal response times were restored at 05:02 UTC.
+This notification is issued at 05:30 UTC following verification of recovery. We are reviewing the connection pool thresholds and will monitor the next transaction peak. Please provide any outstanding transaction references to our operations team for reconciliation.
+
+Operations and Service Assurance
+CardForge Processing Pvt Ltd
+Contact: operations@cardforge.example

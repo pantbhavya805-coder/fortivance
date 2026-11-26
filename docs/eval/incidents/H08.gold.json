@@ -1,0 +1,26 @@
+{
+  "id": "H08",
+  "file": "H08.txt",
+  "writer": "ChatGPT",
+  "category": "HARD",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "PayRail Switching Services Pvt Ltd",
+    "affected_vendor": "PayRail Switching Services Pvt Ltd",
+    "sender_email": "operations@payrail.example",
+    "reference_no": "PR-INC-2026-0810",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": "MEDIUM",
+    "incident_started_at": "2026-10-02T11:10+05:30",
+    "detected_at": "2026-10-02T11:15+05:30",
+    "notified_at": "2026-10-02T14:20+05:30",
+    "resolved_at": "2026-10-02T11:50+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Same reference as N08 by design; notified_at is the follow-up timestamp."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "N27",
+  "file": "N27.txt",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "MailCourier Communications Pvt Ltd",
+    "affected_vendor": "MailCourier Communications Pvt Ltd",
+    "sender_email": "security@mailcourier.example",
+    "reference_no": "MC-INC-2026-0245",
+    "incident_type": "UNAUTHORISED_ACCESS",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": null,
+    "detected_at": "2026-11-02T12:40+05:30",
+    "notified_at": "2026-11-02T15:00+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "POSSIBLE",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Compromised sending account used for spoofed emails; recipient list exposure is under review (POSSIBLE). Review 26 Nov 2026: severity null: the notice states no severity; sender is the printed contact address; status page: notice time is the latest update (15:00); production YES: a production sending account was compromised."
+}

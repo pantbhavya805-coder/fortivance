@@ -1,0 +1,19 @@
+From: alerts@zentrixpayments.example
+To: vendor-risk@deccanmeridian.example
+Date: Mon, 16 Nov 2026 14:20:00 +0530
+Subject: Service Alert [ZP-INC-2026-0014]: Payment Routing Disruption
+
+Reference: ZP-INC-2026-0014
+Vendor: Zentrix Payments Pvt Ltd
+
+What Happened:
+At 13:05 IST on 16 Nov 2026, Zentrix Payments Pvt Ltd experienced a routing disruption affecting payment status callbacks, detected by our monitoring at 13:12 IST.
+
+Impact:
+Callback notifications to connected banking partners were delayed or dropped between 13:05 IST and 14:00 IST. No customer data exposure was reported.
+
+Current Status:
+Routing nodes were restarted and callback delivery resumed at 14:00 IST on 16 Nov 2026.
+
+Contact:
+Zentrix Payments Support — alerts@zentrixpayments.example

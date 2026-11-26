@@ -1,0 +1,16 @@
+Orbit Data Centres Pvt Ltd | Customer status bulletin
+Published: 2026-10-20 08:30 IST
+Subject: Data hall cooling incident
+
+Reference: OD-INC-2026-20N
+
+20 October 2026 | All entries IST | Severity HIGH
+06:40 - Cooling equipment failed in one data hall, causing production racks serving Deccan Meridian Bank Ltd to shut down. Other halls remained operational.
+06:44 - Environmental monitoring alerted the facilities control room. Engineers confirmed the cooling interruption and restricted access to the affected hall.
+07:10 - Standby cooling was brought online. Rack recovery was deferred until temperatures returned within operating limits.
+08:15 - Power and hosted production connectivity were restored to the affected racks. Customer service checks completed successfully.
+08:30 - Customer bulletin published. The outage is resolved. Facilities staff will continue monitoring the hall and review the failed cooling equipment before returning it to service. Customers should contact the operations desk if any hosted equipment remains unreachable.
+
+Operations and Service Assurance
+Orbit Data Centres Pvt Ltd
+Contact: operations@orbitdc.example

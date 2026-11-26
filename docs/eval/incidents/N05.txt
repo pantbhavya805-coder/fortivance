@@ -1,0 +1,14 @@
+From: operations@verikyc.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-09-24 12:30 IST
+Subject: Security notification: KYC document exposure
+
+Reference: VK-INC-2026-05N
+
+Our security team is reporting a high-severity data breach involving a storage location used for Deccan Meridian Bank Ltd KYC documents. A permissions change at 08:20 IST on 24 September made a document container accessible without the intended authentication checks. The issue was detected at 10:05 IST during a configuration review.
+Access records confirm that an unauthorised external party retrieved customer identity documents. We have restricted access to the container and preserved the relevant audit records. The investigation remains open; we cannot yet confirm the full number of affected customers. Production verification services are not affected and continue to operate normally.
+Please nominate a bank security contact for the restricted document inventory and investigation updates. We will provide further findings through the agreed secure channel.
+
+Operations and Service Assurance
+VeriKYC Technologies Pvt Ltd
+Contact: operations@verikyc.example

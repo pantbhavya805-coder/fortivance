@@ -1,0 +1,26 @@
+{
+  "id": "N23",
+  "file": "N23.txt",
+  "writer": "ChatGPT",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "QuickLend Tech Pvt Ltd",
+    "affected_vendor": "QuickLend Tech Pvt Ltd",
+    "sender_email": "operations@quicklend.example",
+    "reference_no": "QL-INC-2026-23N",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-10-26T20:05+05:30",
+    "detected_at": "2026-10-26T20:08+05:30",
+    "notified_at": "2026-10-26T21:10+05:30",
+    "resolved_at": "2026-10-26T20:42+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": ""
+}

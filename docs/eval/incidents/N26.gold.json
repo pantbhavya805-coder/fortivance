@@ -1,0 +1,26 @@
+{
+  "id": "N26",
+  "file": "N26.txt",
+  "writer": "ChatGPT",
+  "category": "NORMAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "Nimbus Analytics Services Pvt Ltd",
+    "affected_vendor": "Nimbus Analytics Services Pvt Ltd",
+    "sender_email": "operations@nimbusanalytics.example",
+    "reference_no": "NA-INC-2026-26N",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": "MEDIUM",
+    "incident_started_at": "2026-11-02T07:30+05:30",
+    "detected_at": "2026-11-02T07:38+05:30",
+    "notified_at": "2026-11-02T09:00+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Match Nimbus Analytics, not NimbusCloud."
+}

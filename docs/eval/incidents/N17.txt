@@ -1,0 +1,14 @@
+From: operations@clearpath.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-10-15 16:00 IST
+Subject: Incorrect recipient of collections file
+
+Reference: CP-INC-2026-17N
+
+We are notifying Deccan Meridian Bank Ltd of a high-severity data breach identified in our collections operations today. At 14:05 IST on 15 October, an agent sent a customer list to an unintended external recipient. The supervisor discovered the error at 14:32 IST while reviewing the dispatch record.
+The recipient has acknowledged receiving and opening the attachment, confirming exposure of customer names, contact details and collection reference numbers. We have requested deletion and written confirmation, but the matter remains under investigation. Production collections services have not been interrupted.
+The agent's outbound file-sharing permissions have been suspended pending review. We are preserving the original message and recipient correspondence and checking whether similar dispatch errors occurred. A restricted impact inventory will be shared with the bank's authorised security contact.
+
+Operations and Service Assurance
+ClearPath Collections Pvt Ltd
+Contact: operations@clearpath.example

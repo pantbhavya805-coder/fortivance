@@ -1,0 +1,26 @@
+{
+  "id": "N06",
+  "file": "N06.pdf",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "Kavach SOC Services Pvt Ltd",
+    "affected_vendor": "AuditTrail Logging Pvt Ltd",
+    "sender_email": "soc-incidents@kavachsoc.example",
+    "reference_no": "KAV-INC-2026-0118",
+    "incident_type": "UNAUTHORISED_ACCESS",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": null,
+    "detected_at": "2026-09-14T14:05+05:30",
+    "notified_at": "2026-09-15T10:30+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "POSSIBLE",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Formal letter with printed date and time (15 Sep 2026, 10:30 IST); contact email in body used for sender_email; no stated severity so severity is null; production security monitoring and production logs involved so production_affected is YES."
+}

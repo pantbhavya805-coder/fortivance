@@ -1,0 +1,14 @@
+From: operations@nimbusanalytics.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-11-02 09:00 IST
+Subject: Reporting dashboard unavailable
+
+Reference: NA-INC-2026-26N
+
+Nimbus Analytics Services Pvt Ltd is reporting a medium-severity outage of its production business intelligence dashboards for Deccan Meridian Bank Ltd. The reporting portal stopped serving dashboard views at 07:30 IST on 2 November. Our reporting support team detected the failure at 07:38 IST.
+Scheduled source data imports are continuing, but users cannot view the published reports through the portal. This notice concerns our analytics and reporting service only; the bank's transactional applications are outside the affected service scope.
+Engineering is investigating a failure in the dashboard publishing component and is preparing a replacement instance. Recovery has not yet been confirmed. We will advise the bank when the dashboards are accessible and the latest reporting snapshots have been validated. Please use this reference for reporting-related support requests.
+
+Operations and Service Assurance
+Nimbus Analytics Services Pvt Ltd
+Contact: operations@nimbusanalytics.example

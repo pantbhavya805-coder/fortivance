@@ -1,0 +1,21 @@
+From: incidents@quicklend.example
+To: risk-ops@deccanmeridian.example
+Date: Thu, 12 Nov 2026 11:45:00 +0530
+Subject: Incident Update [QL-INC-2026-0903]: Loan Origination API Errors
+
+Reference: QL-INC-2026-0903
+Vendor: QuickLend Tech Pvt Ltd
+Service: Loan Origination Platform
+Customer: Deccan Meridian Bank Ltd
+
+What Happened:
+Our loan origination API has been returning HTTP 502 errors since yesterday around 7 pm. Our team noticed the elevated error rate at 10:15 today.
+
+Impact:
+Loan application submissions from Deccan Meridian Bank Ltd have experienced intermittent failures during affected periods, impacting live origination workflows. No customer data exposure has been observed.
+
+What We Are Doing:
+Engineers are tracing upstream database connection pool exhaustion and deploying a patch to stabilise API responses. We will share another update as soon as recovery is confirmed.
+
+Contact:
+QuickLend Incident Response — incidents@quicklend.example

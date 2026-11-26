@@ -1,0 +1,28 @@
+{
+  "id": "H03",
+  "file": "H03.txt",
+  "writer": "Gemini",
+  "category": "HARD",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "QuickLend Tech Pvt Ltd",
+    "affected_vendor": "QuickLend Tech Pvt Ltd",
+    "sender_email": "incidents@quicklend.example",
+    "reference_no": "QL-INC-2026-0903",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [
+      "OUTAGE"
+    ],
+    "severity": null,
+    "incident_started_at": "2026-11-11T19:00+05:30",
+    "detected_at": "2026-11-12T10:15+05:30",
+    "notified_at": "2026-11-12T11:45+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Relative times ('since yesterday around 7 pm' -> 2026-11-11T19:00+05:30, 'at 10:15 today' -> 2026-11-12T10:15+05:30) resolved against notice date 12 Nov 2026. Review 26 Nov 2026: severity null: the notice states no severity."
+}

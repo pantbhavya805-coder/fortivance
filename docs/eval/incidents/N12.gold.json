@@ -1,0 +1,26 @@
+{
+  "id": "N12",
+  "file": "N12.txt",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "TrustSign eSign Pvt Ltd",
+    "affected_vendor": "TrustSign eSign Pvt Ltd",
+    "sender_email": "support@trustsign.example",
+    "reference_no": "TS-INC-2026-0504",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": "2026-10-01T14:20+05:30",
+    "detected_at": "2026-10-01T14:32+05:30",
+    "notified_at": "2026-10-01T16:05+05:30",
+    "resolved_at": "2026-10-01T15:35+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "eSign OTP delivery delays lasting over an hour; resolved prior to email notice. Review 26 Nov 2026: severity null: the notice states no severity."
+}

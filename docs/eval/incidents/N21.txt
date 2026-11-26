@@ -1,0 +1,20 @@
+From: ops@veridocs.example
+To: tprm@deccanmeridian.example
+Date: Wed, 21 Oct 2026 17:10:00 +0530
+Subject: Notice [VD-INC-2026-0108]: Document Verification Processing Backlog
+
+Reference Number: VD-INC-2026-0108
+Vendor: VeriDocs Verification Pvt Ltd
+Service: Document Verification
+
+What Happened:
+Starting around 11:00 IST on 21 Oct 2026, automated optical character and document checks experienced a growing processing queue. Our operations team detected the queue buildup at 11:28 IST.
+
+Impact:
+Document verification turnaround for Deccan Meridian Bank Ltd slowed down during the afternoon, with some submissions waiting up to 2 hours for completion. Core onboarding portals remained online without full outage, and no customer data exposure is indicated.
+
+What We Are Doing:
+Additional verification workers were provisioned at 13:15 IST to clear the backlog. Queue depth is falling steadily and is expected to normalise shortly.
+
+Contact:
+VeriDocs Operations — ops@veridocs.example

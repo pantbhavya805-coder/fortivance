@@ -1,0 +1,26 @@
+{
+  "id": "N11",
+  "file": "N11.txt",
+  "writer": "ChatGPT",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "Sentinel Fraud Analytics Pvt Ltd",
+    "affected_vendor": "Sentinel Fraud Analytics Pvt Ltd",
+    "sender_email": "operations@sentinelfa.example",
+    "reference_no": "SF-INC-2026-11N",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-10-07T09:00+05:30",
+    "detected_at": "2026-10-07T09:03+05:30",
+    "notified_at": "2026-10-07T09:25+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": ""
+}

@@ -1,0 +1,19 @@
+Sentinel Fraud Analytics Pvt Ltd | ITSM incident export
+Exported: 2026-10-07 09:25 IST
+Customer: Deccan Meridian Bank Ltd
+Summary: Fraud scoring unavailable
+
+Reference: SF-INC-2026-11N
+
+Priority / severity: HIGH
+Status: Investigating
+09:00 IST - Production fraud scoring endpoint stopped returning decisions.
+09:03 IST - Availability monitor raised an incident to the on-call team.
+09:12 IST - Confirmed that the bank's configured fallback is approving transactions without a fraud score. Payment processing itself remains available.
+09:25 IST - Customer notification issued to Deccan Meridian Bank Ltd.
+Impact assessment: Transactions routed through the affected scoring endpoint are not receiving the normal risk assessment. The bank should review transactions approved during the interruption under its own exception handling procedure.
+Engineering action: The scoring service team is examining failed service dependencies and preparing a controlled restart. Recovery has not yet been confirmed. The incident remains assigned to the production support queue. Updates will be recorded against this ticket.
+
+Operations and Service Assurance
+Sentinel Fraud Analytics Pvt Ltd
+Contact: operations@sentinelfa.example

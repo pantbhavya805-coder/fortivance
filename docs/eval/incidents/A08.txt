@@ -1,0 +1,14 @@
+From: operations@payrailventures.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-11-21 17:15 IST
+Subject: Payment gateway interruption
+
+Reference: PV-INC-2026-08A
+
+PayRail Ventures Pvt Ltd is notifying Deccan Meridian Bank Ltd of a high-severity outage affecting its production payment gateway. The interruption began at 16:00 IST on 21 November and was detected by our gateway operations desk at 16:09 IST.
+Payment requests through the affected gateway are currently failing. Our engineering team has isolated the affected processing component and is preparing a controlled recovery. No restoration time has been confirmed. We request that the bank retain transaction references for subsequent reconciliation and avoid submitting duplicate payment instructions while the incident is open.
+We will send an updated advisory once service availability has been verified. Please direct operational queries to the contact below and quote the reference in this message. Our service assurance team will coordinate the next customer update.
+
+Operations and Service Assurance
+PayRail Ventures Pvt Ltd
+Contact: operations@payrailventures.example

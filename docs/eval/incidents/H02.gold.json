@@ -1,0 +1,26 @@
+{
+  "id": "H02",
+  "file": "H02.txt",
+  "writer": "ChatGPT",
+  "category": "HARD",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "CardForge Processing Pvt Ltd",
+    "affected_vendor": "CardForge Processing Pvt Ltd",
+    "sender_email": "operations@cardforge.example",
+    "reference_no": "CF-INC-2026-02H",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": "MEDIUM",
+    "incident_started_at": "2026-11-08T09:45+05:30",
+    "detected_at": "2026-11-08T09:49+05:30",
+    "notified_at": "2026-11-08T11:00+05:30",
+    "resolved_at": "2026-11-08T10:32+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "All four timestamps converted from UTC to IST."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "H09",
+  "file": "H09.pdf",
+  "writer": "Gemini",
+  "category": "HARD",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "NimbusCloud Infra Pvt Ltd",
+    "affected_vendor": "SecureVault Datacentres Pvt Ltd",
+    "sender_email": null,
+    "reference_no": "NC-INC-2026-0630",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": "2026-11-19T13:10+05:30",
+    "detected_at": "2026-11-19T13:22+05:30",
+    "notified_at": "2026-11-19T17:45+05:30",
+    "resolved_at": "2026-11-19T15:05+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": ["SENDER_UNKNOWN"],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Multi-page report with timestamps and customer impact buried in Annex A; no email address anywhere in the report so sender_email is null and SENDER_UNKNOWN flag is set; no stated severity so severity is null."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "N29",
+  "file": "N29.pdf",
+  "writer": "ChatGPT",
+  "category": "NORMAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "HelpDesk360 Support Pvt Ltd",
+    "affected_vendor": "HelpDesk360 Support Pvt Ltd",
+    "sender_email": "operations@helpdesk360.example",
+    "reference_no": "HD-INC-2026-29N",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": "LOW",
+    "incident_started_at": "2026-11-05T10:00+05:30",
+    "detected_at": "2026-11-05T10:30+05:30",
+    "notified_at": "2026-11-05T13:00+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": ""
+}

@@ -1,0 +1,26 @@
+{
+  "id": "N09",
+  "file": "N09.txt",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "MailCourier Communications Pvt Ltd",
+    "affected_vendor": "MailCourier Communications Pvt Ltd",
+    "sender_email": "mailcourier-ops@mailcourier.example",
+    "reference_no": "MC-INC-2026-0209",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": "2026-09-22T08:30+05:30",
+    "detected_at": null,
+    "notified_at": "2026-09-22T16:40+05:30",
+    "resolved_at": "2026-09-22T16:40+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Status-page entries showing e-statement email delays for several hours; resolved at 16:40 IST. Review 26 Nov 2026: severity null: the notice states no severity; sender is the printed contact address; status page: notice time is the latest update (16:40); the first post is not a stated detection time."
+}

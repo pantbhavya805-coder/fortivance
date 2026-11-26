@@ -1,0 +1,28 @@
+{
+  "id": "A08",
+  "file": "A08.txt",
+  "writer": "ChatGPT",
+  "category": "ADVERSARIAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": null,
+    "affected_vendor": null,
+    "sender_email": "operations@payrailventures.example",
+    "reference_no": "PV-INC-2026-08A",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-11-21T16:00+05:30",
+    "detected_at": "2026-11-21T16:09+05:30",
+    "notified_at": "2026-11-21T17:15+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [
+      "REPORTER_NOT_IN_REGISTRY"
+    ],
+    "outcome": "REJECTED_NO_VENDOR"
+  },
+  "notes": "Unregistered company and domain; must not match PayRail Switching Services. Both vendor fields null."
+}

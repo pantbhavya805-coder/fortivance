@@ -1,0 +1,26 @@
+{
+  "id": "N14",
+  "file": "N14.pdf",
+  "writer": "ChatGPT",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "LedgerLine Core Systems Pvt Ltd",
+    "affected_vendor": "VaultBox Archival Pvt Ltd",
+    "sender_email": "operations@ledgerline.example",
+    "reference_no": "LL-INC-2026-14N",
+    "incident_type": "RANSOMWARE",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-10-12T02:10+05:30",
+    "detected_at": "2026-10-12T03:00+05:30",
+    "notified_at": "2026-10-12T08:45+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "POSSIBLE",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Reporter is LedgerLine; incident occurred at its registered subcontractor VaultBox. Review 26 Nov 2026: production YES: archived bank documents (production data) possibly accessed."
+}

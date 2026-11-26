@@ -1,0 +1,26 @@
+{
+  "id": "N21",
+  "file": "N21.txt",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "VeriDocs Verification Pvt Ltd",
+    "affected_vendor": "VeriDocs Verification Pvt Ltd",
+    "sender_email": "ops@veridocs.example",
+    "reference_no": "VD-INC-2026-0108",
+    "incident_type": "DEGRADATION",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": "2026-10-21T11:00+05:30",
+    "detected_at": "2026-10-21T11:28+05:30",
+    "notified_at": "2026-10-21T17:10+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Verification backlog for VeriDocs Verification Pvt Ltd (distinct from VeriKYC Technologies Pvt Ltd); not yet resolved at notice time. Review 26 Nov 2026: severity null: the notice states no severity."
+}

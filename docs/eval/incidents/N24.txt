@@ -1,0 +1,18 @@
+Ticket ID: NH-INC-2026-0822
+Vendor: NotifyHub Communications Pvt Ltd
+Service: SMS and Push Notifications
+Customer: Deccan Meridian Bank Ltd
+Created: 2026-10-27 18:20 IST
+Severity: Medium
+
+Details:
+Push notification delivery to mobile devices experienced intermittent delays starting at 17:05 IST on 27 Oct 2026. On-call engineers detected elevated push relay latency at 17:18 IST.
+
+Impact:
+Push alerts for Deccan Meridian Bank Ltd were delayed by 5 to 15 minutes during evening peak traffic. SMS fallback and notification generation remained operational, with no customer data exposure.
+
+Actions:
+Engineers tuned connection pooling on the push gateway and cleared stalled retries. Delivery returned to normal at 18:05 IST on 27 Oct 2026.
+
+Support Contact:
+support@notifyhub.example

@@ -1,0 +1,26 @@
+{
+  "id": "N15",
+  "file": "N15.txt",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "SwiftRemit Gateway Pvt Ltd",
+    "affected_vendor": "SwiftRemit Gateway Pvt Ltd",
+    "sender_email": "remit-ops@swiftremit.example",
+    "reference_no": "SR-INC-2026-0719",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": "2026-10-12T09:10+05:30",
+    "detected_at": "2026-10-12T09:14+05:30",
+    "notified_at": "2026-10-12T09:50+05:30",
+    "resolved_at": "2026-10-12T10:15+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Remittance gateway outage resolved on the same day. Review 26 Nov 2026: severity null: the notice states no severity; sender is the printed contact address."
+}

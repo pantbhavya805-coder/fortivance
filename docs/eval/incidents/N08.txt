@@ -1,0 +1,13 @@
+From: operations@payrail.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-10-02 12:05 IST
+Subject: UPI timeouts - initial advisory
+
+Reference: PR-INC-2026-0810
+
+UPI production traffic for Deccan Meridian Bank Ltd experienced intermittent timeouts for 40 minutes from 11:10 IST today, 2 October. Monitoring alerted our switching desk at 11:15 IST. Severity: MEDIUM.
+Timeouts have subsided but the incident is still open pending validation of the recovery. Some payment requests may have required status enquiries before retrying. Card switching is operating normally. Our engineers have isolated the affected processing path and are checking transaction reconciliation records. Please avoid bulk retries until transaction status has been verified. We will issue a closure update with the confirmed recovery time and cause once validation is complete. The switching desk is available for any outstanding transaction references from your operations team.
+
+Operations and Service Assurance
+PayRail Switching Services Pvt Ltd
+Contact: operations@payrail.example

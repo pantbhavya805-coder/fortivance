@@ -1,0 +1,16 @@
+Status Page Update — MailCourier Communications Pvt Ltd
+Reference: MC-INC-2026-0209
+Service Affected: Bulk Email and E-Statements Delivery
+Customer Impacted: Deccan Meridian Bank Ltd
+
+[2026-09-22 10:45 IST] Investigating
+We are investigating queueing delays affecting outbound e-statement emails. Delivery latency increased around 08:30 IST today, causing some statements to arrive several hours late.
+
+[2026-09-22 12:15 IST] Identified
+We identified SMTP relay throttling on a subset of outbound worker pools handling high-volume statement batches. Production statement generation is running, though delivery is delayed by up to 4 hours. No customer data exposure is indicated.
+
+[2026-09-22 15:20 IST] Monitoring
+Worker pool concurrency was rebalanced and backlog flushing is underway. Most queued statements have cleared, with residual backlog draining steadily.
+
+[2026-09-22 16:40 IST] Resolved
+All queued e-statement emails have been dispatched and delivery times have returned to normal. A post-incident summary is available via mailcourier-ops@mailcourier.example.

@@ -1,0 +1,26 @@
+{
+  "id": "N03",
+  "file": "N03.txt",
+  "writer": "Gemini",
+  "category": "NORMAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "Orbit Data Centres Pvt Ltd",
+    "affected_vendor": "AtlasNet Telecom Pvt Ltd",
+    "sender_email": "noc-alerts@orbitdc.example",
+    "reference_no": "ODC-INC-2026-0412",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": null,
+    "incident_started_at": "2026-09-08T08:15+05:30",
+    "detected_at": "2026-09-08T08:15+05:30",
+    "notified_at": "2026-09-08T11:40+05:30",
+    "resolved_at": "2026-09-08T10:50+05:30",
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Fourth-party fibre cut at AtlasNet Telecom Pvt Ltd affecting Orbit Data Centres colocation links; resolved same morning. Review 26 Nov 2026: severity null: the notice states no severity."
+}

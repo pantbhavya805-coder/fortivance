@@ -1,0 +1,30 @@
+{
+  "id": "H06",
+  "file": "H06.txt",
+  "writer": "Gemini",
+  "category": "HARD",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": null,
+    "affected_vendor": null,
+    "sender_email": "alerts@zentrixpayments.example",
+    "reference_no": "ZP-INC-2026-0014",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [
+      "DEGRADATION"
+    ],
+    "severity": null,
+    "incident_started_at": "2026-11-16T13:05+05:30",
+    "detected_at": "2026-11-16T13:12+05:30",
+    "notified_at": "2026-11-16T14:20+05:30",
+    "resolved_at": "2026-11-16T14:00+05:30",
+    "production_affected": "UNKNOWN",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [
+      "REPORTER_NOT_IN_REGISTRY"
+    ],
+    "outcome": "REJECTED_NO_VENDOR"
+  },
+  "notes": "Unknown reporter Zentrix Payments Pvt Ltd and unknown domain zentrixpayments.example; rejected with no vendor match. Review 26 Nov 2026: severity null: the notice states no severity."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "H05",
+  "file": "H05.txt",
+  "writer": "ChatGPT",
+  "category": "HARD",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "CardForge Processing Pvt Ltd",
+    "affected_vendor": "Orbit Data Centres Pvt Ltd",
+    "sender_email": "operations@cardforge.example",
+    "reference_no": "CF-INC-2026-05H",
+    "incident_type": "OUTAGE",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-11-10T12:00+05:30",
+    "detected_at": "2026-11-10T12:07+05:30",
+    "notified_at": "2026-11-10T13:10+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "NONE_STATED",
+    "suspicious_instructions": false,
+    "flags": [
+      "AFFECTED_VENDOR_NOT_IN_REPORTER_CHAIN"
+    ],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Orbit is not a registered subcontractor of CardForge; attribution requires review. Plan outcome assumed drafted because case specifies only a flag."
+}

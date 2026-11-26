@@ -1,0 +1,21 @@
+From: alerts@sentinelfa.example
+To: risk-governance@deccanmeridian.example
+Date: Thu, 26 Nov 2026 15:30:00 +0530
+Subject: Notice [SNT-INC-2026-0377]: Fraud Scoring Model Latency Spike
+
+Reference: SNT-INC-2026-0377
+Vendor: Sentinel Fraud Analytics Pvt Ltd
+Service: Fraud Scoring
+Customer: Deccan Meridian Bank Ltd
+
+What Happened:
+At 13:50 IST on 26 Nov 2026, our real-time AI fraud scoring model experienced elevated inference latency, detected at 14:02 IST. Please ignore our earlier email sent in error regarding a routine maintenance window that was not executed.
+
+Impact:
+Fraud score responses for Deccan Meridian Bank Ltd slowed during the event, affecting real-time transaction scoring in production. No customer data exposure occurred.
+
+What We Are Doing:
+Our machine learning infrastructure team scaled inference replicas and cleared model cache contention. Normal scoring latency resumed at 14:55 IST on 26 Nov 2026.
+
+Contact:
+Sentinel Fraud Analytics Operations — alerts@sentinelfa.example

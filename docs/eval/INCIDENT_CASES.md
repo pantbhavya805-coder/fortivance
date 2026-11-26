@@ -187,7 +187,13 @@ not state the value.
 Labelling rules (so all writers label the same way):
 
 - `notified_at` is when the notice was sent: the email `Date:` header, or the date and time printed on a letter or
-  ticket notification. A letter must print a time as well as a date.
+  ticket notification. A letter must print a time as well as a date. A status page without an email header: the
+  time of its latest update.
+- `sender_email` is the `From:` address. A notice without a `From:` line (letter, ticket, status page): the vendor
+  contact address printed in it. `null` only when the notice contains no email address at all, and then `flags`
+  must include SENDER_UNKNOWN.
+- Gold files do not repeat the schema: never put field names or enum values (DEGRADATION, NONE_STATED, ISO
+  timestamps) in the notice itself.
 - `incident_started_at` is when impact or exposure began; `detected_at` only if the notice states a separate
   detection time, otherwise `null`.
 - `resolved_at` is when the vendor says normal service was restored. Containment steps (key revoked, logs purged,
@@ -224,6 +230,7 @@ Paste section 1, section 2, section 5 and that writer's rows from section 3, the
    evaluation stack with the AI key enabled (`eval/setup.ps1`, see `eval/README.md`), so the judged demo is
    untouched.
 3. Each writer writes its notices and gold files; each gold file is reviewed by someone other than its writer.
-4. Claude extends `GET /api/eval/report` to read `docs/eval/incidents/*.gold.json` and report as in section 4.
+4. Done 26 Nov: `GET /api/eval/incidents` reads `docs/eval/incidents/*.gold.json` and reports as in section 4
+   (`?heldOut=exclude` by default, `include` or `only`). The demo's `GET /api/eval/report` is unchanged.
 5. One cost estimate, then the run on the 35 open cases; prompt fixes (with version bumps) if needed; then one run
    on the 15 held-out cases.

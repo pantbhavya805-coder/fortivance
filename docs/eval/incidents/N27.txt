@@ -1,0 +1,13 @@
+Status Page Update — MailCourier Communications Pvt Ltd
+Reference: MC-INC-2026-0245
+Service: Bulk Email and E-Statements
+Customer: Deccan Meridian Bank Ltd
+
+[2026-11-02 13:10 IST] Investigating
+We identified unauthorised sign-in activity on a bulk campaign sending account at 12:40 IST today. The account was used to send spoofed emails impersonating a corporate sender.
+
+[2026-11-02 13:35 IST] Contained
+We suspended the compromised sending account, revoked active tokens, and blocked the unauthorised outbound dispatch at 13:30 IST. Production statement delivery for Deccan Meridian Bank Ltd was not interrupted. Investigation into whether recipient contact lists were accessed is ongoing.
+
+[2026-11-02 15:00 IST] Monitoring
+SPF/DKIM signing keys were rotated and audit logs are under review. Contact security@mailcourier.example for details under reference MC-INC-2026-0245.

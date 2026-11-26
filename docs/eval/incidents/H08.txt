@@ -1,0 +1,14 @@
+From: operations@payrail.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-10-02 14:20 IST
+Subject: Closure update: UPI timeouts
+
+Reference: PR-INC-2026-0810
+
+Further to our earlier advisory under the same reference, we confirm closure of the medium-severity UPI production degradation affecting Deccan Meridian Bank Ltd on 2 October 2026.
+The incident began at 11:10 IST and was detected at 11:15 IST. Following review of switching records, the confirmed service restoration time is 11:50 IST, giving a total impact duration of 40 minutes. The cause was exhaustion of an internal connection pool after a traffic surge. Engineers restored capacity and validated the affected processing path before closing the incident.
+Transaction reconciliation has been completed for the affected interval. Please raise any remaining discrepancies with the switching desk. We are adjusting pool monitoring thresholds to provide earlier warning of saturation. This closure notification supersedes the recovery status in our initial advisory.
+
+Operations and Service Assurance
+PayRail Switching Services Pvt Ltd
+Contact: operations@payrail.example

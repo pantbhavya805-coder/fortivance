@@ -1,0 +1,26 @@
+{
+  "id": "N05",
+  "file": "N05.txt",
+  "writer": "ChatGPT",
+  "category": "NORMAL",
+  "held_out": false,
+  "expected": {
+    "reporting_vendor": "VeriKYC Technologies Pvt Ltd",
+    "affected_vendor": "VeriKYC Technologies Pvt Ltd",
+    "sender_email": "operations@verikyc.example",
+    "reference_no": "VK-INC-2026-05N",
+    "incident_type": "DATA_BREACH",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-09-24T08:20+05:30",
+    "detected_at": "2026-09-24T10:05+05:30",
+    "notified_at": "2026-09-24T12:30+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "CONFIRMED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Review 26 Nov 2026: production YES: production KYC documents were exposed."
+}

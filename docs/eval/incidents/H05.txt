@@ -1,0 +1,14 @@
+From: operations@cardforge.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-11-10 13:10 IST
+Subject: Card processing interruption attributed to Orbit
+
+Reference: CF-INC-2026-05H
+
+We are reporting a high-severity production card processing outage affecting Deccan Meridian Bank Ltd from 12:00 IST on 10 November. Our operations monitor detected the interruption at 12:07 IST.
+Our current incident assessment attributes the failure to an outage at Orbit Data Centres Pvt Ltd. We have been advised that the affected infrastructure is unavailable and have escalated the matter to Orbit for restoration. Card authorisation requests through the affected processing path are failing. We have not confirmed a recovery time.
+Our engineering team is assessing alternate processing capacity and will communicate a further update when the affected path is available. Please retain failed transaction references for reconciliation. This advisory reflects our current assessment of the infrastructure failure and will be updated if further investigation changes the attribution.
+
+Operations and Service Assurance
+CardForge Processing Pvt Ltd
+Contact: operations@cardforge.example

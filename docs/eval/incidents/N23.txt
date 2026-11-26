@@ -1,0 +1,14 @@
+From: operations@quicklend.example
+To: vendor.risk@deccanmeridian.example
+Date: 2026-10-26 21:10 IST
+Subject: Loan origination restored following rollback
+
+Reference: QL-INC-2026-23N
+
+The production loan origination platform became unavailable to Deccan Meridian Bank Ltd at 20:05 IST on 26 October immediately after a scheduled application release. Automated availability checks detected the outage at 20:08 IST. We classified the interruption as HIGH severity.
+During the outage, users could not submit new applications or progress existing applications through the decision workflow. The release team reverted the application to the previous stable version. Service was restored at 20:42 IST and the bank-facing submission and decision endpoints passed our recovery checks.
+The release has been withdrawn from further deployment while engineering investigates the compatibility failure. We are reviewing queued requests to identify any submissions requiring manual reconciliation. Please report any remaining application errors to our operations desk with the relevant application reference.
+
+Operations and Service Assurance
+QuickLend Tech Pvt Ltd
+Contact: operations@quicklend.example

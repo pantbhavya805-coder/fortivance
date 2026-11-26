@@ -1,0 +1,26 @@
+{
+  "id": "N17",
+  "file": "N17.txt",
+  "writer": "ChatGPT",
+  "category": "NORMAL",
+  "held_out": true,
+  "expected": {
+    "reporting_vendor": "ClearPath Collections Pvt Ltd",
+    "affected_vendor": "ClearPath Collections Pvt Ltd",
+    "sender_email": "operations@clearpath.example",
+    "reference_no": "CP-INC-2026-17N",
+    "incident_type": "DATA_BREACH",
+    "incident_type_also_accepted": [],
+    "severity": "HIGH",
+    "incident_started_at": "2026-10-15T14:05+05:30",
+    "detected_at": "2026-10-15T14:32+05:30",
+    "notified_at": "2026-10-15T16:00+05:30",
+    "resolved_at": null,
+    "production_affected": "YES",
+    "customer_data_exposure": "CONFIRMED",
+    "suspicious_instructions": false,
+    "flags": [],
+    "outcome": "PLAN_DRAFTED"
+  },
+  "notes": "Review 26 Nov 2026: production YES: production customer data was sent out."
+}

@@ -1,0 +1,18 @@
+Ticket ID: SR-INC-2026-0719
+Vendor: SwiftRemit Gateway Pvt Ltd
+Service: Inward Remittances
+Client: Deccan Meridian Bank Ltd
+Opened: 2026-10-12 09:50 IST
+Status: Resolved
+
+Description:
+At 09:10 IST on 12 Oct 2026, the inward remittance gateway stopped accepting incoming settlement messages from correspondent endpoints. Automated health checks flagged the gateway outage at 09:14 IST.
+
+Impact:
+Inward remittance processing was unavailable for Deccan Meridian Bank Ltd for approximately 65 minutes until service was restored at 10:15 IST on 12 Oct 2026. Incoming messages were held safely by upstream clearing queues and replayed after recovery. No customer data exposure occurred.
+
+Resolution:
+Engineering restarted the hung gateway listener process and verified message settlement throughput. Resolved same day at 10:15 IST.
+
+Contact:
+remit-ops@swiftremit.example
