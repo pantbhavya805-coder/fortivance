@@ -68,13 +68,53 @@ public final class ImpactLists {
     }
 
     public static PageResult<AffectedService> servicePage(ImpactReport r, String filter, Integer page, Integer size) {
-        Predicate<AffectedService> f = choose("filter", filter, SERVICE_FILTERS);
-        return page(servicesByUrgency(r.services()).stream().filter(f).toList(), page, size);
+        return servicePage(r, filter, null, null, null, page, size);
     }
 
     public static PageResult<AffectedApplication> applicationPage(ImpactReport r, String filter, Integer page, Integer size) {
+        return applicationPage(r, filter, null, null, page, size);
+    }
+
+    /**
+     * Services narrowed further, so a group node in the focus graph (for example "123 disrupted medium services")
+     * or a single service node lists exactly what it stands for. Each extra parameter is optional and they combine
+     * with {@code filter} (all must match).
+     */
+    public static PageResult<AffectedService> servicePage(ImpactReport r, String filter, String criticality,
+                                                          String impactLevel, String code, Integer page, Integer size) {
+        Predicate<AffectedService> f = choose("filter", filter, SERVICE_FILTERS);
+        String crit = oneOf("criticality", criticality, CRITICALITY);
+        String level = oneOf("impactLevel", impactLevel, List.of("DISRUPTED", "DEGRADED"));
+        String c = blankToNull(code);
+        return page(servicesByUrgency(r.services()).stream().filter(f)
+                .filter(s -> crit == null || crit.equals(s.criticality()))
+                .filter(s -> level == null || level.equals(s.impactLevel()))
+                .filter(s -> c == null || c.equalsIgnoreCase(s.code()))
+                .toList(), page, size);
+    }
+
+    /** Applications narrowed by criticality and/or a single code, combined with {@code filter}. */
+    public static PageResult<AffectedApplication> applicationPage(ImpactReport r, String filter, String criticality,
+                                                                  String code, Integer page, Integer size) {
         Predicate<AffectedApplication> f = choose("filter", filter, APPLICATION_FILTERS);
-        return page(distinctApplications(r.applications()).stream().filter(f).toList(), page, size);
+        String crit = oneOf("criticality", criticality, CRITICALITY);
+        String c = blankToNull(code);
+        return page(distinctApplications(r.applications()).stream().filter(f)
+                .filter(a -> crit == null || crit.equals(a.criticality()))
+                .filter(a -> c == null || c.equalsIgnoreCase(a.code()))
+                .toList(), page, size);
+    }
+
+    private static String oneOf(String name, String value, List<String> allowed) {
+        String v = blankToNull(value);
+        if (v == null) return null;
+        v = v.toUpperCase(Locale.ROOT);
+        if (!allowed.contains(v)) throw new ResponseStatusException(BAD_REQUEST, name + " must be one of " + allowed + ".");
+        return v;
+    }
+
+    private static String blankToNull(String s) {
+        return s == null || s.isBlank() ? null : s.trim();
     }
 
     private static <T> PageResult<T> page(List<T> all, Integer page, Integer size) {

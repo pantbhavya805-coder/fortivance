@@ -104,6 +104,7 @@ public final class FocusGraph {
                 String id = "a" + a.id();
                 appNode.put(a.id(), id);
                 Map<String, Object> extra = new LinkedHashMap<>();
+                extra.put("code", a.code());
                 extra.put("singlePoint", a.singlePointOfFailure());
                 nodes.put(id, node(id, a.code() + " · " + a.name(), "APPLICATION", a.criticality(), true, extra));
             }
@@ -135,6 +136,7 @@ public final class FocusGraph {
             } else {
                 id = "s" + s.id();
                 Map<String, Object> extra = new LinkedHashMap<>();
+                extra.put("code", s.code());
                 extra.put("impactLevel", s.impactLevel());
                 extra.put("impactToleranceHours", s.impactToleranceHours());
                 nodes.put(id, node(id, s.name(), "SERVICE", s.criticality(), true, extra));

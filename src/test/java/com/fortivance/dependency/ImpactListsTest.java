@@ -77,6 +77,40 @@ class ImpactListsTest {
     }
 
     @Test
+    void servicesNarrowToExactlyWhatAGraphGroupOrNodeStandsFor() {
+        ImpactReport r = report(List.of(), List.of(
+                svc("A", "DISRUPTED", "MEDIUM", true, 1),
+                svc("B", "DISRUPTED", "MEDIUM", false, 2),
+                svc("C", "DEGRADED", "MEDIUM", true, 3),
+                svc("D", "DISRUPTED", "HIGH", false, 4)));
+        // the "2 disrupted medium services" group
+        assertThat(ImpactLists.servicePage(r, null, "medium", "disrupted", null, 0, 6).items())
+                .extracting(AffectedService::code).containsExactly("A", "B");
+        // combined with a chip
+        assertThat(ImpactLists.servicePage(r, "CUSTOMER_FACING", "MEDIUM", null, null, 0, 6).items())
+                .extracting(AffectedService::code).containsExactly("A", "C");
+        // a single service node
+        assertThat(ImpactLists.servicePage(r, null, null, null, "d", 0, 6).items())
+                .extracting(AffectedService::code).containsExactly("D");
+    }
+
+    @Test
+    void applicationsNarrowByCriticalityAndCode() {
+        ImpactReport r = report(List.of(app(1, "CBS", "CRITICAL", false, "V"), app(2, "OTP", "HIGH", true, "V"),
+                app(3, "CRM", "HIGH", false, "V")), List.of());
+        assertThat(ImpactLists.applicationPage(r, null, "HIGH", null, 0, 6).items())
+                .extracting(AffectedApplication::code).containsExactly("OTP", "CRM");
+        assertThat(ImpactLists.applicationPage(r, "SINGLE_POINT", "HIGH", null, 0, 6).items())
+                .extracting(AffectedApplication::code).containsExactly("OTP");
+        assertThat(ImpactLists.applicationPage(r, null, null, "crm", 0, 6).items())
+                .extracting(AffectedApplication::code).containsExactly("CRM");
+        assertThatThrownBy(() -> ImpactLists.applicationPage(r, null, "SEVERE", null, 0, 6))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("criticality");
+        assertThatThrownBy(() -> ImpactLists.servicePage(r, null, null, "BROKEN", null, 0, 6))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("impactLevel");
+    }
+
+    @Test
     void rejectsUnknownFiltersAndBadPaging() {
         ImpactReport r = report(List.of(), List.of());
         assertThatThrownBy(() -> ImpactLists.servicePage(r, "SEVERE", 0, 6))

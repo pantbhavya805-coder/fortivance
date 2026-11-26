@@ -57,22 +57,34 @@ public class DependencyController {
         return impactService.analyse(vendorId).overview();
     }
 
-    /** Affected business services, most urgent first. filter: ALL, DISRUPTED, CRITICAL, CUSTOMER_FACING. */
+    /**
+     * Affected business services, most urgent first. filter: ALL, DISRUPTED, CRITICAL, CUSTOMER_FACING.
+     * Optional criticality (CRITICAL..LOW), impactLevel (DISRUPTED, DEGRADED) and code narrow it further, so a
+     * focus-graph group or node lists exactly what it stands for.
+     */
     @GetMapping("/impact/vendors/{vendorId}/services")
     public PageResult<ImpactReport.AffectedService> impactServices(@PathVariable long vendorId,
                                                                    @RequestParam(required = false) String filter,
+                                                                   @RequestParam(required = false) String criticality,
+                                                                   @RequestParam(required = false) String impactLevel,
+                                                                   @RequestParam(required = false) String code,
                                                                    @RequestParam(required = false) Integer page,
                                                                    @RequestParam(required = false) Integer size) {
-        return ImpactLists.servicePage(impactService.analyse(vendorId), filter, page, size);
+        return ImpactLists.servicePage(impactService.analyse(vendorId), filter, criticality, impactLevel, code, page, size);
     }
 
-    /** Affected applications, one entry each, single points of failure first. filter: ALL, CRITICAL, SINGLE_POINT. */
+    /**
+     * Affected applications, one entry each, single points of failure first. filter: ALL, CRITICAL, SINGLE_POINT.
+     * Optional criticality (CRITICAL..LOW) and code narrow it further.
+     */
     @GetMapping("/impact/vendors/{vendorId}/applications")
     public PageResult<ImpactReport.AffectedApplication> impactApplications(@PathVariable long vendorId,
                                                                            @RequestParam(required = false) String filter,
+                                                                           @RequestParam(required = false) String criticality,
+                                                                           @RequestParam(required = false) String code,
                                                                            @RequestParam(required = false) Integer page,
                                                                            @RequestParam(required = false) Integer size) {
-        return ImpactLists.applicationPage(impactService.analyse(vendorId), filter, page, size);
+        return ImpactLists.applicationPage(impactService.analyse(vendorId), filter, criticality, code, page, size);
     }
 
     /**
@@ -128,13 +140,13 @@ public class DependencyController {
         jdbc.query("SELECT id, code, name, criticality FROM applications", rs -> {
             String id = "a" + rs.getLong("id");
             nodes.add(node(id, rs.getString("code") + " · " + rs.getString("name"), "APPLICATION",
-                    rs.getString("criticality"), affected.contains(id), Map.of()));
+                    rs.getString("criticality"), affected.contains(id), Map.of("code", rs.getString("code"))));
         });
 
         jdbc.query("SELECT id, code, name, criticality FROM business_services", rs -> {
             String id = "s" + rs.getLong("id");
             nodes.add(node(id, rs.getString("name"), "SERVICE",
-                    rs.getString("criticality"), affected.contains(id), Map.of()));
+                    rs.getString("criticality"), affected.contains(id), Map.of("code", rs.getString("code"))));
         });
 
         jdbc.query("SELECT application_id, vendor_id, dependency_type, is_single_point FROM application_vendor_dependencies", rs -> {
