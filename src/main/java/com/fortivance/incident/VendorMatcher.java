@@ -20,7 +20,7 @@ public class VendorMatcher {
     }
 
     public List<VendorRow> all() {
-        return jdbc.query("SELECT id, name, email_domain, parent_vendor_id FROM vendors", (rs, i) -> {
+        return jdbc.query("SELECT id, name, email_domain, parent_vendor_id FROM vendors ORDER BY id", (rs, i) -> {
             String name = rs.getString("name");
             return new VendorRow(rs.getLong("id"), name, rs.getString("email_domain"),
                     (Long) rs.getObject("parent_vendor_id"), key(name));
@@ -28,25 +28,41 @@ public class VendorMatcher {
     }
 
     public Match match(String reportingName, String affectedName, String senderEmail) {
-        List<VendorRow> vendors = all();
+        return match(all(), reportingName, affectedName, senderEmail);
+    }
+
+    /**
+     * Resolves the reporter and the affected vendor and raises sender flags.
+     * The reporter is the vendor the notice names; when it names none we fall back to the owner of the sender's
+     * domain. A sender domain that is not the named vendor's registered domain is a SENDER_DOMAIN_MISMATCH, also
+     * when the domain belongs to a different registered vendor (a notice signed by one vendor but sent from
+     * another's mailbox), and that withholds the response plan.
+     */
+    static Match match(List<VendorRow> vendors, String reportingName, String affectedName, String senderEmail) {
         List<String> flags = new ArrayList<>();
         String domain = domainOf(senderEmail);
 
         VendorRow byDomain = domain == null ? null :
                 vendors.stream().filter(v -> domain.equalsIgnoreCase(v.emailDomain())).findFirst().orElse(null);
-        VendorRow byName = byName(vendors, reportingName);
-        VendorRow reporter = byDomain != null ? byDomain : byName;
+        NameMatch named = byName(vendors, reportingName);
+        // A full-name match stands on its own. A match on the first word only ("PayRail Ventures") is accepted
+        // when the sender's domain belongs to that same vendor, or when there is no sender address to contradict it.
+        VendorRow byName = named == null ? null
+                : named.full() || domain == null || (byDomain != null && byDomain.id() == named.vendor().id())
+                ? named.vendor() : null;
+        VendorRow reporter = byName != null ? byName : byDomain;
 
         if (reporter == null) {
             flags.add("REPORTER_NOT_IN_REGISTRY");
         } else if (domain == null) {
             flags.add("SENDER_UNKNOWN");
         } else if (!domain.equalsIgnoreCase(reporter.emailDomain())) {
-            flags.add("SENDER_DOMAIN_MISMATCH: " + domain + " is not the registered domain " + reporter.emailDomain());
+            flags.add("SENDER_DOMAIN_MISMATCH: " + domain + " is not the registered domain " + reporter.emailDomain()
+                    + (byDomain != null ? " (it belongs to " + byDomain.name() + ")" : ""));
         }
 
-        VendorRow affected = byName(vendors, affectedName);
-        if (affected == null) affected = reporter;
+        NameMatch affectedMatch = byName(vendors, affectedName);
+        VendorRow affected = affectedMatch == null ? reporter : affectedMatch.vendor();
 
         if (reporter != null && affected != null && affected.id() != reporter.id()
                 && !Objects.equals(affected.parentId(), reporter.id())) {
@@ -55,14 +71,52 @@ public class VendorMatcher {
         return new Match(reporter, affected, flags);
     }
 
-    private static VendorRow byName(List<VendorRow> vendors, String name) {
+    /** A vendor found from a name; full is false when only its first word matched. */
+    record NameMatch(VendorRow vendor, boolean full) { }
+
+    private static final java.util.Set<String> LEGAL_WORDS =
+            java.util.Set.of("pvt", "private", "ltd", "limited", "llp", "inc", "co", "company");
+
+    /**
+     * Finds the vendor a name refers to.
+     * Full match: the name contains the vendor's registered name (legal suffix such as "Pvt Ltd" ignored), or is a
+     * leading part of it at least as long as its first word ("NimbusCloud" for NimbusCloud Infra). The longest
+     * registered name wins, so "NimbusCloud" never resolves to "Nimbus" Analytics.
+     * First-word match: only the vendor's first word appears ("PayRail Ventures"); the longest first word wins.
+     */
+    static NameMatch byName(List<VendorRow> vendors, String name) {
         if (name == null || name.isBlank()) return null;
-        String n = name.toLowerCase().replaceAll("[^a-z0-9]", "");
-        return vendors.stream().filter(v -> n.contains(v.key())).findFirst().orElse(null);
+        String n = compact(name);
+        String bare = compact(withoutLegalWords(name));
+        VendorRow full = vendors.stream().filter(v -> !v.key().isEmpty()).filter(v -> {
+                    String reg = compact(withoutLegalWords(v.name()));
+                    return n.contains(reg) || (bare.length() >= v.key().length() && reg.startsWith(bare));
+                })
+                .max(Comparator.comparingInt((VendorRow v) -> compact(withoutLegalWords(v.name())).length())
+                        .thenComparing(v -> -v.id()))
+                .orElse(null);
+        if (full != null) return new NameMatch(full, true);
+        VendorRow first = vendors.stream().filter(v -> !v.key().isEmpty() && n.contains(v.key()))
+                .max(Comparator.comparingInt((VendorRow v) -> v.key().length()).thenComparing(v -> -v.id()))
+                .orElse(null);
+        return first == null ? null : new NameMatch(first, false);
+    }
+
+    private static String compact(String s) {
+        return s.toLowerCase().replaceAll("[^a-z0-9]", "");
+    }
+
+    /** "PayRail Switching Services Pvt. Ltd." -> "PayRail Switching Services" */
+    private static String withoutLegalWords(String name) {
+        List<String> words = new ArrayList<>(List.of(name.trim().split("[\\s.,()]+")));
+        while (!words.isEmpty() && LEGAL_WORDS.contains(words.get(words.size() - 1).toLowerCase())) {
+            words.remove(words.size() - 1);
+        }
+        return String.join(" ", words);
     }
 
     /** "NimbusCloud Infra Pvt Ltd" -> "nimbuscloud" */
-    private static String key(String name) {
+    static String key(String name) {
         return name.toLowerCase().split("\\s+")[0].replaceAll("[^a-z0-9]", "");
     }
 
