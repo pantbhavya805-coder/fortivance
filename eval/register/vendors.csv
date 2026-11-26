@@ -1,0 +1,20 @@
+name,parent_vendor,service_category,service_description,risk_tier,material,data_access,outsourcing_scope,scope_note,email_domain,contract_start,contract_end,last_assessed_on,next_review_due
+LedgerLine Core Systems Pvt Ltd,,CORE_BANKING,Core banking batch software and application support,CRITICAL,yes,FINANCIAL,IN_SCOPE,,ledgerline.example,2024-04-01,2029-03-31,2026-06-10,2026-12-10
+CardForge Processing Pvt Ltd,,CARD_PROCESSING,Card issuing and authorisation processing,CRITICAL,yes,FINANCIAL,IN_SCOPE,,cardforge.example,2023-07-01,2028-06-30,2026-05-20,2026-11-20
+ClearPath Collections Pvt Ltd,,CALL_CENTRE,Collections call centre for retail loans and cards,MEDIUM,no,CUSTOMER_PII,IN_SCOPE,,clearpath.example,2025-01-01,2027-12-31,2026-04-15,2027-04-15
+Sentinel Fraud Analytics Pvt Ltd,,FRAUD_ANALYTICS,Real-time fraud scoring for card and UPI transactions,HIGH,yes,FINANCIAL,IN_SCOPE,,sentinelfa.example,2024-10-01,2027-09-30,2026-07-01,2027-01-01
+Orbit Data Centres Pvt Ltd,,DATA_CENTRE,Colocation data centre hosting primary bank systems,CRITICAL,yes,FINANCIAL,IN_SCOPE,,orbitdc.example,2022-04-01,2032-03-31,2026-03-12,2026-09-12
+Kavach SOC Services Pvt Ltd,,SECURITY_OPERATIONS,Managed security operations centre and monitoring,HIGH,yes,INTERNAL,IN_SCOPE,,kavachsoc.example,2025-06-01,2028-05-31,2026-08-05,2027-02-05
+TrustSign eSign Pvt Ltd,,IDENTITY_VERIFICATION,eSign and digital signature services,HIGH,yes,CUSTOMER_PII,IN_SCOPE,,trustsign.example,2024-02-01,2027-01-31,2026-02-18,2026-08-18
+MailCourier Communications Pvt Ltd,,MESSAGING,Bulk email and e-statement delivery,MEDIUM,no,CUSTOMER_PII,IN_SCOPE,,mailcourier.example,2025-03-01,2028-02-29,2026-09-01,2027-03-01
+QuickLend Tech Pvt Ltd,,LENDING_PLATFORM,Digital loan origination platform,HIGH,yes,CUSTOMER_PII,IN_SCOPE,,quicklend.example,2024-08-01,2027-07-31,2026-06-25,2026-12-25
+Nimbus Analytics Services Pvt Ltd,,ANALYTICS,BI dashboards and management reporting,LOW,no,INTERNAL,IN_SCOPE,,nimbusanalytics.example,2025-09-01,2027-08-31,2026-09-15,2027-09-15
+PayRight Wallet Pvt Ltd,,PAYMENTS,Prepaid wallet platform operated for the bank,HIGH,yes,FINANCIAL,IN_SCOPE,,payright.example,2024-11-01,2027-10-31,2026-05-05,2026-11-05
+VeriDocs Verification Pvt Ltd,,IDENTITY_VERIFICATION,Document verification for onboarding and lending,MEDIUM,no,CUSTOMER_PII,IN_SCOPE,,veridocs.example,2025-02-01,2028-01-31,2026-07-20,2027-01-20
+SwiftRemit Gateway Pvt Ltd,,PAYMENTS,Inward remittance gateway,HIGH,yes,FINANCIAL,IN_SCOPE,,swiftremit.example,2023-12-01,2028-11-30,2026-04-02,2026-10-02
+HelpDesk360 Support Pvt Ltd,,IT_SUPPORT,IT service desk for bank staff,LOW,no,INTERNAL,UNDER_REVIEW,Service desk only; scope under review.,helpdesk360.example,2025-05-01,2027-04-30,2026-08-28,2027-08-28
+VaultBox Archival Pvt Ltd,LedgerLine Core Systems Pvt Ltd,DOCUMENT_STORAGE,Document archival used by LedgerLine (subcontractor),MEDIUM,no,CUSTOMER_PII,IN_SCOPE,,vaultbox.example,,,,
+PrintPost Statements Pvt Ltd,CardForge Processing Pvt Ltd,PRINTING,Card and statement printing used by CardForge (subcontractor),LOW,no,CUSTOMER_PII,IN_SCOPE,,printpost.example,,,,
+AtlasNet Telecom Pvt Ltd,Orbit Data Centres Pvt Ltd,NETWORK,Network links for Orbit Data Centres (subcontractor),HIGH,no,NONE,IN_SCOPE,,atlasnet.example,,,,
+BureauLink Credit Data Pvt Ltd,QuickLend Tech Pvt Ltd,CREDIT_DATA,Credit bureau data feed used by QuickLend (subcontractor),MEDIUM,no,CUSTOMER_PII,IN_SCOPE,,bureaulink.example,,,,
+AuditTrail Logging Pvt Ltd,Kavach SOC Services Pvt Ltd,SECURITY_OPERATIONS,Log platform used by Kavach SOC (subcontractor),MEDIUM,no,INTERNAL,IN_SCOPE,,audittrail.example,,,,

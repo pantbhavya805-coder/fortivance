@@ -1,0 +1,10 @@
+code,name,description,customer_facing,criticality,impact_tolerance_hours,bcp_plan_ref,business_owner,essential_systems,supporting_systems
+SVC-REM,Inward Remittances,Credit of inward remittances to customer accounts,yes,HIGH,8,BCP-07,Head of Payments,REM-GW;DC-HOST,BI-RPT
+SVC-WAL,Prepaid Wallet,Customer wallet top-up and payments,yes,HIGH,4,BCP-08,Head of Payments,WAL-PP,FRD-SCR
+SVC-COLL,Collections,Collections calls and repayment arrangements,yes,MEDIUM,48,BCP-09,Head of Retail Lending,COL-CRM,BI-RPT
+SVC-STMT,Account Statements,Monthly statements and document requests,yes,MEDIUM,72,BCP-10,Head of Retail Banking,EST-MAIL;COR-BAT,DOC-ARC
+SVC-FRAUD,Fraud Monitoring,Transaction fraud screening,no,CRITICAL,1,BCP-11,Chief Risk Officer,FRD-SCR,SOC-MON
+SVC-DLEND,Digital Personal Loans,End-to-end digital personal loans,yes,HIGH,24,BCP-12,Head of Retail Lending,LOS-QL;ESIGN,DOC-VER
+SVC-CISS,Card Issuance,New and replacement card issuance,yes,HIGH,48,BCP-13,Head of Cards,CRD-ISS,DOC-ARC
+SVC-EOD,End-of-day Processing,Interest and charges posting and end-of-day balances,no,CRITICAL,6,BCP-14,Head of Operations,COR-BAT;DC-HOST,SOC-MON
+SVC-ITSUP,Staff IT Support,IT help for bank staff,no,LOW,72,BCP-15,Head of IT Operations,ITSM,

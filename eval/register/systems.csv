@@ -1,0 +1,16 @@
+code,name,description,criticality,owner_team,rto_hours,rpo_minutes,vendors,single_point_vendors
+COR-BAT,Core Banking Batch,End-of-day batch and interest runs,CRITICAL,Core Banking IT,4,15,LedgerLine Core Systems Pvt Ltd;Orbit Data Centres Pvt Ltd,LedgerLine Core Systems Pvt Ltd
+DOC-ARC,Document Archive,Archive of account documents and statements,HIGH,Core Banking IT,24,240,LedgerLine Core Systems Pvt Ltd,
+CRD-ISS,Card Issuance Platform,Card issuing and personalisation requests,CRITICAL,Payments IT,4,15,CardForge Processing Pvt Ltd,CardForge Processing Pvt Ltd
+COL-CRM,Collections CRM,Collections case management,MEDIUM,Retail Operations,24,240,ClearPath Collections Pvt Ltd,
+FRD-SCR,Fraud Scoring Engine,Real-time scoring of card and UPI transactions,CRITICAL,Fraud Risk,1,5,Sentinel Fraud Analytics Pvt Ltd;Orbit Data Centres Pvt Ltd,Sentinel Fraud Analytics Pvt Ltd
+DC-HOST,Primary Data Centre Hosting,Hosting for on-premises bank systems,CRITICAL,Infrastructure,2,15,Orbit Data Centres Pvt Ltd,Orbit Data Centres Pvt Ltd
+SOC-MON,Security Monitoring,Log collection and security alerting,HIGH,Information Security,8,60,Kavach SOC Services Pvt Ltd,Kavach SOC Services Pvt Ltd
+ESIGN,eSign Gateway,eSign for account opening and loan agreements,HIGH,Digital Channels,8,60,TrustSign eSign Pvt Ltd,TrustSign eSign Pvt Ltd
+EST-MAIL,E-statement Delivery,Monthly e-statements and email alerts,MEDIUM,Digital Channels,24,240,MailCourier Communications Pvt Ltd,
+LOS-QL,Digital Loan Platform,Digital personal loan journeys,HIGH,Lending IT,8,60,QuickLend Tech Pvt Ltd;NimbusCloud Infra Pvt Ltd,QuickLend Tech Pvt Ltd
+BI-RPT,Management Reporting,Dashboards for management and regulatory MIS,LOW,Finance IT,72,1440,Nimbus Analytics Services Pvt Ltd,
+WAL-PP,Prepaid Wallet,Prepaid wallet ledger and APIs,HIGH,Payments IT,4,15,PayRight Wallet Pvt Ltd,PayRight Wallet Pvt Ltd
+DOC-VER,Document Verification Service,Checks of identity and income documents,MEDIUM,Digital Channels,24,240,VeriDocs Verification Pvt Ltd,
+REM-GW,Inward Remittance Gateway,Receives inward remittances and credits accounts,HIGH,Payments IT,4,15,SwiftRemit Gateway Pvt Ltd;Orbit Data Centres Pvt Ltd,SwiftRemit Gateway Pvt Ltd
+ITSM,IT Service Desk,Staff IT tickets and requests,LOW,IT Operations,72,1440,HelpDesk360 Support Pvt Ltd,

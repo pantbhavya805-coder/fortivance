@@ -202,8 +202,9 @@ Paste section 1, section 2, section 5 and that writer's rows from section 3, the
 ## 7. Order of work
 
 1. Review this list; change any case before writing starts.
-2. Claude prepares the evaluation register (CSV of the 19 new vendors, with a few systems and services each) and
-   a separate evaluation stack with the AI key enabled, so the judged demo is untouched.
+2. Done 26 Nov: evaluation register (`eval/register/`, 19 new vendors, 15 systems, 9 services) and a separate
+   evaluation stack with the AI key enabled (`eval/setup.ps1`, see `eval/README.md`), so the judged demo is
+   untouched.
 3. Each writer writes its notices and gold files; each gold file is reviewed by someone other than its writer.
 4. Claude extends `GET /api/eval/report` to read `docs/eval/incidents/*.gold.json` and report as in section 4.
 5. One cost estimate, then the run on the 35 open cases; prompt fixes (with version bumps) if needed; then one run

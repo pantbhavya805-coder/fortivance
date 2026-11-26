@@ -1,0 +1,16 @@
+# Overrides for a separate evaluation copy of Fortivance (docs/eval/INCIDENT_CASES.md).
+# Use together with the repo's docker-compose.yml and the project name fortivance-eval, so the evaluation gets its
+# own database volume (fortivance-eval_mysql-data) and never touches the demo data. From the repo root:
+#   docker compose -p fortivance-eval -f docker-compose.yml -f eval/docker-compose.eval.yml up -d --build
+# Unlike the benchmark, the AI key is kept (read from .env like the normal stack), because the evaluation runs the
+# real extraction and planning calls. The daily cap (fortivance.daily-cap-usd, default $3) applies, counted from
+# this copy's own llm_usage table. Mail is blanked. Uses ports 8080 and 3307, so only one stack runs at a time.
+services:
+  mysql:
+    container_name: fortivance-eval-mysql
+  app:
+    container_name: fortivance-eval-app
+    environment:
+      MAIL_USERNAME: ""
+      MAIL_PASSWORD: ""
+      CONTACT_TO: ""
