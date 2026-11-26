@@ -259,12 +259,12 @@ public class EvidenceService {
         if (dueDate != null && dueDate.isBefore(LocalDate.now())) score += factor(factors, "Periodic review overdue since " + dueDate, 10);
 
         Integer openIncidents = jdbc.queryForObject("SELECT COUNT(*) FROM incident_notices WHERE status <> 'CLOSED' " +
-                "AND (vendor_id = ? OR reported_by_vendor_id = ? OR vendor_id IN (SELECT id FROM vendors WHERE parent_vendor_id = ?))",
+                "AND (vendor_id = ? OR reported_by_vendor_id = ? OR vendor_id IN (SELECT depends_on_vendor_id FROM vendor_dependencies WHERE vendor_id = ?))",
                 Integer.class, vendorId, vendorId, vendorId);
         if (openIncidents != null && openIncidents > 0)
             score += factor(factors, openIncidents + " open incident(s) in this vendor's chain", Math.min(10, openIncidents * 5));
 
-        Integer subsWithoutAssurance = jdbc.queryForObject("SELECT COUNT(*) FROM vendors s WHERE s.parent_vendor_id = ? AND NOT EXISTS " +
+        Integer subsWithoutAssurance = jdbc.queryForObject("SELECT COUNT(*) FROM vendor_dependencies vd JOIN vendors s ON s.id = vd.depends_on_vendor_id WHERE vd.vendor_id = ? AND NOT EXISTS " +
                 "(SELECT 1 FROM documents d WHERE d.vendor_id = s.id AND d.doc_type IN ('SOC2_REPORT','ISO_CERTIFICATE','AUDIT_REPORT'))",
                 Integer.class, vendorId);
         if (subsWithoutAssurance != null && subsWithoutAssurance > 0)
@@ -295,7 +295,7 @@ public class EvidenceService {
         StringBuilder sb = new StringBuilder();
         jdbc.query("SELECT s.name, (SELECT COUNT(*) FROM documents d WHERE d.vendor_id = s.id " +
                         "AND d.doc_type IN ('SOC2_REPORT','ISO_CERTIFICATE','AUDIT_REPORT')) AS n " +
-                        "FROM vendors s WHERE s.parent_vendor_id = ?",
+                        "FROM vendor_dependencies vd JOIN vendors s ON s.id = vd.depends_on_vendor_id WHERE vd.vendor_id = ? ORDER BY s.id",
                 rs -> {
                     sb.append("known_subcontractor: ").append(rs.getString(1))
                             .append(" (assurance documents held by the bank: ").append(rs.getInt(2)).append(")\n");

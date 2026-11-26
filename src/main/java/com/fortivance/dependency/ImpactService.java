@@ -12,30 +12,25 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 /**
  * Deterministic impact analysis: no AI involved.
- * An incident at vendor X affects X and every vendor above it in the subcontracting chain
- * (X's parent, the parent's parent, ...). From those vendors we follow
+ * An incident at vendor X affects X and every vendor that relies on X, directly or through other vendors
+ * (vendor_dependencies, walked by {@link DependencyWalk}). From those vendors we follow
  * application_vendor_dependencies and service_application_dependencies to business services.
  */
 @Service
 public class ImpactService {
 
-    private static final String VENDOR_CHAIN_SQL = """
-            WITH RECURSIVE chain (vendor_id, depth, path) AS (
-                SELECT v.id, 0, CAST(v.name AS CHAR(1000))
-                FROM vendors v
-                WHERE v.id = :vendorId
-                UNION ALL
-                SELECT p.id, c.depth + 1, CONCAT(c.path, ' -> ', p.name)
-                FROM chain c
-                JOIN vendors v ON v.id = c.vendor_id
-                JOIN vendors p ON p.id = v.parent_vendor_id
-                WHERE c.depth < 10
-            )
-            SELECT c.vendor_id, c.depth, c.path, v.name, v.risk_tier,
-                   (v.parent_vendor_id IS NOT NULL) AS fourth_party
-            FROM chain c
-            JOIN vendors v ON v.id = c.vendor_id
-            ORDER BY c.depth
+    /** One level of the walk: for these vendors, which vendors rely on them. */
+    private static final String RELYING_ON_SQL = """
+            SELECT depends_on_vendor_id, vendor_id
+            FROM vendor_dependencies
+            WHERE depends_on_vendor_id IN (:ids)
+            ORDER BY depends_on_vendor_id, vendor_id
+            """;
+
+    private static final String VENDOR_INFO_SQL = """
+            SELECT id, name, risk_tier, (parent_vendor_id IS NOT NULL) AS fourth_party
+            FROM vendors
+            WHERE id IN (:ids)
             """;
 
     private static final String APPLICATIONS_SQL = """
@@ -67,14 +62,7 @@ public class ImpactService {
     }
 
     public ImpactReport analyse(long vendorId) {
-        List<VendorLink> chain = jdbc.query(VENDOR_CHAIN_SQL, Map.of("vendorId", vendorId),
-                (rs, i) -> new VendorLink(
-                        rs.getLong("vendor_id"), rs.getString("name"), rs.getString("risk_tier"),
-                        rs.getBoolean("fourth_party"), rs.getInt("depth"), rs.getString("path")));
-
-        if (chain.isEmpty()) {
-            throw new ResponseStatusException(NOT_FOUND, "Vendor " + vendorId + " not found");
-        }
+        List<VendorLink> chain = vendorChain(vendorId);
 
         List<Long> vendorIds = chain.stream().map(VendorLink::id).toList();
         List<AffectedApplication> apps = jdbc.query(APPLICATIONS_SQL,
@@ -100,6 +88,39 @@ public class ImpactService {
         return new ImpactReport(chain.get(0), chain, apps, services,
                 new Summary(chain.size(), distinctApps, services.size(), disrupted,
                         critical, customerFacing, tightest, spof));
+    }
+
+    /** The origin vendor and every vendor relying on it, each once, with its shortest path from the origin. */
+    List<VendorLink> vendorChain(long vendorId) {
+        List<DependencyWalk.Step> steps = DependencyWalk.walk(vendorId, this::relyingOn);
+        List<Long> ids = steps.stream().map(DependencyWalk.Step::vendorId).toList();
+
+        record Info(String name, String tier, boolean fourthParty) { }
+        Map<Long, Info> info = new HashMap<>();
+        jdbc.query(VENDOR_INFO_SQL, new MapSqlParameterSource("ids", ids), rs -> {
+            info.put(rs.getLong("id"), new Info(rs.getString("name"), rs.getString("risk_tier"), rs.getBoolean("fourth_party")));
+        });
+        if (!info.containsKey(vendorId)) {
+            throw new ResponseStatusException(NOT_FOUND, "Vendor " + vendorId + " not found");
+        }
+
+        Map<Long, String> paths = new HashMap<>();
+        List<VendorLink> chain = new ArrayList<>();
+        for (DependencyWalk.Step s : steps) {
+            Info i = info.get(s.vendorId());
+            String path = s.reachedFrom() == null ? i.name() : paths.get(s.reachedFrom()) + " -> " + i.name();
+            paths.put(s.vendorId(), path);
+            chain.add(new VendorLink(s.vendorId(), i.name(), i.tier(), i.fourthParty(), s.depth(), path));
+        }
+        return chain;
+    }
+
+    private Map<Long, List<Long>> relyingOn(Collection<Long> ids) {
+        Map<Long, List<Long>> out = new HashMap<>();
+        jdbc.query(RELYING_ON_SQL, new MapSqlParameterSource("ids", ids), rs -> {
+            out.computeIfAbsent(rs.getLong(1), k -> new ArrayList<>()).add(rs.getLong(2));
+        });
+        return out;
     }
 
     private List<AffectedService> collectServices(List<AffectedApplication> apps) {

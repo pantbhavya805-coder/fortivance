@@ -39,6 +39,11 @@ production or your normal local data: the import never deletes, so the records w
    ```powershell
    powershell -ExecutionPolicy Bypass -File bench\import.ps1
    ```
+   Then add the 300 shared subcontractor links (needs migration V10; the 3,500 parent links already exist as
+   contract edges):
+   ```powershell
+   python bench\load_dependencies.py | docker exec -i fortivance-bench-mysql sh -c 'mysql -u$MYSQL_USER -p$MYSQL_PASSWORD $MYSQL_DATABASE'
+   ```
 5. Measure. `explain.sql` runs for a subcontractor by default; change `SET @v = @sub;` to `@hot` or `@small` for the
    other two vendors:
    ```powershell

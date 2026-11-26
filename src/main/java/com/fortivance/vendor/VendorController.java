@@ -48,10 +48,10 @@ public class VendorController {
         return ResponseEntity.of(vendors.findById(id));
     }
 
-    /** Fourth parties: subcontractors sitting behind this vendor. */
+    /** Fourth parties: vendors this vendor relies on (contracted subcontractors and declared shared dependencies). */
     @GetMapping("/{id}/subcontractors")
     public List<Vendor> subcontractors(@PathVariable Long id) {
-        return vendors.findByParentId(id);
+        return vendors.findDependenciesOf(id);
     }
 
     @GetMapping("/{id}/profile")
@@ -115,8 +115,11 @@ public class VendorController {
         flags.put("contractExpired", contractExpired);
         flags.put("possibleMisTier", possibleMisTier);
 
-        // Subcontractors
-        List<Vendor> subcontractors = vendors.findByParentId(id);
+        // Subcontractors this vendor relies on, and the vendors that rely on this one (shared dependency)
+        List<Vendor> subcontractors = vendors.findDependenciesOf(id);
+        List<Map<String, Object>> reliedOnBy = vendors.findVendorsRelyingOn(id).stream()
+                .map(v -> Map.<String, Object>of("id", v.getId(), "name", v.getName(), "riskTier", v.getRiskTier()))
+                .toList();
 
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("id", vendor.getId());
@@ -148,6 +151,8 @@ public class VendorController {
         }
 
         response.put("subcontractors", subcontractors);
+        response.put("reliedOnBy", reliedOnBy);
+        response.put("reliedOnByCount", reliedOnBy.size());
         response.put("documents", documents);
         response.put("applications", dependentApps);
         response.put("dependentApplications", dependentApps);

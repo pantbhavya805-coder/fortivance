@@ -5,7 +5,17 @@ page roadmap are not repeated here.
 
 ## 1. Model shared subcontractors (concentration risk)
 
-**Today.** Each vendor has one `parent_vendor_id` (`V1__init_schema.sql`), so a subcontractor can sit under only one
+**Status (25 Nov 2026): first part done.** Migration V10 adds `vendor_dependencies` (parent links copied as
+CONTRACT edges, kept in sync by the register import). The impact trace now walks the edges breadth-first in Java
+(`dependency/DependencyWalk`), one indexed query per level, each vendor once by its shortest route, safe against
+cycles. The graph, the profile (`subcontractors`, new `reliedOnBy`) and the risk score read the edges. On the
+benchmark register the most shared subcontractor is used by 13 vendors and its impact grows from 2 vendors to 14
+(40 systems, 109 services). Still to do: declaring shared dependencies in the register import (today only the
+benchmark loader adds DECLARED edges), and the concentration ranking with its dashboard card.
+`parent_vendor_id` stays on purpose: it records the contracting relationship (fourth-party status, incident
+matching), while the edges record reach.
+
+**Before V10.** Each vendor has one `parent_vendor_id` (`V1__init_schema.sql`), so a subcontractor can sit under only one
 vendor. The impact trace in `dependency/ImpactService.java` walks up that column with a recursive CTE.
 
 **Why it matters.** In practice one data centre, cloud region or SMS aggregator often serves several of a bank's

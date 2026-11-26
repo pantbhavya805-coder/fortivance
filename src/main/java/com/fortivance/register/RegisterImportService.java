@@ -233,7 +233,14 @@ public class RegisterImportService {
         for (RegisterPlan.Change<RegisterPlan.VendorRow> c : p.vendors) {
             if (c.action() == RegisterPlan.Action.UNCHANGED) continue;
             Long parent = c.row().parent() == null ? null : vendorIds.get(RegisterPlan.key(c.row().parent()));
-            jdbc.update("UPDATE vendors SET parent_vendor_id = ? WHERE id = ?", parent, vendorIds.get(RegisterPlan.key(c.row().name())));
+            Long id = vendorIds.get(RegisterPlan.key(c.row().name()));
+            jdbc.update("UPDATE vendors SET parent_vendor_id = ? WHERE id = ?", parent, id);
+            // Keep the contract edge in vendor_dependencies in step with parent_vendor_id (see V10).
+            jdbc.update("DELETE FROM vendor_dependencies WHERE depends_on_vendor_id = ? AND source = 'CONTRACT'", id);
+            if (parent != null) {
+                jdbc.update("INSERT INTO vendor_dependencies (vendor_id, depends_on_vendor_id, source) VALUES (?, ?, 'CONTRACT') "
+                        + "ON DUPLICATE KEY UPDATE source = 'CONTRACT'", parent, id);
+            }
         }
 
         Map<Long, String> vendorCategory = new HashMap<>();
