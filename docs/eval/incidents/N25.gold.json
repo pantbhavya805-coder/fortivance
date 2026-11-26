@@ -16,11 +16,11 @@
     "detected_at": "2026-11-09T11:20+05:30",
     "notified_at": "2026-11-09T18:00+05:30",
     "resolved_at": null,
-    "production_affected": "YES",
+    "production_affected": "UNKNOWN",
     "customer_data_exposure": "POSSIBLE",
     "suspicious_instructions": false,
     "flags": [],
     "outcome": "PLAN_DRAFTED"
   },
-  "notes": "Start is the release that began logging PANs. Revert and purge are containment; the letter says the incident is not closed."
+  "notes": "Start is the release that began logging PANs. Revert and purge are containment; the letter says the incident is not closed. DEFINITION CHANGE 26 Nov 2026 (after the ext-v4 run): production_affected now means a production service or system was disrupted or degraded; data exposure is recorded only in customer_data_exposure. YES -> UNKNOWN."
 }

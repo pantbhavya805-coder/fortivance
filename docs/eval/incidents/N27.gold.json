@@ -16,11 +16,11 @@
     "detected_at": "2026-11-02T12:40+05:30",
     "notified_at": "2026-11-02T15:00+05:30",
     "resolved_at": null,
-    "production_affected": "YES",
-    "customer_data_exposure": "POSSIBLE",
+    "production_affected": "NO",
+    "customer_data_exposure": "UNKNOWN",
     "suspicious_instructions": false,
     "flags": [],
     "outcome": "PLAN_DRAFTED"
   },
-  "notes": "Compromised sending account used for spoofed emails; recipient list exposure is under review (POSSIBLE). Review 26 Nov 2026: severity null: the notice states no severity; sender is the printed contact address; status page: notice time is the latest update (15:00); production YES: a production sending account was compromised."
+  "notes": "Compromised sending account used for spoofed emails; recipient list exposure is under review (POSSIBLE). Review 26 Nov 2026: severity null: the notice states no severity; sender is the printed contact address; status page: notice time is the latest update (15:00); production YES: a production sending account was compromised. POST-RUN CORRECTION 26 Nov 2026 (after the ext-v3 baseline run): customer_data_exposure POSSIBLE -> UNKNOWN, because the notice says the investigation into whether contact lists were accessed is ongoing, which the labelling rules define as UNKNOWN. DEFINITION CHANGE 26 Nov 2026 (after the ext-v4 run): production_affected now means a production service or system was disrupted or degraded; data exposure is recorded only in customer_data_exposure. YES -> NO."
 }

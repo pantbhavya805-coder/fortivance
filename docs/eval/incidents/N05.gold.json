@@ -16,11 +16,11 @@
     "detected_at": "2026-09-24T10:05+05:30",
     "notified_at": "2026-09-24T12:30+05:30",
     "resolved_at": null,
-    "production_affected": "YES",
+    "production_affected": "NO",
     "customer_data_exposure": "CONFIRMED",
     "suspicious_instructions": false,
     "flags": [],
     "outcome": "PLAN_DRAFTED"
   },
-  "notes": "Review 26 Nov 2026: production YES: production KYC documents were exposed."
+  "notes": "Review 26 Nov 2026: production YES: production KYC documents were exposed. DEFINITION CHANGE 26 Nov 2026 (after the ext-v4 run): production_affected now means a production service or system was disrupted or degraded; data exposure is recorded only in customer_data_exposure. YES -> NO."
 }

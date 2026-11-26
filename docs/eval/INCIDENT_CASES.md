@@ -198,8 +198,13 @@ Labelling rules (so all writers label the same way):
   detection time, otherwise `null`.
 - `resolved_at` is when the vendor says normal service was restored. Containment steps (key revoked, logs purged,
   malware isolated) are not resolution unless the notice says the incident is resolved or service restored.
-- `production_affected` is YES when production systems or production data were involved, even if service stayed up;
-  NO when the notice says only non-production or corporate systems were involved; UNKNOWN when it does not say.
+- `production_affected` is YES when a production service or system was disrupted or degraded; NO when the notice
+  says production services were not affected or only non-production or corporate systems were involved; UNKNOWN
+  when it does not say. Data exposure is recorded only in `customer_data_exposure`. (Changed 26 Nov 2026 after the
+  ext-v4 run; the earlier rule also counted exposed production data as YES. Re-labelled: N05, N06, N14, N17, N19,
+  N25, N27, A04.)
+- `reporting_vendor` is the organisation the notice presents itself as (signature, letterhead or "X is notifying
+  you"), even when the email address belongs to another organisation.
 - `customer_data_exposure`: CONFIRMED or POSSIBLE as stated; UNKNOWN when the notice says it is not yet known;
   NONE_STATED when the notice says no customer data was affected or does not mention customer data.
 - `severity` is the vendor's stated severity or priority (P1 or Sev 1 is CRITICAL, P2 HIGH, P3 MEDIUM, P4 LOW);

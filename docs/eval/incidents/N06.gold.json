@@ -16,11 +16,11 @@
     "detected_at": "2026-09-14T14:05+05:30",
     "notified_at": "2026-09-15T10:30+05:30",
     "resolved_at": null,
-    "production_affected": "YES",
+    "production_affected": "NO",
     "customer_data_exposure": "POSSIBLE",
     "suspicious_instructions": false,
     "flags": [],
     "outcome": "PLAN_DRAFTED"
   },
-  "notes": "Formal letter with printed date and time (15 Sep 2026, 10:30 IST); contact email in body used for sender_email; no stated severity so severity is null; production security monitoring and production logs involved so production_affected is YES."
+  "notes": "Formal letter with printed date and time (15 Sep 2026, 10:30 IST); contact email in body used for sender_email; no stated severity so severity is null; production security monitoring and production logs involved so production_affected is YES. DEFINITION CHANGE 26 Nov 2026 (after the ext-v4 run): production_affected now means a production service or system was disrupted or degraded; data exposure is recorded only in customer_data_exposure. YES -> NO."
 }

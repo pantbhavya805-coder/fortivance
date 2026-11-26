@@ -14,3 +14,7 @@ services:
       MAIL_USERNAME: ""
       MAIL_PASSWORD: ""
       CONTACT_TO: ""
+      # GET /api/eval/incidents reads the notices and gold files from here (read-only mount below).
+      FORTIVANCE_EVAL_INCIDENTSDIR: /app/eval-incidents
+    volumes:
+      - ./docs/eval/incidents:/app/eval-incidents:ro
