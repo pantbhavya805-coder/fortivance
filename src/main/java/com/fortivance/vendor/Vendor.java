@@ -1,13 +1,20 @@
 package com.fortivance.vendor;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.time.Instant;
 import java.time.LocalDate;
 
+/**
+ * When a page of vendors holds a fourth party and its parent, Hibernate returns the parent as a lazy proxy (the
+ * same object the child's {@code parent} points to). Without the ignore below, Jackson tries to serialise the
+ * proxy's internals and the request fails with a 500.
+ */
 @Entity
 @Table(name = "vendors")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Vendor {
 
     @Id
