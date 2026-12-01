@@ -43,9 +43,15 @@ public class IncidentController {
         return service.detail(id);
     }
 
+    /** One page of incidents (default 25, at most 100), filtered by severity, status and a search term, sorted. */
     @GetMapping
-    public List<Map<String, Object>> list() {
-        return service.list();
+    public IncidentService.IncidentPage list(@RequestParam(required = false) String severity,
+                                             @RequestParam(required = false) String status,
+                                             @RequestParam(required = false) String q,
+                                             @RequestParam(defaultValue = "received") String sort,
+                                             @RequestParam(defaultValue = "0") int page,
+                                             @RequestParam(defaultValue = "25") int size) {
+        return service.list(severity, status, q, sort, page, size);
     }
 
     @GetMapping("/{id}")

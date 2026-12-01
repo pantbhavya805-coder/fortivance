@@ -54,6 +54,27 @@
                 <span>Active & Recent Incident Notices</span>
                 <span id="mock-badge" class="badge badge-ai" style="display: none;">DEMO MOCK DATA ACTIVE</span>
             </div>
+            <div class="incident-toolbar">
+                <input type="search" id="incident-search" class="incident-search"
+                       placeholder="Search reference or vendor" aria-label="Search incidents by reference number or vendor">
+                <label class="incident-sort-label" for="incident-sort">Sort by</label>
+                <select id="incident-sort" class="incident-sort">
+                    <option value="received">Newest received</option>
+                    <option value="detected_desc">Detected, newest first</option>
+                    <option value="detected_asc">Detected, oldest first</option>
+                    <option value="severity">Severity, highest first</option>
+                    <option value="disrupted">Most disrupted services</option>
+                    <option value="reference">Reference number</option>
+                </select>
+            </div>
+            <div class="incident-filter-row">
+                <span class="incident-filter-label">Severity</span>
+                <div class="filter-chips" id="severity-chips" role="group" aria-label="Filter by severity"></div>
+            </div>
+            <div class="incident-filter-row">
+                <span class="incident-filter-label">Status</span>
+                <div class="filter-chips" id="status-chips" role="group" aria-label="Filter by status"></div>
+            </div>
             <div class="table-responsive">
                 <table class="data-table">
                     <thead>
@@ -72,6 +93,13 @@
                         <tr><td colspan="8" style="text-align: center; padding: 2rem;">Loading incidents...</td></tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="card-paging">
+                <span class="card-paging-info" id="incidents-paging-info">0-0 of 0</span>
+                <div class="card-paging-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="incidents-prev" disabled>Previous</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="incidents-next" disabled>Next</button>
+                </div>
             </div>
         </section>
     </main>
@@ -140,19 +168,112 @@
                 });
             }
 
-            try {
-                const list = await api.get('/api/incidents');
-                const tbody = document.getElementById('incidents-tbody');
-                if (!list || list.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">No active incidents recorded</td></tr>';
+            // ---- List: paged, filtered and sorted on the server. State is kept in the URL so Back returns to it.
+            const PAGE_SIZE = 25;
+            const SEVERITIES = [['', 'All'], ['CRITICAL', 'Critical'], ['HIGH', 'High'], ['MEDIUM', 'Medium'], ['LOW', 'Low'], ['NONE', 'Not stated']];
+            const STATUSES = [['', 'All'], ['RECEIVED', 'Received'], ['TRIAGING', 'Triaging'], ['ASSESSED', 'Assessed'], ['CLOSED', 'Closed']];
+            const params = new URLSearchParams(window.location.search);
+            const state = {
+                severity: params.get('severity') || '',
+                status: params.get('status') || '',
+                q: params.get('q') || '',
+                sort: params.get('sort') || 'received',
+                page: Math.max(0, parseInt(params.get('page') || '0', 10) || 0)
+            };
+            const tbody = document.getElementById('incidents-tbody');
+            const searchInput = document.getElementById('incident-search');
+            const sortSelect = document.getElementById('incident-sort');
+            const prevBtn = document.getElementById('incidents-prev');
+            const nextBtn = document.getElementById('incidents-next');
+            const pagingInfo = document.getElementById('incidents-paging-info');
+            searchInput.value = state.q;
+            if ([...sortSelect.options].some(o => o.value === state.sort)) sortSelect.value = state.sort;
+
+            function syncUrl() {
+                const p = new URLSearchParams();
+                if (state.severity) p.set('severity', state.severity);
+                if (state.status) p.set('status', state.status);
+                if (state.q) p.set('q', state.q);
+                if (state.sort !== 'received') p.set('sort', state.sort);
+                if (state.page > 0) p.set('page', String(state.page));
+                const qs = p.toString();
+                history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+            }
+
+            function renderChips(containerId, options, counts, current, key) {
+                const total = Object.values(counts || {}).reduce((a, b) => a + Number(b || 0), 0);
+                const el = document.getElementById(containerId);
+                el.innerHTML = options.filter(([value]) =>
+                    // "Not stated" only appears when such incidents exist (extraction normally gives a severity).
+                    value !== 'NONE' || Number((counts || {}).NONE || 0) > 0 || current === 'NONE'
+                ).map(([value, label]) => {
+                    const n = value === '' ? total : Number((counts || {})[value] || 0);
+                    return `<button type="button" class="filter-chip${value === current ? ' active' : ''}"
+                                data-value="${escapeHtml(value)}" aria-pressed="${value === current}">${escapeHtml(label)} (${n})</button>`;
+                }).join('');
+                el.querySelectorAll('.filter-chip').forEach(btn => btn.addEventListener('click', () => {
+                    state[key] = btn.dataset.value;
+                    state.page = 0;
+                    load();
+                }));
+            }
+
+            let requestNo = 0;
+            async function load() {
+                const mine = ++requestNo;
+                syncUrl();
+                const p = new URLSearchParams({ sort: state.sort, page: String(state.page), size: String(PAGE_SIZE) });
+                if (state.severity) p.set('severity', state.severity);
+                if (state.status) p.set('status', state.status);
+                if (state.q) p.set('q', state.q);
+                let res;
+                try {
+                    res = await api.get('/api/incidents?' + p.toString());
+                } catch (err) {
+                    console.error('Failed to load incidents', err);
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">Could not load incidents</td></tr>';
                     return;
                 }
+                if (mine !== requestNo) return; // a newer request has started
+                renderChips('severity-chips', SEVERITIES, res.severityCounts, state.severity, 'severity');
+                renderChips('status-chips', STATUSES, res.statusCounts, state.status, 'status');
 
-                tbody.innerHTML = list.map(inc => {
-                    const sev = escapeHtml(inc.severityReported);
+                const pg = res.page || { items: [], total: 0, page: 0, size: PAGE_SIZE, totalPages: 0 };
+                if (pg.items.length === 0 && pg.total > 0 && state.page > 0) {
+                    state.page = Math.max(0, pg.totalPages - 1); // page beyond the end, e.g. after filtering
+                    return load();
+                }
+                const first = pg.total === 0 ? 0 : pg.page * pg.size + 1;
+                const last = pg.page * pg.size + pg.items.length;
+                pagingInfo.textContent = `${first}-${last} of ${pg.total}`;
+                prevBtn.disabled = pg.page <= 0;
+                nextBtn.disabled = pg.page + 1 >= pg.totalPages;
+
+                if (pg.items.length === 0) {
+                    const filtered = state.severity || state.status || state.q;
+                    tbody.innerHTML = `<tr><td colspan="8" style="text-align: center;">${filtered ? 'No incidents match these filters' : 'No active incidents recorded'}</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = pg.items.map(row).join('');
+            }
+
+            prevBtn.addEventListener('click', () => { if (state.page > 0) { state.page--; load(); } });
+            nextBtn.addEventListener('click', () => { state.page++; load(); });
+            sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; state.page = 0; load(); });
+            let searchTimer;
+            searchInput.addEventListener('input', () => {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => { state.q = searchInput.value.trim(); state.page = 0; load(); }, 300);
+            });
+
+            await load();
+
+            function row(inc) {
+                    const sev = escapeHtml(inc.severityReported || 'NOT STATED');
                     const sevClass = sev === 'CRITICAL' ? 'badge-critical' :
                                      sev === 'HIGH' ? 'badge-high' :
-                                     sev === 'MEDIUM' ? 'badge-medium' : 'badge-low';
+                                     sev === 'MEDIUM' ? 'badge-medium' :
+                                     sev === 'LOW' ? 'badge-low' : 'badge-grey';
 
                     const deadlineStr = escapeHtml(fmtDate(inc.clock ? inc.clock.deadline : null));
                     const detectedStr = escapeHtml(fmtDate(inc.detectedAt));
@@ -170,10 +291,6 @@
                             <td><a href="/incident.html?id=${encodeURIComponent(inc.id)}" class="btn btn-secondary">Triage & Plan</a></td>
                         </tr>
                     `;
-                }).join('');
-
-            } catch (err) {
-                console.error("Failed to load incidents", err);
             }
         });
     </script>

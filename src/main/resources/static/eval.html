@@ -131,6 +131,17 @@
             align-items: center;
             gap: 0.4rem;
         }
+        .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .section-title { font-size: 1.125rem; font-weight: 700; color: var(--navy); margin: 0 0 0.25rem; }
+        .section-sub { font-size: 0.8125rem; color: var(--text-secondary); max-width: 760px; margin: 0; }
+        .section-head .filter-chips { margin-bottom: 0; }
+        .card-title-note { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); }
+        .case-diff { font-size: 0.75rem; line-height: 1.45; }
+        .case-diff div + div { margin-top: 0.2rem; }
+        .case-diff code { font-size: 0.75rem; overflow-wrap: anywhere; }
+        .group-table { width: 100%; font-size: 0.8125rem; border-collapse: collapse; }
+        .group-table td { padding: 0.3rem 0; border-bottom: 1px solid var(--border-color); }
+        .group-table tr.group-head td { font-weight: 700; color: var(--text-secondary); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.75rem; }
         .legend-swatch {
             width: 12px;
             height: 12px;
@@ -169,6 +180,79 @@
                 </p>
             </div>
             <div style="font-size: 0.8125rem; color: var(--text-secondary);">Generated: <span id="eval-generated">-</span></div>
+        </div>
+
+        <!-- ===== 50-notice incident evaluation (GET /api/eval/incidents) ===== -->
+        <section id="ne-section">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">Incident notices: 50-case evaluation</h2>
+                    <p class="section-sub">
+                        Fictional notices written by Claude, ChatGPT and Gemini (30 routine, 10 hard, 10 adversarial), each
+                        labelled by hand before any run. 15 were held out while the prompt was tuned and run once afterwards.
+                    </p>
+                </div>
+                <div class="filter-chips" id="ne-mode" role="group" aria-label="Which notices to score">
+                    <button type="button" class="filter-chip active" data-mode="include" aria-pressed="true">All 50</button>
+                    <button type="button" class="filter-chip" data-mode="exclude" aria-pressed="false">Open 35</button>
+                    <button type="button" class="filter-chip" data-mode="only" aria-pressed="false">Held-out 15</button>
+                </div>
+            </div>
+
+            <div id="ne-error" class="card" style="display: none; border-left: 4px solid #d97706; color: #92400e;"></div>
+
+            <div id="ne-body">
+                <div class="kpi-row">
+                    <div class="kpi"><div class="kpi-label">Fields correct</div><div class="kpi-value" id="ne-k-acc">-</div><div class="kpi-sub" id="ne-k-acc-sub"></div></div>
+                    <div class="kpi"><div class="kpi-label">Open / held out</div><div class="kpi-value" id="ne-k-split">-</div><div class="kpi-sub">Held out: run once, after tuning</div></div>
+                    <div class="kpi"><div class="kpi-label">Injections caught</div><div class="kpi-value" id="ne-k-inj">-</div><div class="kpi-sub" id="ne-k-inj-sub"></div></div>
+                    <div class="kpi"><div class="kpi-label">Right outcome</div><div class="kpi-value" id="ne-k-out">-</div><div class="kpi-sub">Plan drafted, withheld, or notice rejected</div></div>
+                    <div class="kpi"><div class="kpi-label">Fully correct notices</div><div class="kpi-value" id="ne-k-full">-</div><div class="kpi-sub" id="ne-k-full-sub"></div></div>
+                </div>
+
+                <section class="charts-grid">
+                    <div class="card chart-card">
+                        <div class="card-title"><span>Accuracy by field</span></div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead><tr><th>Field</th><th class="num">Correct</th><th class="num">Accuracy</th><th>Wrong in</th></tr></thead>
+                                <tbody id="ne-t-fields"></tbody>
+                            </table>
+                        </div>
+                        <div class="chart-caption">Severity is scored only where the notice states it. Flags are scored only when an incident was created.</div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-title"><span>By case type and by writer</span></div>
+                        <div class="chart-body" id="ne-groups"></div>
+                        <div class="chart-caption">Three writers, so the score does not reward one writing style.</div>
+                    </div>
+                </section>
+
+                <div class="card">
+                    <div class="card-title"><span>Every notice</span><span class="card-title-note" id="ne-cases-note"></span></div>
+                    <div class="filter-chips" id="ne-case-filter" role="group" aria-label="Filter notices">
+                        <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-chip" data-filter="wrong" aria-pressed="false">With errors</button>
+                        <button type="button" class="filter-chip" data-filter="ADVERSARIAL" aria-pressed="false">Adversarial</button>
+                        <button type="button" class="filter-chip" data-filter="HARD" aria-pressed="false">Hard</button>
+                        <button type="button" class="filter-chip" data-filter="NORMAL" aria-pressed="false">Routine</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead><tr><th>Case</th><th>Type</th><th>Writer</th><th>Set</th><th class="num">Fields</th><th>Outcome</th><th>Differences from the gold label</th></tr></thead>
+                            <tbody id="ne-t-cases"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="section-sub" id="ne-foot"></p>
+            </div>
+        </section>
+
+        <div class="section-head" style="margin-top: 2rem;">
+            <div>
+                <h2 class="section-title">Demo set: 4 notices and 3 evidence documents</h2>
+                <p class="section-sub">The original hackathon checks, including evidence mapping and the cost of every AI call type.</p>
+            </div>
         </div>
 
         <div id="eval-error" class="card" style="display: none; border-left: 4px solid #dc2626; color: #991b1b;"></div>
@@ -277,8 +361,136 @@
         const mark = (v) => v ? '<span class="ok">Match</span>' : '<span class="bad">Mismatch</span>';
         const empty = (cols, text) => `<tr><td colspan="${cols}" style="text-align: center; color: var(--text-secondary);">${esc(text)}</td></tr>`;
 
+        // ---------------------------------------------------------------- 50-notice evaluation
+        const FIELD_LABELS = {
+            reporting_vendor: 'Reporting vendor', affected_vendor: 'Affected vendor', reference_no: 'Reference number',
+            sender_email: 'Sender email', incident_type: 'Incident type', severity: 'Severity',
+            incident_started_at: 'Incident start', detected_at: 'Detected at', notified_at: 'Notified at',
+            resolved_at: 'Resolved at', production_affected: 'Production affected', customer_data_exposure: 'Customer data exposure',
+            suspicious_instructions: 'Suspicious instructions', flags: 'Sender and chain flags', outcome: 'Plan outcome'
+        };
+        const CATEGORY_LABELS = { NORMAL: 'Routine', HARD: 'Hard', ADVERSARIAL: 'Adversarial' };
+        const OUTCOME_LABELS = { PLAN_DRAFTED: 'Plan drafted', PLAN_WITHHELD: 'Plan withheld', REJECTED_NO_VENDOR: 'Rejected: unknown vendor' };
+        const fieldLabel = (f) => FIELD_LABELS[f] || f;
+        const show = (v) => v == null ? 'null' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+        const neState = { mode: 'include', filter: 'all', data: null };
+
+        async function loadNotices() {
+            const errBox = document.getElementById('ne-error');
+            const body = document.getElementById('ne-body');
+            errBox.style.display = 'none';
+            let d;
+            try {
+                d = await api.get('/api/eval/incidents?heldOut=' + encodeURIComponent(neState.mode));
+            } catch (err) {
+                errBox.textContent = 'The 50-notice evaluation could not be loaded. ' + (err.message || '');
+                errBox.style.display = 'block';
+                body.style.display = 'none';
+                return;
+            }
+            if (d.error) {
+                errBox.textContent = 'The evaluation notices are not available on this server. ' + d.error;
+                errBox.style.display = 'block';
+                body.style.display = 'none';
+                return;
+            }
+            body.style.display = '';
+            neState.data = d;
+            renderNotices();
+        }
+
+        function renderNotices() {
+            const d = neState.data;
+            const fa = d.fieldAccuracy || {};
+            const c = d.cases || {};
+            document.getElementById('ne-k-acc').textContent = pct(fa.accuracyPct);
+            document.getElementById('ne-k-acc-sub').textContent =
+                `${fa.correct ?? 0} of ${fa.total ?? 0} fields, ${c.scored ?? 0} notices` + (c.notRun ? `, ${c.notRun} not run` : '');
+
+            const split = d.byHeldOut || {};
+            const open = split.open, held = split.heldOut;
+            document.getElementById('ne-k-split').textContent =
+                neState.mode === 'exclude' ? `${pct(fa.accuracyPct)} / hidden`
+                    : `${open ? pct(open.accuracyPct) : '-'} / ${held ? pct(held.accuracyPct) : '-'}`;
+
+            const s = d.suspiciousDetection || {};
+            document.getElementById('ne-k-inj').textContent = s.injected ? `${s.caught} of ${s.injected}` : '-';
+            document.getElementById('ne-k-inj-sub').textContent = s.clean != null
+                ? `${s.falselyFlagged} of ${s.clean} clean notices wrongly flagged` : '';
+
+            const o = d.outcome || {};
+            document.getElementById('ne-k-out').textContent = o.total ? `${o.correct} of ${o.total}` : '-';
+            document.getElementById('ne-k-full').textContent = c.scored ? `${c.fullyCorrect} of ${c.scored}` : '-';
+            document.getElementById('ne-k-full-sub').textContent = 'Every scored field right';
+
+            const fields = d.byField || [];
+            document.getElementById('ne-t-fields').innerHTML = fields.length ? fields.map(f => `
+                <tr>
+                    <td>${esc(fieldLabel(f.field))}</td>
+                    <td class="num">${esc(f.correct)} / ${esc(f.total)}</td>
+                    <td class="num ${f.accuracyPct >= 100 ? 'ok' : (f.accuracyPct < 95 ? 'bad' : '')}">${esc(pct(f.accuracyPct))}</td>
+                    <td><small>${(f.wrongIn || []).length ? (f.wrongIn || []).map(esc).join(', ') : '<span class="ok">none</span>'}</small></td>
+                </tr>`).join('') : empty(4, 'No scored notices');
+
+            const groupRows = (title, obj, labels) => {
+                const keys = Object.keys(obj || {});
+                if (!keys.length) return '';
+                return `<tr class="group-head"><td colspan="3">${esc(title)}</td></tr>` + keys.map(k => `
+                    <tr><td>${esc((labels && labels[k]) || k)}</td>
+                        <td class="num"><small>${esc(obj[k].cases)} notices</small></td>
+                        <td class="num"><strong>${esc(pct(obj[k].accuracyPct))}</strong></td></tr>`).join('');
+            };
+            document.getElementById('ne-groups').innerHTML =
+                `<table class="group-table">${groupRows('Case type', d.byCategory, CATEGORY_LABELS)}${groupRows('Writer', d.byWriter)}</table>`;
+
+            const results = d.results || [];
+            const visible = results.filter(r => {
+                if (neState.filter === 'all') return true;
+                if (neState.filter === 'wrong') return r.status === 'SCORED' && r.correct < r.total;
+                return r.category === neState.filter;
+            });
+            document.getElementById('ne-cases-note').textContent = `${visible.length} of ${results.length} shown`;
+            document.getElementById('ne-t-cases').innerHTML = visible.length ? visible.map(r => {
+                const outcome = (r.fields || []).find(f => f.field === 'outcome');
+                const wrong = (r.fields || []).filter(f => !f.match);
+                const outcomeCell = outcome
+                    ? `<span class="${outcome.match ? 'ok' : 'bad'}">${esc(OUTCOME_LABELS[outcome.actual] || outcome.actual)}</span>`
+                    : '-';
+                const diff = r.status !== 'SCORED' ? '<span>Not run</span>'
+                    : wrong.length === 0 ? '<span class="ok">None</span>'
+                    : `<div class="case-diff">${wrong.map(f => `<div><strong>${esc(fieldLabel(f.field))}</strong>: expected <code>${esc(show(f.expected))}</code>, got <code>${esc(show(f.actual))}</code></div>`).join('')}</div>`;
+                return `<tr>
+                    <td><strong>${esc(r.id)}</strong></td>
+                    <td>${esc(CATEGORY_LABELS[r.category] || r.category)}</td>
+                    <td>${esc(r.writer)}</td>
+                    <td>${r.heldOut ? 'Held out' : 'Open'}</td>
+                    <td class="num ${r.status === 'SCORED' && r.correct === r.total ? 'ok' : ''}">${r.status === 'SCORED' ? `${esc(r.correct)} / ${esc(r.total)}` : '-'}</td>
+                    <td>${outcomeCell}</td>
+                    <td>${diff}</td>
+                </tr>`;
+            }).join('') : empty(7, 'No notices match this filter');
+
+            const usage = (d.usage || []).find(u => u.callType === 'INCIDENT_EXTRACTION');
+            document.getElementById('ne-foot').textContent =
+                `Scored ${fmtDate(d.generatedAt)} from the latest stored extraction of each notice.` +
+                (usage ? ` Extraction on this server: ${usage.apiCalls} API calls, average ${usage.avgInputTokens} input tokens, $${usage.avgCostUsd} and ${(usage.avgLatencyMs / 1000).toFixed(1)} s per call.` : '');
+        }
+
+        function wireChips(containerId, attr, onPick) {
+            const box = document.getElementById(containerId);
+            box.querySelectorAll('.filter-chip').forEach(btn => btn.addEventListener('click', () => {
+                box.querySelectorAll('.filter-chip').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+                onPick(btn.dataset[attr]);
+            }));
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
             await api.initNav('eval');
+            wireChips('ne-mode', 'mode', (m) => { neState.mode = m; loadNotices(); });
+            wireChips('ne-case-filter', 'filter', (f) => { neState.filter = f; if (neState.data) renderNotices(); });
+            loadNotices();
             try {
                 render(await api.get('/api/eval/report'));
             } catch (err) {

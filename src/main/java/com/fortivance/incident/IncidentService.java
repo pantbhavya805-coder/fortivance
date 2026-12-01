@@ -382,17 +382,91 @@ public class IncidentService {
     }
 
     // =================================================================== reads
-    public List<Map<String, Object>> list() {
-        List<Map<String, Object>> out = new ArrayList<>();
-        jdbc.query("""
+    public static final List<String> SEVERITIES = List.of("CRITICAL", "HIGH", "MEDIUM", "LOW");
+    public static final List<String> STATUSES = List.of("RECEIVED", "TRIAGING", "ASSESSED", "CLOSED");
+    /** Sort keys the list accepts, mapped to fixed ORDER BY clauses (never built from user input). */
+    static final Map<String, String> SORTS = Map.of(
+            "received", "i.received_at DESC",
+            "detected_desc", "i.detected_at DESC",
+            "detected_asc", "i.detected_at ASC",
+            "severity", "CASE i.severity_reported WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 "
+                    + "WHEN 'LOW' THEN 3 ELSE 4 END, i.received_at DESC",
+            "disrupted", "disrupted DESC, i.received_at DESC",
+            "reference", "i.reference_no ASC");
+    public static final int MAX_PAGE_SIZE = 100;
+
+    /** One page of incidents plus the counts behind the severity and status filters. */
+    public record IncidentPage(com.fortivance.common.PageResult<Map<String, Object>> page,
+                               Map<String, Long> severityCounts, Map<String, Long> statusCounts) { }
+
+    /**
+     * Incidents, filtered and paged in SQL. severity is CRITICAL, HIGH, MEDIUM, LOW or NONE (not stated); status is
+     * one of {@link #STATUSES}; q matches the reference number or a vendor name. Unknown values are rejected.
+     */
+    public IncidentPage list(String severity, String status, String q, String sort, int page, int size) {
+        if (severity != null && !severity.isBlank() && !"NONE".equals(severity) && !SEVERITIES.contains(severity)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown severity: " + severity);
+        }
+        if (status != null && !status.isBlank() && !STATUSES.contains(status)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown status: " + status);
+        }
+        String order = SORTS.get(sort == null || sort.isBlank() ? "received" : sort);
+        if (order == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown sort: " + sort);
+        int pageSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
+        int pageNo = Math.max(0, page);
+
+        StringBuilder where = new StringBuilder(" WHERE 1 = 1");
+        List<Object> args = new ArrayList<>();
+        if ("NONE".equals(severity)) {
+            where.append(" AND i.severity_reported IS NULL");
+        } else if (severity != null && !severity.isBlank()) {
+            where.append(" AND i.severity_reported = ?");
+            args.add(severity);
+        }
+        if (status != null && !status.isBlank()) {
+            where.append(" AND i.status = ?");
+            args.add(status);
+        }
+        if (q != null && !q.isBlank()) {
+            String like = "%" + q.trim().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
+            where.append(" AND (i.reference_no LIKE ? OR v.name LIKE ? OR r.name LIKE ?)");
+            args.add(like); args.add(like); args.add(like);
+        }
+        String from = """
+                 FROM incident_notices i
+                 JOIN vendors v ON v.id = i.vendor_id
+                 JOIN vendors r ON r.id = i.reported_by_vendor_id
+                """;
+        Long total = jdbc.queryForObject("SELECT COUNT(*)" + from + where, Long.class, args.toArray());
+        long count = total == null ? 0 : total;
+
+        List<Object> pageArgs = new ArrayList<>(args);
+        pageArgs.add(pageSize);
+        pageArgs.add((long) pageNo * pageSize);
+        List<Map<String, Object>> items = rows("""
                 SELECT i.id, i.reference_no, i.severity_reported, i.status, i.detected_at, i.received_at,
                        v.name AS vendor_name, r.name AS reporter_name,
                        (SELECT COUNT(*) FROM incident_impacts ii WHERE ii.incident_id = i.id AND ii.impact_level = 'DISRUPTED') AS disrupted
-                FROM incident_notices i
-                JOIN vendors v ON v.id = i.vendor_id
-                JOIN vendors r ON r.id = i.reported_by_vendor_id
-                ORDER BY i.received_at DESC
-                """, rs -> {
+                """ + from + where + " ORDER BY " + order + ", i.id DESC LIMIT ? OFFSET ?", pageArgs.toArray());
+
+        Map<String, Long> severityCounts = new LinkedHashMap<>();
+        SEVERITIES.forEach(s -> severityCounts.put(s, 0L));
+        severityCounts.put("NONE", 0L);
+        jdbc.query("SELECT COALESCE(severity_reported, 'NONE') AS s, COUNT(*) AS n FROM incident_notices GROUP BY s",
+                rs -> { severityCounts.put(rs.getString("s"), rs.getLong("n")); });
+        Map<String, Long> statusCounts = new LinkedHashMap<>();
+        STATUSES.forEach(s -> statusCounts.put(s, 0L));
+        jdbc.query("SELECT status, COUNT(*) AS n FROM incident_notices GROUP BY status",
+                rs -> { statusCounts.put(rs.getString("status"), rs.getLong("n")); });
+
+        int totalPages = (int) ((count + pageSize - 1) / pageSize);
+        return new IncidentPage(new com.fortivance.common.PageResult<>(items, count, pageNo, pageSize, totalPages),
+                severityCounts, statusCounts);
+    }
+
+    private List<Map<String, Object>> rows(String sql, Object[] args) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        jdbc.query(sql, rs -> {
             LocalDateTime det = rs.getObject("detected_at", LocalDateTime.class);
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("id", rs.getLong("id"));
@@ -405,7 +479,7 @@ public class IncidentService {
             m.put("clock", Map.of("deadline", iso(det.plusHours(CLOCK_HOURS))));
             m.put("disruptedServices", rs.getInt("disrupted"));
             out.add(m);
-        });
+        }, args);
         return out;
     }
 

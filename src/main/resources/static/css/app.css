@@ -1177,3 +1177,59 @@ table.data-table tr:hover td {
         text-align: center;
     }
 }
+
+/* Incident list: search, sort and filter rows */
+.incident-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.incident-search {
+    flex: 1 1 240px;
+    max-width: 360px;
+    padding: 0.4rem 0.6rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.incident-sort-label {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.incident-sort {
+    padding: 0.35rem 0.5rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: #ffffff;
+}
+
+.incident-filter-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+}
+
+.incident-filter-row .filter-chips {
+    margin-bottom: 0.5rem;
+}
+
+.incident-filter-label {
+    flex: 0 0 4.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+    .incident-sort-label { margin-left: 0; }
+    .incident-filter-row { flex-direction: column; gap: 0.25rem; }
+}
