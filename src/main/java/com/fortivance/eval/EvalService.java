@@ -201,7 +201,7 @@ public class EvalService {
     }
 
     // =================================================================== usage
-    private List<Map<String, Object>> usage() {
+    List<Map<String, Object>> usage() {
         return jdbc.query("""
                 SELECT call_type,
                        COUNT(*) AS calls,
