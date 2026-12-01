@@ -15,11 +15,25 @@ public class DependencyController {
     static final int FULL_GRAPH_LIMIT = 500;
 
     private final ImpactService impactService;
+    private final ConcentrationService concentrationService;
     private final JdbcTemplate jdbc;
 
-    public DependencyController(ImpactService impactService, JdbcTemplate jdbc) {
+    public DependencyController(ImpactService impactService, ConcentrationService concentrationService, JdbcTemplate jdbc) {
         this.impactService = impactService;
+        this.concentrationService = concentrationService;
         this.jdbc = jdbc;
+    }
+
+    /**
+     * Concentration risk: every vendor ranked by how much of the bank its failure reaches (services, then critical
+     * services, then systems). kind: ALL, DIRECT, FOURTH_PARTY; q: part of the name; size up to 100 (default 10).
+     */
+    @GetMapping("/concentration")
+    public ConcentrationService.Ranking concentration(@RequestParam(required = false) String kind,
+                                                      @RequestParam(required = false) String q,
+                                                      @RequestParam(required = false) Integer page,
+                                                      @RequestParam(required = false) Integer size) {
+        return concentrationService.ranking(kind, q, page, size);
     }
 
     /** What breaks if this vendor has an incident? */
