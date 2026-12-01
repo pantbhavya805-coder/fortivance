@@ -6,7 +6,7 @@ public final class Prompts {
     private Prompts() { }
 
     // ------------------------------------------------------------------ 1. incident extraction (Haiku)
-    public static final String EXTRACT_VERSION = "ext-v5";
+    public static final String EXTRACT_VERSION = "ext-v6";
 
     public static final String EXTRACT_SYSTEM = """
             You extract facts from incident notices that vendors send to the third-party risk team of an Indian commercial bank.

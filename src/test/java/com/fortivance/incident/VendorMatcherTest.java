@@ -101,4 +101,23 @@ class VendorMatcherTest {
         Match m = VendorMatcher.match(REGISTER, "NotifyHub Communications", "SecureVault Datacentres", "ops@notifyhub.example");
         assertThat(m.flags()).containsExactly("AFFECTED_VENDOR_NOT_IN_REPORTER_CHAIN");
     }
+
+    @Test
+    void promptHintListsOnlyTheVendorsTheNoticeMentions() {
+        String notice = "From: noc@notifyhub.example\nNotifyHub Communications: our SMS partner Text Link is degraded.";
+        assertThat(VendorMatcher.mentionedIn(REGISTER, notice, 25)).extracting(VendorRow::id).containsExactly(4L, 6L);
+    }
+
+    @Test
+    void promptHintOrdersFullNamesBeforeDomainsBeforeFirstWords() {
+        // Nimbus Analytics is only a first-word hit ("nimbus" inside "NimbusCloud"), so it comes last.
+        String notice = "NimbusCloud Infra outage. Copy sent to ops@payrail.example.";
+        assertThat(VendorMatcher.mentionedIn(REGISTER, notice, 25)).extracting(VendorRow::id).containsExactly(1L, 2L, 20L);
+        assertThat(VendorMatcher.mentionedIn(REGISTER, notice, 2)).extracting(VendorRow::id).containsExactly(1L, 2L);
+    }
+
+    @Test
+    void promptHintIsEmptyWhenNoRegisteredVendorIsMentioned() {
+        assertThat(VendorMatcher.mentionedIn(REGISTER, "Orbix Payments Pvt Ltd: settlement delay.", 25)).isEmpty();
+    }
 }

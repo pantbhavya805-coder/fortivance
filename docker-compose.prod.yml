@@ -45,6 +45,8 @@ services:
       JUDGE_PASSWORD_PUBLIC: ${JUDGE_PASSWORD_PUBLIC:-false}
       IMPORT_UPDATE_EXISTING: ${IMPORT_UPDATE_EXISTING:-false}
       PUBLIC_URL: ${PUBLIC_URL:-https://fortivance.in}
+      # Daily AI spend cap in USD, counted from llm_usage per IST day (default 3.00).
+      FORTIVANCE_DAILYCAPUSD: ${DAILY_CAP_USD:-3.00}
       JAVA_TOOL_OPTIONS: "-Xmx768m"
       SERVER_FORWARD_HEADERS_STRATEGY: framework
       # GET /api/eval/incidents reads the evaluation notices and gold files from here (read-only mount below).

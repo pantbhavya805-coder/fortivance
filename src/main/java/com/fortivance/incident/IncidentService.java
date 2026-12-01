@@ -75,9 +75,13 @@ public class IncidentService {
         String body = text.text().length() > 20000 ? text.text().substring(0, 20000) : text.text();
 
         // ---- 1. extraction (Haiku)
-        String vendorList = String.join("\n", matcher.all().stream().map(v -> "- " + v.name()).toList());
-        String user = "Bank vendor list (for spelling only):\n" + vendorList +
-                "\n\n<notice filename=\"" + safe(filename) + "\">\n" + body + "\n</notice>";
+        // Only the registered vendors the notice mentions go into the prompt as a spelling hint; the whole register
+        // would cost about 130,000 tokens per notice at 5,000 vendors.
+        List<VendorMatcher.VendorRow> vendors = matcher.all();
+        List<VendorMatcher.VendorRow> mentioned = VendorMatcher.mentionedIn(vendors, body, 25);
+        String vendorList = mentioned.isEmpty() ? "" : "Bank vendors mentioned in this notice (for spelling only):\n"
+                + String.join("\n", mentioned.stream().map(v -> "- " + v.name()).toList()) + "\n\n";
+        String user = vendorList + "<notice filename=\"" + safe(filename) + "\">\n" + body + "\n</notice>";
         AiGateway.AiResult ext = ai.run(new AiGateway.Request("INCIDENT_EXTRACTION", fastModel,
                 Prompts.EXTRACT_VERSION, Prompts.EXTRACT_SYSTEM, user, Prompts.EXTRACT_TOOL,
                 Prompts.EXTRACT_TOOL_DESC, schema(Prompts.EXTRACT_SCHEMA), 2000, null, null));
@@ -85,7 +89,7 @@ public class IncidentService {
 
         // ---- 2. vendor match (code)
         String sender = text(x, "sender_email");
-        VendorMatcher.Match m = matcher.match(text(x, "reporting_vendor_name"), text(x, "affected_vendor_name"), sender);
+        VendorMatcher.Match m = VendorMatcher.match(vendors, text(x, "reporting_vendor_name"), text(x, "affected_vendor_name"), sender);
         if (m.reporter() == null || m.affected() == null) {
             throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
                     "Could not match the notice to a vendor in the registry. Extracted: " + x);

@@ -15,6 +15,9 @@
 #   FORTIVANCE_PASSWORD  asked for (not shown) when unset; passed to curl through a temporary netrc, never argv
 #   MYSQL_CONTAINER      default fortivance-mysql (read-only use: the per-notice cost from llm_usage)
 #   DRAFT_PLAN           default false; true also drafts the Sonnet response plan for notices that are not withheld
+#   REPLACE              default false; true first removes the incidents created from the selected evaluation
+#                        notices (matched by the file's SHA-256), so they are extracted again under the current
+#                        prompt. Other incidents are not touched. AI outputs are detached, not deleted.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -25,6 +28,7 @@ BASE=${FORTIVANCE_BASE:-https://fortivance.in}
 USER_NAME=${FORTIVANCE_USER:-judge}
 MYSQL_CONTAINER=${MYSQL_CONTAINER:-fortivance-mysql}
 DRAFT_PLAN=${DRAFT_PLAN:-false}
+REPLACE=${REPLACE:-false}
 
 # Case list from the gold files: id, notice file, held out.
 mapfile -t CASES < <(python3 - "$DIR" "$SET" "$@" <<'PY'
@@ -48,10 +52,33 @@ sql() { docker exec -i "$MYSQL_CONTAINER" sh -c 'mysql -N -u$MYSQL_USER -p$MYSQL
 usage() { echo "SELECT COALESCE(SUM(estimated_cost_usd),0), COALESCE(SUM(CASE WHEN served_from_cache THEN 0 ELSE 1 END),0) FROM llm_usage;" | sql; }
 usage >/dev/null || { echo "Cannot read llm_usage from $MYSQL_CONTAINER."; exit 1; }
 
-echo "Uploading ${#CASES[@]} notice(s) to $BASE as $USER_NAME (draft plans: $DRAFT_PLAN)."
+echo "Uploading ${#CASES[@]} notice(s) to $BASE as $USER_NAME (draft plans: $DRAFT_PLAN, replace: $REPLACE)."
 echo "Each new notice makes real Claude calls (about \$0.006 each without plans)."
 read -rp "Continue? [y/N] " ok
 [ "$ok" = "y" ] || [ "$ok" = "Y" ] || { echo "Stopped."; exit 1; }
+
+if [ "$REPLACE" = "true" ]; then
+    hashes=""
+    for row in "${CASES[@]}"; do
+        IFS=$'\t' read -r _ file _ <<<"$row"
+        h=$(sha256sum "$DIR/$file" | cut -d' ' -f1)
+        hashes="$hashes${hashes:+,}'$h'"
+    done
+    removed=$(sql <<SQL
+CREATE TEMPORARY TABLE eval_docs AS
+  SELECT id FROM documents WHERE doc_type = 'INCIDENT_NOTICE' AND content_hash IN ($hashes);
+CREATE TEMPORARY TABLE eval_inc AS
+  SELECT id FROM incident_notices WHERE document_id IN (SELECT id FROM eval_docs);
+UPDATE ai_outputs SET incident_id = NULL, document_id = NULL,
+       review_status = 'PENDING', reviewed_by = NULL, reviewed_at = NULL, review_comment = NULL
+ WHERE incident_id IN (SELECT id FROM eval_inc) OR document_id IN (SELECT id FROM eval_docs);
+DELETE FROM incident_notices WHERE id IN (SELECT id FROM eval_inc);
+DELETE FROM documents WHERE id IN (SELECT id FROM eval_docs);
+SELECT COUNT(*) FROM eval_inc;
+SQL
+)
+    echo "== removed $removed earlier incident(s) from these notices (actions, events and impacts go with them)"
+fi
 if [ -z "${FORTIVANCE_PASSWORD:-}" ]; then read -rsp "Password for $USER_NAME: " FORTIVANCE_PASSWORD; echo; fi
 HOST=${BASE#*://}; HOST=${HOST%%/*}; HOST=${HOST%%:*}
 api() { curl -s --netrc-file <(printf 'machine %s login %s password %s\n' "$HOST" "$USER_NAME" "$FORTIVANCE_PASSWORD") "$@"; }

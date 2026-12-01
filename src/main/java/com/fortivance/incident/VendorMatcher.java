@@ -71,6 +71,33 @@ public class VendorMatcher {
         return new Match(reporter, affected, flags);
     }
 
+    /**
+     * The registered vendors a notice mentions, for the extraction prompt's spelling hint. Sending the whole register
+     * does not scale: with 5,000 vendors it is about 130,000 tokens per notice. A vendor is mentioned when the notice
+     * contains its registered name (legal words ignored), its email domain, or its first word (4 characters or
+     * more). Full names come first, then domains, then first words; at most {@code limit} vendors.
+     */
+    static List<VendorRow> mentionedIn(List<VendorRow> vendors, String text, int limit) {
+        if (text == null || text.isBlank()) return List.of();
+        String compactText = compact(text);
+        String lower = text.toLowerCase();
+        record Hit(VendorRow vendor, int rank) { }
+        List<Hit> hits = new ArrayList<>();
+        for (VendorRow v : vendors) {
+            String reg = compact(withoutLegalWords(v.name()));
+            int rank = !reg.isEmpty() && compactText.contains(reg) ? 0
+                    : v.emailDomain() != null && !v.emailDomain().isBlank() && lower.contains(v.emailDomain().toLowerCase()) ? 1
+                    : v.key().length() >= 4 && compactText.contains(v.key()) ? 2
+                    : -1;
+            if (rank >= 0) hits.add(new Hit(v, rank));
+        }
+        return hits.stream()
+                .sorted(Comparator.comparingInt(Hit::rank).thenComparingLong(h -> h.vendor().id()))
+                .limit(limit)
+                .map(Hit::vendor)
+                .toList();
+    }
+
     /** A vendor found from a name; full is false when only its first word matched. */
     record NameMatch(VendorRow vendor, boolean full) { }
 
