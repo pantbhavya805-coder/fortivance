@@ -185,6 +185,12 @@
                             verified, draft plan</button>
                     </div>
 
+                    <!-- No plan yet (uploaded without drafting one, e.g. by the evaluation runner) -->
+                    <div id="plan-none-box" style="display: none; font-size: 0.875rem;">
+                        <p style="color: #475569; margin-bottom: 0.75rem;">No response plan has been drafted for this incident yet.</p>
+                        <button id="draft-plan-btn" class="btn btn-primary" style="font-size: 0.8125rem;">Draft response plan</button>
+                    </div>
+
                     <div id="plan-container" style="font-size: 0.875rem;">
                         <p id="plan-situation" style="margin-bottom: 0.75rem; font-weight: 500;"></p>
 
@@ -517,6 +523,9 @@
             const aiBadge = document.getElementById('plan-ai-badge');
             const planWithheldBox = document.getElementById('plan-withheld-box');
             const planContainer = document.getElementById('plan-container');
+            const planNoneBox = document.getElementById('plan-none-box');
+            planNoneBox.style.display = 'none';
+            if (aiBadge) aiBadge.style.display = '';
             const decisionSection = document.getElementById('plan-decision-section');
             const approverSec = document.getElementById('approver-actions');
             const reviewLine = document.getElementById('plan-review-line');
@@ -638,14 +647,26 @@
                     }
                 };
             } else {
-                if (aiBadge) {
-                    aiBadge.className = 'badge badge-ai';
-                    aiBadge.textContent = 'AI-GENERATED \u2022 NEEDS REVIEW';
-                }
+                // No plan and not withheld: offer to draft one. No AI badge, because there is no AI output to label.
+                if (aiBadge) aiBadge.style.display = 'none';
                 planBadge.style.display = 'none';
                 planContainer.style.display = 'none';
                 planWithheldBox.style.display = 'none';
                 decisionSection.style.display = 'none';
+                planNoneBox.style.display = 'block';
+
+                const draftPlanBtn = document.getElementById('draft-plan-btn');
+                draftPlanBtn.onclick = async () => {
+                    draftPlanBtn.disabled = true;
+                    try {
+                        await AiLoader.run(() => api.post(`/api/incidents/${incidentId}/plan`), 'responsePlan');
+                        window.location.reload();
+                    } catch (err) {
+                        alert('Drafting plan failed: ' + err.message);
+                    } finally {
+                        draftPlanBtn.disabled = false;
+                    }
+                };
             }
 
             renderEscalation(inc);
